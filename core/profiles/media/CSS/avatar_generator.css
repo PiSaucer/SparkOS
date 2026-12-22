@@ -1,0 +1,68 @@
+/**
+ * avatar_generator.css
+ *
+ * Copyright (C) 2014 - 2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * This controls the styling of the character creator
+ */
+
+
+/* Pop up menu icons */
+/* This is an image that the user can choose */
+.category_item {
+    background: #ffffff;
+    padding: 0;
+}
+
+.category_item:hover {
+    background: #ebebeb;
+}
+
+.category_item.selected {
+    background: #ebebeb;
+}
+
+.pop_up_menu_top_bar {
+    background: #ebebeb;
+}
+
+.pop_up_menu_top_bar label {
+    font-family: Bariol Bold;
+    font-size: 15pt;
+    color: #555555;
+}
+
+.pop_up_menu_item {
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: transparent;
+    background: transparent;
+    padding: 0px;
+}
+
+.select_menu {
+    background: #ffffff;
+}
+
+.random_button {
+    background: #ffffff;
+    border-radius: 3px;
+    border-color: #dedede;
+    padding: 0px;
+}
+
+.random_button:hover {
+    background: #dedede;
+}
+
+.character_cog, .random_button {
+    box-shadow: none;
+}
+
+.birthday_separater {
+    color: #bbbbbb;
+    font-family: Bariol;
+    font-size: 30pt;
+}

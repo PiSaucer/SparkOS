@@ -1,0 +1,45 @@
+/**
+ * levelup.css
+ *
+ * Copyright (C) 2014 - 2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * Stryling for the level-up screen
+ */
+
+
+/* Level up styling */
+
+@define-color kano_green #7cc640;
+@define-color title_color #323232;
+@define-color subheading_color #6e6e6e;
+
+/* this is to remove padding */
+box eventbox,
+box grid,
+eventbox image,
+grid eventbox,
+fixed image,
+fixed eventbox,
+window image,
+window grid,
+window box,
+window eventbox {
+    padding: 0;
+}
+
+window {
+    background: #ffffff;
+}
+
+.alert_title {
+    font-family: Bariol Bold;
+    font-size: 20px;
+    color: @title_color;
+}
+
+.alert_description {
+    font-family: Bariol;
+    font-size: 14px;
+    color: @subheading_color;
+}

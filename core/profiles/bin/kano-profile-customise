@@ -1,0 +1,49 @@
+#!/usr/bin/kano-splash loader-animation /usr/bin/env python
+#
+# kano-profile-wardrobe
+#
+# Copyright (C) 2016 - 2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Open a kano-profile wardrobe screen in edit mode
+# TODO: Merge this functionality into a CLI option to `kano-profile-gui`
+#
+
+import os
+import sys
+
+from gi import require_version
+require_version('Gtk', '3.0')
+
+from gi.repository import Gtk, GObject, GLib, GdkPixbuf
+
+if __name__ == '__main__' and __package__ is None:
+    BASE_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+
+    if BASE_PATH != '/usr':
+        sys.path.insert(1, BASE_PATH)
+        LOCALE_PATH = os.path.join(BASE_PATH, 'locale')
+    else:
+        LOCALE_PATH = None
+
+import kano_i18n.init
+kano_i18n.init.install('kano-profile', LOCALE_PATH)
+
+from kano_avatar_gui.customise import show_wardrobe
+
+
+def main():
+
+    GObject.threads_init()
+    show_wardrobe()
+    os.system('kano-stop-splash')
+    Gtk.main()
+
+
+if __name__ == '__main__':
+
+    try:
+        main()
+    except:
+        os.system('kano-stop-splash')
+        raise

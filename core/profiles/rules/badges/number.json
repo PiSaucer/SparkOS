@@ -1,0 +1,208 @@
+{
+  "1000_blocks": {
+    "bg_color": "928c83",
+    "desc_locked": "Turn 1000 blocks into code.",
+    "desc_unlocked": "Wow - you've mastered the fine art of code execution. 1000 blocks of code have been turned into something beautiful.",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-pong",
+        "blocks_created"
+      ],
+      [
+        "make-minecraft",
+        "blocks_created"
+      ]
+    ],
+    "title": "1000 Blocks",
+    "value": 1000
+  },
+  "100_blocks": {
+    "bg_color": "b9b3aa",
+    "desc_locked": "Use 100 Kano Blocks in Pong and Minecraft to unlock this challenge.",
+    "desc_unlocked": "100 code blocks made -- you're well on your way to becoming a code creator. Did you know that your blocks get translated into Python language?",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-pong",
+        "blocks_created"
+      ],
+      [
+        "make-minecraft",
+        "blocks_created"
+      ]
+    ],
+    "title": "100 Blocks",
+    "value": 100
+  },
+  "first_challenge": {
+    "bg_color": "f3c797",
+    "desc_locked": "Start a Kano Level to unlock this badge.",
+    "desc_unlocked": "All great journeys begin with a single step – congrats on your First Challenge.",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-snake",
+        "level"
+      ],
+      [
+        "make-pong",
+        "level"
+      ],
+      [
+        "make-minecraft",
+        "level"
+      ],
+      [
+        "kano-draw",
+        "level"
+      ],
+      [
+        "linux-story",
+        "level"
+      ],
+      [
+        "make-light",
+        "level"
+      ]
+    ],
+    "title": "First Challenge",
+    "value": 1
+  },
+  "5_challenges": {
+    "bg_color": "ffe984",
+    "desc_locked": "Complete 5 challenges to unlock this badge.",
+    "desc_unlocked": "You beat 5 challenges!!!",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-snake",
+        "level"
+      ],
+      [
+        "make-pong",
+        "level"
+      ],
+      [
+        "make-minecraft",
+        "level"
+      ],
+      [
+        "kano-draw",
+        "level"
+      ],
+      [
+        "linux-story",
+        "level"
+      ],
+      [
+        "make-light",
+        "level"
+      ]
+    ],
+    "title": "5 Challenges",
+    "value": 5
+  },
+  "10_challenges": {
+    "bg_color": "eee7e7",
+    "desc_locked": "Complete 10 challenges to unlock this badge.",
+    "desc_unlocked": "You beat 10 challenges!!!",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-snake",
+        "level"
+      ],
+      [
+        "make-pong",
+        "level"
+      ],
+      [
+        "make-minecraft",
+        "level"
+      ],
+      [
+        "kano-draw",
+        "level"
+      ],
+      [
+        "linux-story",
+        "level"
+      ],
+      [
+        "make-light",
+        "level"
+      ]
+    ],
+    "title": "10 Challenges",
+    "value": 10
+  },
+  "25_challenges": {
+    "bg_color": "eee7e7",
+    "desc_locked": "Complete 25 challenges to unlock this badge.",
+    "desc_unlocked": "You beat 25 challenges!!!",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-snake",
+        "level"
+      ],
+      [
+        "make-pong",
+        "level"
+      ],
+      [
+        "make-minecraft",
+        "level"
+      ],
+      [
+        "kano-draw",
+        "level"
+      ],
+      [
+        "linux-story",
+        "level"
+      ],
+      [
+        "make-light",
+        "level"
+      ]
+    ],
+    "title": "25 Challenges",
+    "value": 25
+  },
+  "50_challenges": {
+    "bg_color": "eee7e7",
+    "desc_locked": "Complete 50 challenges to unlock this badge.",
+    "desc_unlocked": "You beat 50 challenges!!!",
+    "operation": "sum_greater",
+    "targets": [
+      [
+        "make-snake",
+        "level"
+      ],
+      [
+        "make-pong",
+        "level"
+      ],
+      [
+        "make-minecraft",
+        "level"
+      ],
+      [
+        "kano-draw",
+        "level"
+      ],
+      [
+        "linux-story",
+        "level"
+      ],
+      [
+        "make-light",
+        "level"
+      ]
+    ],
+    "title": "50 Challenges",
+    "value": 50
+  }
+}

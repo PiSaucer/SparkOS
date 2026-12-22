@@ -1,0 +1,289 @@
+kano-profile (4.3.3-0) unstable; urgency=low
+
+  * Fixed kano-world-launcher not being aware of login status
+  * Added kano-sync systemd service to run as the interactive user
+
+ -- Team Kano <dev@kano.me>  Wed, 11 Sep 2019 15:47:00 +0100
+
+kano-profile (4.3.2-0) unstable; urgency=low
+
+  * Lazy import mercury to avoid dynamically linking against
+    the library when importing the module but not calling funcs
+
+ -- Team Kano <dev@kano.me>  Thu, 22 Aug 2019 11:47:00 +0100
+
+kano-profile (4.3.0-0) unstable; urgency=low
+
+  * Removed dependency on kano-settings, fix dependency loop
+  * Added migration to new Kano World Services API
+
+ -- Team Kano <dev@kano.me>  Tue, 22 Jan 2019 11:47:00 +0000
+
+kano-profile (4.1.0-0) unstable; urgency=low
+
+  * Fixed an issue with kano-sync being unable to unpack a tar file when
+    restoring user data from the cloud
+
+ -- Team Kano <dev@kano.me>  Wed, 5 Sep 2018 16:47:00 +0100
+
+kano-profile (4.0.0-1) unstable; urgency=low
+
+  * Added additional file associations to "click and open" from Home Folder pcmanfm
+  * Fixed tracking for apps started through pcmanfm Home folder
+  * Modify user login & registration process using webengine and new web api
+  * Fix support for Gtk packages included with Stretch.
+  * Add tracking for CKT
+
+ -- Team Kano <dev@kano.me>  Tue, 30 May 2018 18:30:00 +0100
+
+kano-profile (3.16.0-0) unstable; urgency=low
+
+  * Fix kano-toolset dependency version
+
+ -- Team Kano <dev@kano.me>  Wed, 5 Sep 2018 14:47:00 +0100
+
+kano-profile (3.15.0-0) unstable; urgency=low
+
+  * Create test coverage report
+  * Run tests on push
+  * Implemented namespaced UUIDs for tracking events with data
+
+ -- Team Kano <dev@kano.me>  Tue, 20 Mar 2018 12:30:00 +0100
+
+kano-profile (3.14.0-0) unstable; urgency=low
+
+  * Applied changes from v3.9.2 es_AR backports to latest
+  * Moved 'first-boot' event from kano-updater to kano-tracker-ctl generate
+  * Moved 'kano_screen_kit' event from kano-ui-autostart to generate
+  * Added Loading animation splash window
+  * Moved Kano World app icon to second page on Dashboard
+  * Fixed Closing the splash animation if an execption is raised
+
+ -- Team Kano <dev@kano.me>  Fri, 01 Dec 2017 16:13:18 +0100
+
+kano-profile (3.13.0-0) unstable; urgency=low
+
+  * Added kit type and version to the hw-info tracking event
+  * Reverted change which removed loading text from KW splash
+
+ -- Team Kano <dev@kano.me>  Fri, 28 Sep 2017 18:51:00 +0100
+
+kano-profile (3.11.0-0) unstable; urgency=low
+
+  * Changed default character customisation screen
+
+ -- Team Kano <dev@kano.me>  Mon, 31 Jul 2017 14:00:00 +0100
+
+kano-profile (3.9.2-0) unstable; urgency=low
+
+  * Fixed launching kano-login localised when attempting to share (backport)
+
+ -- Team Kano <dev@kano.me>  Fri, 6 Oct 2017 11:07:00 +0000
+
+kano-profile (3.9.1-0) unstable; urgency=low
+
+  * Added tracking events for low battery and auto poweroff
+
+ -- Team Kano <dev@kano.me>  Tue, 16 May 2017 17:33:00 +0100
+
+kano-profile (3.9.0-1) unstable; urgency=low
+
+  * Added more data to each tracking event
+
+ -- Team Kano <dev@kano.me>  Wed, 22 Feb 2017 17:38:00 +0000
+
+kano-profile (2.3.0-2) unstable; urgency=low
+
+  * Add challenge progress tracking
+  * Add higher level sharing helpers
+  * When using the hooks, attempt to install the app through kano apps if it
+    is missing
+  * Added many items for the character creator that were previously available
+    only through kano-content
+  * kano-sync now uses docopt
+  * Reduce no of syncs and kdesk refreshes
+  * Updated xp allocation for Make Light
+  * Add app progress helpers
+  * Add update_upwards app variable helper functions
+
+ -- Team Kano <dev@kano.me>  Tue, 12 Jan 2016 11:38:00 +0000
+
+kano-profile (2.3.0-1) unstable; urgency=low
+
+  * Add support for sharing ogg and gif files
+
+ -- Team Kano <dev@kano.me>  Thu, 26 Nov 2015 17:48:00 +0100
+
+kano-profile (2.2.0-5) unstable; urgency=low
+
+  * Added event in character creator to listen for
+
+ -- Team Kano <dev@kano.me>  Wed, 28 Oct 2015 14:51:00 +0100
+
+kano-profile (2.2.0-4) unstable; urgency=low
+
+  * Computer Commander badge is not unlocked using kano_level
+  * Add lauch hook for kano_world
+
+ -- Team Kano <dev@kano.me>  Thu, 22 Oct 2015 17:22:00 +0100
+
+kano-profile (2.2.0-3) unstable; urgency=low
+
+  * Add optional arguments for use by the init flow
+
+ -- Team Kano <dev@kano.me>  Thu, 15 Oct 2015 17:00:00 +0100
+
+kano-profile (2.2.0-2) unstable; urgency=low
+
+  * Add Kano World interraction functions
+
+ -- Team Kano <dev@kano.me>  Fri, 8 Oct 2015 17:24:00 +0100
+
+kano-profile (2.2.0-1) unstable; urgency=low
+
+  * Tracker: Adding ping event
+
+ -- Team Kano <dev@kano.me>  Fri, 25 Sep 2015 17:57:00 +0100
+
+kano-profile (2.1-5) unstable; urgency=low
+
+  * Adding Make Light challenges Badge.
+
+ -- Team Kano <dev@kano.me>  Fri, 25 Sep 2015 11:44:00 +0100
+
+kano-profile (2.1-4) unstable; urgency=low
+
+  * Added Stats Activity endpoint funtionality.
+
+ -- Team Kano <dev@kano.me>  Wed, 23 Sep 2015 11:58:00 +0100
+
+kano-profile (2.1-3) unstable; urgency=low
+
+  * Adding Use The Force badge.
+
+ -- Team Kano <dev@kano.me>  Fri, 4 Sep 2015 17:58:00 +0100
+
+ kano-profile (2.1-2) unstable; urgency=low
+
+  * Adding quests.
+
+ -- Team Kano <dev@kano.me>  Wed, 5 Aug 2015 13:58:00 +0100
+
+kano-profile (2.1-1) unstable; urgency=low
+
+  * kano-tracker-ctl: adding subprocess session tracking.
+
+ -- Team Kano <dev@kano.me>  Mon, 22 Jun 2015 16:11:00 +0100
+
+kano-profile (2.0-1) unstable; urgency=low
+
+  * Adding kano-registration-gui
+
+ -- Team Kano <dev@kano.me>  Thu, 23 Mar 2015 17:48:00 +0000
+
+kano-profile (1.3-8) unstable; urgency=low
+
+  * kano-sync now supports --upload-tracking-data
+
+ -- Team Kano <dev@kano.me>  Tue, 17 Mar 2015 11:51:00 +0000
+
+kano-profile (1.3-7) unstable; urgency=low
+
+  * Tracker precision improvements.
+
+ -- Team Kano <dev@kano.me>  Thu, 26 Feb 2015 16:00:00 +0000
+
+kano-profile (1.3-6) unstable; urgency=low
+
+  * kano-world-launcher supports redirect properly.
+
+ -- Team Kano <dev@kano.me>  Thu, 12 Feb 2015 16:30:00 +0000
+
+kano-profile (1.3-5) unstable; urgency=low
+
+  * Refactoring the tracker.
+
+ -- Team Kano <dev@kano.me>  Fri, 06 Feb 2015 17:17:00 +0000
+
+kano-profile (1.3-4) unstable; urgency=low
+
+  * Adding ability to load XP gain for challenges from file
+
+ -- Team Kano <dev@kano.me>  Wed, 17 Dec 2014 18:09:00 +0000
+
+kano-profile (1.3-3) unstable; urgency=low
+
+  * Adding XP configuration for the linux-story
+
+ -- Team Kano <dev@kano.me>  Wed, 17 Dec 2014 12:47:00 +0000
+
+kano-profile (1.3-2) unstable; urgency=low
+
+  * Allow sharing of files with extensions of arbitrary length
+
+ -- Team Kano <dev@kano.me>  Tue, 9 Dec 2014 14:44:00 +0000
+
+kano-profile (1.3-1) unstable; urgency=low
+
+  * Some new artwork for notifications and rewards.
+
+ -- Team Kano <dev@kano.me>  Fri, 28 Nov 2014 14:44:00 +0000
+
+kano-profile (1.2-4) unstable; urgency=low
+
+  * Changes done to support the new init flow. Swag screen added
+
+ -- Team Kano <dev@kano.me>  Thu, 27 Nov 2014 15:05:00 +0100
+
+kano-profile (1.2-3) unstable; urgency=low
+
+  * kano-profile-cli now supports queerying for get_notifications_count
+
+ -- Team Kano <dev@kano.me>  Mon, 13 Oct 2014 15:05:00 +0100
+
+kano-profile (1.2-2) unstable; urgency=low
+
+  * 280x170 notification artwork added
+
+ -- Team Kano <dev@kano.me>  Wed, 6 Aug 2014 18:48:00 +0100
+
+kano-profile (1.2-1) unstable; urgency=low
+
+  * Tracking module added
+
+ -- Team Kano <dev@kano.me>  Wed, 6 Aug 2014 18:48:00 +0100
+
+kano-profile (1.1-1) unstable; urgency=low
+
+  * Pre-release review
+
+ -- Team Kano <dev@kano.me>  Tue, 17 Jun 2014 20:13:51 +0100
+
+kano-profile (1.0-6) unstable; urgency=low
+
+  * kano-progress-register moved
+
+ -- Team Kano <dev@kano.me>  Tue, 01 Apr 2014 15:26:03 +0100
+
+kano-profile (1.0-5) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 4c081fda.
+
+ -- Team Kano <dev@kano.me>  Mon, 10 Mar 2014 21:00:28 +0000
+
+kano-profile (1.0-4) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6a08c582.
+
+ -- Team Kano <dev@kano.me>  Thu, 06 Mar 2014 21:02:20 +0000
+
+kano-profile (1.0-3) unstable; urgency=low
+
+  [ root ]
+  * Initial release. (Closes: #XXXXXX)
+  * text
+
+  [ Team Kano ]
+  * Package rebuilt, updated to revision 32f2bd2e.
+
+ -- Team Kano <dev@kano.me>  Wed, 05 Mar 2014 18:22:47 +0000

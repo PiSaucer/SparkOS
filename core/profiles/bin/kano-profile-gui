@@ -1,0 +1,179 @@
+#!/usr/bin/kano-splash loader-animation /usr/bin/env python
+#
+# kano-profile-gui
+#
+# Copyright (C) 2014 - 2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+
+"""
+kano-profile-gui shows the different screens for the GUI.
+
+Usage:
+  kano-profile-gui
+  kano-profile-gui [--screen=<screen-id>]
+
+Options:
+   -h, --help                Show this message.
+   -s, --screen=<screen-id>  Launch a specific screen by id
+"""
+
+import os
+import sys
+import docopt
+
+from gi import require_version
+require_version('Gtk', '3.0')
+
+from gi.repository import Gtk
+
+if __name__ == '__main__' and __package__ is None:
+    DIR_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    if DIR_PATH != '/usr':
+        sys.path.insert(1, DIR_PATH)
+        LOCALE_PATH = os.path.join(DIR_PATH, 'locale')
+    else:
+        LOCALE_PATH = None
+
+import kano_i18n.init
+kano_i18n.init.install('kano-profile', LOCALE_PATH)
+
+from kano_profile_gui.character_screens import CharacterDisplay
+from kano_profile_gui.badge_screen import BadgeScreen
+from kano_profile_gui.QuestList import QuestList
+from kano_profile_gui.paths import media_dir
+# from kano_profile_gui import projects
+
+from kano.gtk3.apply_styles import (
+    apply_colours_to_screen, apply_styling_to_screen
+)
+from kano.gtk3.application_window import ApplicationWindow
+from kano_profile_gui.MenuBar import MenuBar
+
+from kano_avatar_gui.CharacterCreator import CharacterCreator
+from kano_profile.quests import Quests
+
+
+class MainWindow(ApplicationWindow):
+
+    def __init__(self, start_screen="CHARACTER"):
+        self.height = 596
+        self.width = 734
+        ApplicationWindow.__init__(self, 'Kano Profile', self.width,
+                                   self.height)
+
+        # Apply styling to screen
+        apply_colours_to_screen()
+        self.css_path = os.path.join(media_dir, "CSS/kano_profile_gui.css")
+        apply_styling_to_screen(self.css_path)
+        self.connect('delete-event', Gtk.main_quit)
+
+        # Initialise the character creator
+        self.char_creator = CharacterCreator(randomise=True)
+        self._vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.set_main_widget(self._vbox)
+
+        # Remove decoration
+        self.set_decorated(False)
+        self.set_resizable(False)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.set_icon_name("kano-world")
+
+        self.quests = Quests()
+
+        self._main_content = Gtk.EventBox()
+
+        self._menu_bar = MenuBar(self.width, self.quests)
+        self._menu_bar.connect('home-button-clicked', self.go_to_category)
+        self._menu_bar.connect('menu-button-clicked', self.go_to_category)
+
+        self._bottom_bar = Gtk.EventBox()
+        self._bottom_bar.set_size_request(-1, 70)
+
+        self._vbox.pack_start(self._menu_bar, False, False, 0)
+        self._vbox.pack_start(self._main_content, False, False, 0)
+
+        # we are ready to display the gui, hence kill the splash
+        os.system('/usr/bin/kano-stop-splash')
+
+        # init home screen
+        self.go_to_category(self._menu_bar.home_button, start_screen)
+        self.show_all()
+
+    def pack_in_main_content(self, widget):
+        self._main_content.add(widget)
+
+    def empty_main_content(self):
+        for child in self._main_content.get_children():
+            self._main_content.remove(child)
+
+    def pack_in_bottom_bar(self, widget):
+        self._bottom_bar.add(widget)
+
+    def add_bottom_bar(self):
+        has_bottom_bar = True
+        for child in self._vbox.get_children():
+            if child == self._bottom_bar:
+                has_bottom_bar = False
+
+        if has_bottom_bar:
+            self._vbox.pack_end(self._bottom_bar, False, False, 0)
+
+    def remove_bottom_bar(self):
+        for child in self._vbox.get_children():
+            if child == self._bottom_bar:
+                self._vbox.remove(self._bottom_bar)
+                return
+
+    def empty_bottom_bar(self):
+        for child in self._bottom_bar.get_children():
+            self._bottom_bar.remove(child)
+
+    def go_to_category(self, button, page):
+
+        refs = {
+            MenuBar.CHARACTER_STR: CharacterDisplay,
+            MenuBar.BADGES_STR: BadgeScreen,
+            MenuBar.QUESTS_STR: QuestList,
+        }
+
+        if not page:
+            page = MenuBar.CHARACTER_STR
+
+        page = page.upper()
+
+        if page not in refs:
+            raise Exception("Page {} not found!".format(page))
+
+        module = refs[page]
+        self.empty_main_content()
+        self.empty_bottom_bar()
+
+        if page == MenuBar.QUESTS_STR:
+            self.remove_bottom_bar()
+        else:
+            self.add_bottom_bar()
+
+        module(self)
+        # This is because of old code.
+        # if page == "SAVES":
+        #    module.activate(self)
+        # else:
+        #    module(self)
+
+    @property
+    def menu_bar(self):
+        return self._menu_bar
+
+if __name__ == '__main__':
+
+    args = docopt.docopt(__doc__)
+
+    try:
+        start_from = args['--screen'] if args['--screen'] != 'none' else None
+        mw = MainWindow(start_from)
+        mw.show_all()
+        Gtk.main()
+    except:
+        os.system('kano-stop-splash')
+        raise

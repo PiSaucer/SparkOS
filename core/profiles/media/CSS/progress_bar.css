@@ -1,0 +1,38 @@
+/**
+ * progress_bar.css
+ *
+ * Copyright (C) 2014 - 2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * This controls the styling of the progress bar.
+ *
+ * Orange progress bar shown just below top bar
+ */
+
+
+.progress_bar {
+    color: @kano_orange;
+    background: @kano_orange;
+}
+.progress_background {
+    background: @kano_orange;
+    border-radius: 3px;
+}
+.progress_background label {
+    color: #ffffff;
+    font-family: Bariol Bold;
+    font-size: 13pt;
+}
+.endpoint_background {
+    background: #939087;
+    /*color: #939087;*/
+}
+.endpoint_background label {
+    color: #ffffff;
+    font-family: Bariol Bold;
+    font-size: 13pt;
+}
+.rest_of_bar {
+    color: @inactive_writing;
+    background: @inactive_writing;
+}

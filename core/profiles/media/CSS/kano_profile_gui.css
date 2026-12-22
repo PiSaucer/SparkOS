@@ -1,0 +1,245 @@
+/**
+ * kano_profile_gui.css
+ *
+ * Copyright (C) 2014 - 2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * This controls the styles for the kano-profile-gui application
+ */
+
+/* Define colours */
+@define-color menu_bar_active #555555;
+@define-color menu_bar_inactive #aaaaaa;
+@define-color menu_bar_background #ffffff;
+@define-color hover_box_background #44423d;
+
+/* The menu bar specific styling */
+
+.home_button {
+    background: transparent;
+    padding: 30px 50px 30px 30px;
+}
+
+.home_button .menu_bar_button label {
+    color: @menu_bar_inactive;
+}
+.home_button label:disabled {
+    background: transparent;
+}
+.home_button_active .menu_bar_button_active label {
+    color: @menu_bar_active;
+}
+.home_button_title {
+    font-family: Bariol Bold;
+    font-size: 17pt;
+}
+.home_button_description {
+    font-family: Bariol;
+    font-size: 13pt;
+}
+.home_button_name {
+    color: @menu_bar_active;
+    font-family: Bariol Bold;
+    font-size: 20pt;
+}
+.home_button_level {
+    color: @menu_bar_active;
+    font-family: Bariol;
+    font-size: 13pt;
+}
+
+.character_cog {
+    background: #ffffff;
+}
+
+.character_cog label {
+    background: transparent;
+    color: @kano_orange;
+    font-family: Bariol Bold;
+    font-size: 15pt;
+}
+
+.character_cog label:hover {
+    background: transparent;
+    color: @kano_orange;
+    font-family: Bariol Bold;
+    font-size: 15pt;
+}
+
+.character_cog:hover {
+    background: #dddddd;
+}
+
+/* The bar at the top that mimics the window bar */
+.menu_bar_container {
+    background: @menu_bar_background;
+}
+.menu_bar_button {
+    background: transparent;
+    padding: 20px 20px 0px 20px;
+}
+.menu_bar_button label {
+    font-family: Bariol Bold;
+    font-size: 13pt;
+    color: @menu_bar_inactive;
+}
+.menu_bar_button label:disabled {
+    background: transparent;
+}
+.menu_bar_button.selected label {
+    color: @menu_bar_active;
+}
+.close_button {
+    background: #ffffff;
+}
+
+/* This is the empty box on the table UI */
+.emptybox {
+    background: #e7e7e7;
+    color: #e7e7e7;
+}
+
+/* Writing next to padlocks indicating how many badges/environemnts are locked/unlocked */
+.padlock_label {
+    font-family: Bariol Bold;
+    font-size: 15pt;
+    color: @inactive_writing;
+}
+/* Testing classes */
+.white {
+    background: #ffffff;
+    color: #ffffff;
+    font-family: Bariol Bold;
+    font-size: 13pt;
+}
+.black {
+    background: #000000;
+    color: #000000;
+}
+.transparent {
+    background: transparent;
+}
+
+/*** GtkSwitch styling ****/
+
+/* Custom slider CSS */
+switch {
+    -GtkSwitch-slider-length: 5px;
+    -GtkRange-slider-width: 5px;
+    -GtkRange-trough-border: 0;
+    -GtkScale-slider-length: 5px;
+    /*-GtkWidget-focus-line-width: 5;*/ /* Should be 0 */
+    /*-GtkSwitch-value-spacing: 7;*/
+    -GtkSwitch-trough-height: 10px;
+    -GtkSwitch-trough-length: 20px;
+    -GtkSwitch-slider-length: 5px;
+    -GtkSwitch-slider-width: 5px;
+    -GtkSwitch-trough-border: 0px;
+
+}
+
+switch trough {
+    border-radius: 20px;
+    background: @kano_green;
+    color: @kano_green;
+    font-family: Bariol;
+    font-size: 5pt;
+}
+switch slider {
+    border-radius: 20px;
+    background: #ffffff;
+    border-color: @kano_green;
+    border-width: 1px;
+    border-style: solid;
+    /*padding: 6px;*/
+}
+
+
+/* Project UI screen */
+.project_item_title {
+    font-family: Bariol Bold;
+    font-size: 18pt;
+    color: @active_writing;
+}
+.project_item_time {
+    font-family: Bariol Bold;
+    font-size: 14pt;
+    color: @inactive_writing;
+}
+.project_list_background {
+    background: #f0f0f0
+}
+.project_make_button {
+    background: @kano_orange;
+    padding: 0px 20px 0px 20px;
+    font-family: Bariol Bold;
+    font-size: 15pt;
+    border-radius: 3px;
+}
+.project_make_button label {
+    color: #ffffff;
+}
+
+/* All below are used in the refactor of kano_profile_gui */
+/* Info screen oof individual badges/environments/avatars */
+
+
+/* Used on the badge info screen */
+.info_heading {
+    font-family: Bariol Bold;
+    font-size: 20pt;
+    color: @title_color;
+    padding: 40px 30px 15px 30px;
+}
+.info_paragraph {
+    font-family: Bariol;
+    font-size: 14pt;
+    color: @subheading_color;
+    padding: 10px 30px;
+}
+
+.info_box {
+    background: #ffffff;
+    border-radius: 4px;
+}
+
+.navigation_button {
+    background: #ffffff;
+}
+
+.navigation_button.back {
+    padding: 0px 0px 25px 40px;
+}
+
+.navigation_button.next {
+    padding: 0px 40px 25px 0px;
+}
+
+.navigation_button.middle {
+    padding: 0px 0px 25px 0px;
+}
+
+.navigation_button label {
+    color: @menu_bar_active;
+    font-family: Bariol Bold;
+    font-size: 13pt;
+}
+
+.navigation_button label:disabled {
+    color: @menu_bar_inactive;
+    font-family: Bariol Bold;
+    font-size: 14pt;
+    background: #ffffff;
+}
+
+.navigation_button image:disabled {
+    opacity: 0;
+}
+
+.button_divider {
+    color: @menu_bar_inactive;
+}
+
+.locked_translucent {
+    background: alpha(#dddddd, 0.5);
+}
