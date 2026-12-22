@@ -1,0 +1,20 @@
+.modal-overlay.flexcenter-top(ng-if='nextModal')
+    .modal-inner.modal-next-challenge.center
+        .cover(ng-style='{ "background-image": "url(" + _config.UI_ROOT + "assets/challenges/images/" + next.cover +")" }')
+
+        button.close(ng-click='closeNextModal()'): i.icon-cross
+
+        .detail
+
+            .title
+                | ${{ partial.next_up }}$
+                span {{ next.title }}
+
+                a.button.button-success(ng-href='/challenges/{{selectedWorld.id}}' ng-if='next.locked') {{ selectedWorld ? ${{ partial.back_to_world }}$ : '${{ challenge.menu }}$' }}
+
+                a.button.button-success(ng-href='/challenge/{{selectedWorld.id}}/{{next.id}}' ng-if='!next.locked') ${{ challenge.start }}$
+
+            p.description {{ next.description }}
+
+            p.description.small(ng-if='next.locked') ${{ partial.come_back_tomorrow_to_continue }}$
+

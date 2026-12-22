@@ -1,0 +1,49 @@
+.draw-display
+
+    .display: .padded: .inner
+
+        canvas(
+            ng-mousemove='displayMousePos($event)',
+            ng-mouseleave='displayCoordsPos()'
+            )
+
+        .cursor(ng-style='{ left: cursorPosition.x + "px", top: cursorPosition.y + "px" }')
+
+        .error-display(ng-if='error', ng-class='"error-" + error.type')
+
+            h3
+                | ${{ directive.error }}$ 
+                span(ng-if='error.row !== null') ${{ directive.error_line }}$
+
+            p ${{ directive.error_text }}$
+
+    .actions(ng-class="mode")
+        
+        .position-indicator
+            i(ng-class="{'icon-mouse-pointer': mouse, 'icon-plus': !mouse}")
+            |  x: {{ coordsPosition.x }} y: {{ coordsPosition.y }}
+
+        a.action.action-share(ng-if='mode === "playground" || sharing', ng-click='setOpenModal("share")')
+            i.icon-share
+            | ${{ directive.share }}$
+
+        a.action.action-save(ng-if='mode === "playground"', ng-click='save()')
+            i.icon-save
+            | ${{ directive.save }}$
+
+        a.action.action-reset(ng-if='mode === "challenge"', ng-click='resetCode()')
+            i.icon-reset
+            | ${{ directive.reset }}$
+
+        a.action.action-set-wallpaper(ng-if='canSetWallapper() && mode === "playground"', ng-click='setWallpaper()')
+            i.icon-reset
+            | ${{ directive.set_wallpaper }}$
+
+        .action.action-load(ng-show='mode === "playground"')
+            i.icon-arrow-up
+            | ${{ directive.load }}$
+            input.file-load(type='file', accept='.draw')
+
+export-modal(display='this', action='"save"')
+export-modal(display='this', action='"share"')
+

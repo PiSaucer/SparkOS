@@ -1,0 +1,13 @@
+.modal-overlay(ng-if='shareModal && creation')
+    .modal-inner.modal-share-creation.center
+
+        .cover(ng-style='{ "background-image": "url(" + creation.cover_url + ")" }')
+
+        //- button.close(ng-click='closeShareModal()'): i.icon-cross
+
+        .detail(ng-if='!mailTab')
+
+            .title
+                span {{ creation.title }}
+
+            p.description {{ creation.description }}
