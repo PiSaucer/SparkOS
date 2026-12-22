@@ -1,0 +1,12 @@
+table Icon
+  Caption:
+  AppID: Make Snake
+  Command: /bin/bash -i -c "/usr/bin/kano-launcher \"/usr/share/make-snake/snake-launch.sh\" \"make-snake\""
+  Singleton: true
+  Icon: /usr/share/kano-desktop/icons/snake.png
+  IconHover: /usr/share/kano-desktop/icons/Snake-hover.png
+  HoverXOffset: 0
+  Relative-To: grid
+  X: 0
+  Y: 0
+end

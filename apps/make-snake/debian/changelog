@@ -1,0 +1,390 @@
+make-snake (4.3.0-0) unstable; urgency=low
+
+  * Remove option to share from the python snake command
+
+ -- Team Kano <dev@kano.me>  Tue, 2 Jul 2019 15:17:00 +0100
+
+make-snake (3.14.0-0) unstable; urgency=low
+
+  * Applied changes from v3.9.2 es_AR backports to latest
+  * Added Loading animation splash window
+  * Removed deprecated game launcher from Overworld
+
+ -- Team Kano <dev@kano.me>  Mon, 4 Dec 2017 18:59:00 +0100
+
+make-snake (3.12.1-0) unstable; urgency=low
+
+  * Replaced Dashboard position of Youtube with Make Snake
+
+ -- Team Kano <dev@kano.me>  Mon, 25 Sep 2017 15:29:00 +0000
+
+make-snake (3.9.2-0) unstable; urgency=low
+
+  * Fixed launching app with localisation from kdesktop (backport)
+
+ -- Team Kano <dev@kano.me>  Fri, 6 Oct 2017 11:52:00 +0000
+
+make-snake (3.0.0-1) unstable; urgency=low
+
+  * Added game launcher for Kano Overworld
+
+ -- Team Kano <dev@kano.me>  Thu, 8 Apr 2016 15:29:00 +0000
+
+make-snake (2.3.0-1) unstable; urgency=low
+
+  * Integrate with latest kano-profile
+
+ -- Team Kano <dev@kano.me>  Thu, 2 Oct 2014 21:19:06 +0000
+
+make-snake (1.3-1) unstable; urgency=low
+
+  * Added Share functionality
+
+ -- Team Kano <dev@kano.me>  Thu, 2 Oct 2014 21:19:06 +0000
+
+make-snake (1.2-1) unstable; urgency=low
+
+  * Added Reset option
+
+ -- Team Kano <dev@kano.me>  Thu, 27 Feb 2014 17:19:06 +0000
+
+make-snake (1.1-1) unstable; urgency=low
+
+  * Reviewing for release
+
+ -- Team Kano <dev@kano.me>  Thu, 27 Feb 2014 17:19:06 +0000
+
+make-snake (1.0-54) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6b4b8d26.
+
+ -- Team Kano <dev@kano.me>  Thu, 27 Feb 2014 17:19:06 +0000
+
+make-snake (1.0-53) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1671cd1c.
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Feb 2014 21:02:37 +0000
+
+make-snake (1.0-52) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 0d18c311.
+
+ -- Team Kano <dev@kano.me>  Tue, 25 Feb 2014 15:47:45 +0000
+
+make-snake (1.0-51) unstable; urgency=low
+
+  * Package rebuilt, updated to revision a2206acf.
+
+ -- Team Kano <dev@kano.me>  Mon, 24 Feb 2014 21:03:26 +0000
+
+make-snake (1.0-50) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 00264517.
+
+ -- Team Kano <dev@kano.me>  Fri, 21 Feb 2014 21:00:39 +0000
+
+make-snake (1.0-49) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 917e2d71.
+
+ -- Team Kano <dev@kano.me>  Tue, 18 Feb 2014 15:25:53 +0000
+
+make-snake (1.0-48) unstable; urgency=low
+
+  * Package rebuilt, updated to revision e7d3a64d.
+
+ -- Team Kano <dev@kano.me>  Fri, 14 Feb 2014 21:03:16 +0000
+
+make-snake (1.0-47) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 70bd7305.
+
+ -- Team Kano <dev@kano.me>  Fri, 14 Feb 2014 15:13:55 +0000
+
+make-snake (1.0-46) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5f826b03.
+
+ -- Team Kano <dev@kano.me>  Thu, 06 Feb 2014 02:25:09 +0000
+
+make-snake (1.0-45) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6b7e02ef.
+
+ -- Team Kano <dev@kano.me>  Wed, 05 Feb 2014 02:26:22 +0000
+
+make-snake (1.0-44) unstable; urgency=low
+
+  * Package rebuilt, updated to revision e37d8b2c.
+
+ -- Team Kano <dev@kano.me>  Thu, 30 Jan 2014 02:26:00 +0000
+
+make-snake (1.0-43) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 9c5d9062.
+
+ -- Team Kano <dev@kano.me>  Fri, 17 Jan 2014 11:26:45 +0000
+
+make-snake (1.0-42) unstable; urgency=low
+
+  * Package rebuilt, updated to revision e8e9f5c9.
+
+ -- Team Kano <dev@kano.me>  Fri, 17 Jan 2014 10:13:15 +0000
+
+make-snake (1.0-41) unstable; urgency=low
+
+  * Package rebuilt, updated to revision f3a4b814.
+
+ -- Team Kano <dev@kano.me>  Fri, 17 Jan 2014 09:53:57 +0000
+
+make-snake (1.0-40) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2747f990.
+
+ -- Team Kano <dev@kano.me>  Wed, 15 Jan 2014 02:24:03 +0000
+
+make-snake (1.0-39) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1d8e7aea.
+
+ -- Team Kano <dev@kano.me>  Mon, 13 Jan 2014 11:37:44 +0000
+
+make-snake (1.0-38) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 06141187.
+
+ -- Team Kano <dev@kano.me>  Sat, 11 Jan 2014 02:50:08 +0000
+
+make-snake (1.0-37) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5aeeac13.
+
+ -- Team Kano <dev@kano.me>  Sat, 04 Jan 2014 02:15:29 +0000
+
+make-snake (1.0-36) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 63a3f6a5.
+
+ -- Team Kano <dev@kano.me>  Fri, 03 Jan 2014 02:18:04 +0000
+
+make-snake (1.0-35) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 51985c33.
+
+ -- Team Kano <dev@kano.me>  Thu, 02 Jan 2014 03:11:47 +0000
+
+make-snake (1.0-34) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 7d548db2.
+
+ -- Team Kano <dev@kano.me>  Wed, 01 Jan 2014 03:10:58 +0000
+
+make-snake (1.0-33) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5bdbc70f.
+
+ -- Team Kano <dev@kano.me>  Tue, 31 Dec 2013 03:12:02 +0000
+
+make-snake (1.0-32) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 691b635f.
+
+ -- Team Kano <dev@kano.me>  Mon, 30 Dec 2013 03:10:50 +0000
+
+make-snake (1.0-31) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 31a842d2.
+
+ -- Team Kano <dev@kano.me>  Sun, 29 Dec 2013 03:10:16 +0000
+
+make-snake (1.0-30) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2abd7de7.
+
+ -- Team Kano <dev@kano.me>  Sat, 28 Dec 2013 03:10:16 +0000
+
+make-snake (1.0-29) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 7e7daaaf.
+
+ -- Team Kano <dev@kano.me>  Fri, 27 Dec 2013 03:10:24 +0000
+
+make-snake (1.0-28) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 4d6abe58.
+
+ -- Team Kano <dev@kano.me>  Thu, 26 Dec 2013 03:09:48 +0000
+
+make-snake (1.0-27) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 9a86839e.
+
+ -- Team Kano <dev@kano.me>  Wed, 25 Dec 2013 03:10:26 +0000
+
+make-snake (1.0-26) unstable; urgency=low
+
+  * Package rebuilt, updated to revision f429d670.
+
+ -- Team Kano <dev@kano.me>  Tue, 24 Dec 2013 03:10:06 +0000
+
+make-snake (1.0-25) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 10ba36dd.
+
+ -- Team Kano <dev@kano.me>  Mon, 23 Dec 2013 03:10:22 +0000
+
+make-snake (1.0-24) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 4b3df810.
+
+ -- Team Kano <dev@kano.me>  Sun, 22 Dec 2013 03:10:23 +0000
+
+make-snake (1.0-23) unstable; urgency=low
+
+  * Package rebuilt, updated to revision da481351.
+
+ -- Team Kano <dev@kano.me>  Sat, 21 Dec 2013 03:10:31 +0000
+
+make-snake (1.0-22) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 272a3f63.
+
+ -- Team Kano <hello@kano.me>  Fri, 20 Dec 2013 14:13:13 +0000
+
+make-snake (1.0-21) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6ea2dcc6.
+
+ -- Team Kano <hello@kano.me>  Fri, 20 Dec 2013 02:23:17 +0000
+
+make-snake (1.0-20.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Package rebuilt, updated to revision 9faf21d5.
+
+ -- Team Kano <hello@kano.me>  Tue, 17 Dec 2013 02:56:24 +0000
+
+make-snake (1.0-20) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 7d3ca8ab.
+
+ -- Team Kano <dev@kano.me>  Fri, 13 Dec 2013 02:28:00 +0000
+
+make-snake (1.0-19) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 0b4d3509.
+
+ -- Team Kano <dev@kano.me>  Mon, 09 Dec 2013 18:16:36 +0000
+
+make-snake (1.0-18) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2c4c95cc.
+
+ -- Team Kano <dev@kano.me>  Mon, 09 Dec 2013 03:05:25 +0000
+
+make-snake (1.0-17) unstable; urgency=low
+
+  * Package rebuilt, updated to revision b0f36d10.
+
+ -- Team Kano <dev@kano.me>  Sun, 08 Dec 2013 03:04:37 +0000
+
+make-snake (1.0-16) unstable; urgency=low
+
+  * Package rebuilt, updated to revision ff7bd16d.
+
+ -- Team Kano <dev@kano.me>  Sat, 07 Dec 2013 03:04:57 +0000
+
+make-snake (1.0-15) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6b9f7fd1.
+
+ -- Team Kano <dev@kano.me>  Thu, 05 Dec 2013 19:06:38 +0000
+
+make-snake (1.0-14) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 67d2a6d5.
+
+ -- Team Kano <dev@kano.me>  Wed, 04 Dec 2013 09:29:48 +0000
+
+make-snake (1.0-13) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 509a0913.
+
+ -- Team Kano <dev@kano.me>  Wed, 04 Dec 2013 03:03:47 +0000
+
+make-snake (1.0-12) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 826faddd.
+
+ -- Team Kano <dev@kano.me>  Tue, 03 Dec 2013 22:48:18 +0000
+
+make-snake (1.0-11) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 3965e8d7.
+
+ -- Team Kano <dev@kano.me>  Mon, 02 Dec 2013 22:28:09 +0000
+
+make-snake (1.0-10) unstable; urgency=low
+
+  * Package rebuilt, updated to revision cdefa234.
+
+ -- Team Kano <dev@kano.me>  Fri, 29 Nov 2013 22:36:09 +0000
+
+make-snake (1.0-9) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2e0e925d.
+
+ -- Team Kano <dev@kano.me>  Wed, 27 Nov 2013 22:11:01 +0000
+
+make-snake (1.0-8) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 719e8482.
+
+ -- Team Kano <dev@kano.me>  Tue, 26 Nov 2013 22:06:33 +0000
+
+make-snake (1.0-7) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5024ebc9.
+
+ -- Team Kano <dev@kano.me>  Mon, 25 Nov 2013 22:13:38 +0000
+
+make-snake (1.0-6) unstable; urgency=low
+
+  * Package rebuilt, updated to revision dce8543f.
+
+ -- Team Kano <dev@kano.me>  Thu, 21 Nov 2013 20:25:43 +0000
+
+make-snake (1.0-5) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1f58fb53.
+
+ -- Team Kano <dev@kano.me>  Tue, 19 Nov 2013 12:39:29 +0000
+
+make-snake (1.0-4) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 8d6a938a.
+
+ -- Team Kano <dev@kano.me>  Thu, 24 Oct 2013 22:02:06 +0100
+
+make-snake (1.0-3) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5b05c0d5.
+
+ -- Team Kano <dev@kano.me>  Wed, 23 Oct 2013 17:03:47 +0100
+
+make-snake (1.0-2) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5b05c0d5.
+
+ -- Team Kano <dev@kano.me>  Wed, 23 Oct 2013 17:02:24 +0100
+
+make-snake (1.0-1.1) unstable; urgency=low
+
+  [ root ]
+  * Initial release. (Closes: #XXXXXX)
+
+  [ Team Kano ]
+  * Package rebuilt, updated to revision d249be6b.
+
+ -- Team Kano <dev@kano.me>  Mon, 21 Oct 2013 17:05:55 +0100

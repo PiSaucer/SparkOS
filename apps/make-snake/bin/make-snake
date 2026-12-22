@@ -1,0 +1,352 @@
+#!/bin/bash
+
+# make-snake
+#
+# Copyright (C) 2014, 2015 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+
+
+# Kanotracker keeps a log on how much we play make-snake
+SELF_PID=$$
+kano-tracker-ctl session start "make-snake" $SELF_PID
+function kanotracker {
+    kano-tracker-ctl session end "make-snake" $SELF_PID
+}
+trap kanotracker EXIT
+
+wmctrl -r "Make Snake" -b toggle,maximized_vert,maximized_horz
+
+dir="/usr/share/make-snake"
+
+. gettext.sh
+export TEXTDOMAIN="make-snake"
+
+function breakline
+{
+    echo -ne "\n"
+}
+
+function header
+{
+    clear
+    breakline
+    breakline
+    echo "    .-----------------------------------------------------------."
+    echo "    |  .---._____     ______     ______     ______     _____    |"
+    echo "    | (  8  ____ \___/ ____ \___/ ____ \___/ ____ \___/ ____\`=- |"
+    echo "    |  '---'    \_____/    \_____/    \_____/    \_____/        |"
+    echo "    |   __  __       _            ____              _           |"
+    echo "    |  |  \/  | __ _| | _____    / ___| _ __   __ _| | _____    |"
+    echo "    |  | |\/| |/ _\` | |/ / _ \   \___ \| '_ \ / _\` | |/ / _ \   |"
+    echo "    |  | |  | | (_| |   <  __/    ___) | | | | (_| |   <  __/   |"
+    echo "    |  |_|  |_|\__,_|_|\_\___|   |____/|_| |_|\__,_|_|\_\___|   |"
+    echo "    |                                                           |"
+    echo "    '-----------------------------------------------------------'"
+    breakline
+    breakline
+    sleep 1
+}
+
+function inputLoop
+{
+    while true; do
+        read -erp $'    \1\e[96m\2>\1\e[0m\2 ' command
+        history -s $command
+        commandstr=$1
+        if [ -z "$command" ]; then
+            colourEcho "`eval_gettext "{{6 - }} {{5 Need to enter a command: }} {{2 \\\$commandstr }} {{5 or }} {{2 exit }}"`"
+        elif [ "$command" == "$1" ] || [ "$command" == "$2" ]; then
+            break
+        elif [ "$command" == "exit" ]; then
+            exit
+        fi
+        colourEcho "`eval_gettext "Type {{2 \\\$commandstr }} then {{1 ENTER }}"`"
+        breakline
+    done
+}
+
+function saveLevelFromArg
+{
+    # Save level
+    kano-profile-cli save_app_state_variable make-snake level $1
+}
+
+function saveLevel
+{
+    # Increase stage and save level
+    stage=`expr $stage + 1`
+    # We use mod because after reset first level is 10 rather than 0
+    mod_stage=$(($stage % 10))
+    # Calculate experience gained from last challenge
+    gained_exp=`kano-profile-cli save_app_state_variable_get_xp_diff make-snake level $stage`
+}
+
+function loadLevel
+{
+    kano-profile-cli load_app_state_variable make-snake level
+}
+
+function printGainedExp
+{
+    if [ "$gained_exp" -gt 0 ]; then
+        breakline
+        typewriter_echo "`eval_gettext "Fantastic! You gained {{2 \\\$gained_exp }} experience points!"`" 0 2 1 0
+    fi
+}
+
+function colourEcho
+{
+    echo -n "    "
+    colour_echo "$1"
+}
+
+function ensureContentDir
+{
+    # ensure that the content dir exists and it contains the default theme
+    for f in ~/Snake-content/*.xml; do
+        if [ ! -e "$f" ]; then
+            mkdir -p ~/Snake-content
+            cp /usr/share/make-snake/custom-theme.xml ~/Snake-content/
+        fi
+    done
+}
+
+function getLastCreatedTheme
+{
+    filename=`ls -t ~/Snake-content/*.xml | head -n1`
+    theme_name=`basename $filename .xml`
+}
+
+# Disable
+stty intr undef
+
+stage=0
+mod_stage=0
+ensureContentDir
+
+# Check first level
+if [ `loadLevel` == "VARIABLE_NOT_FOUND" ]; then
+    saveLevelFromArg 0
+else
+    # Load the level
+    stage=`loadLevel`
+    # We use mod because after reset first level is 10 rather than 0
+    mod_stage=$(($stage % 10))
+    if [ ! "$mod_stage" -ge 8 ] && [ ! "$mod_stage" -eq 0 ]; then
+        header
+        typewriter_echo "`gettext "Where were we..."`" 0 2 1 0
+    fi
+fi
+
+kano-stop-splash
+
+# Exercise 1: 'press ENTER'
+if [ "$mod_stage" -eq 0 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [1/9]: Let's play!}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Snake is one of the oldest and coolest games."`" 0 2 1 0
+    typewriter_echo "`gettext "Eat apples, but don't bite your tail!"`" 0 2 1 0
+    typewriter_echo "`gettext "Press {{1 ENTER }} to see what you'll make!"`" 0 0 1 0
+
+    read
+    # tutorial mode (-m), slow (-s s), large (-b l), 80s (-t 80s)
+    python -B $dir -m -s s -b l -t 80s
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 2: 'python snake'
+if [ "$mod_stage" -eq 1 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [2/9]: Your first spell}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Ready to make it?"`" 0 2 1 0
+    typewriter_echo "`gettext "Let's start simple."`" 0 2 1 0
+    typewriter_echo "`gettext "Type {{2 python snake }} then press {{1 ENTER }}."`" 0 2 1 0
+    typewriter_echo "`gettext "This is a Linux command - a spell that your computer's brain understands."`" 0 2 1 0
+    typewriter_echo "`gettext "You can type {{2 exit }} at any point to quit."`" 0 2 1 0
+
+    inputLoop 'python snake'
+    # tutorial mode (-m), slow (-s s)
+    python -B $dir -m -s s
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 3: 'python snake -b m'
+if [ "$mod_stage" -eq 2 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [3/9]: Game changer}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Want to make the game tougher?"`" 0 2 1 0
+    typewriter_echo "`gettext "{{2 python snake }} launches the game."`" 0 2 1 0
+    typewriter_echo "`gettext "But you can write parameters after {{2 python snake }} to change how the game works."`" 0 2 1 0
+    typewriter_echo "`gettext "You can make the board medium size with {{2 python snake -b m }}"`" 0 2 1 0
+
+    inputLoop 'python snake -b m' 'python snake --board m'
+    # tutorial mode (-m), medium (-b m), slow (-s s)
+    python -B $dir -m -b m -s s
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 4: 'python snake -l 3'
+if [ "$mod_stage" -eq 3 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [4/9]: Long live Snake}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Another way to change the game is to add extra lives!"`" 0 2 1 0
+    typewriter_echo "`gettext "You can add extra lives by adding {{2 --lives }} and a number after {{2 python snake }}."`" 0 2 1 0
+    typewriter_echo "`gettext "{{2 python snake }} is a command, and {{2 --lives }} is an argument."`" 0 2 1 0
+    typewriter_echo "`gettext "Type {{2 python snake --lives 3 }} to make a game with three lives."`" 0 2 1 0
+
+    inputLoop 'python snake --lives 3' 'python snake -l 3'
+    # tutorial mode (-m), 3 lives (-l 3)
+    python -B $dir -ml 3
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 5: 'python snake -s f'
+if [ "$mod_stage" -eq 4 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [5/9]: Speed it up}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Another way to increase difficulty is by changing the Snake's speed."`" 0 2 1 0
+    typewriter_echo "`gettext "We use the {{2 -s}} argument, with an {{2 f}} option to choose fast."`" 0 2 1 0
+    typewriter_echo "`gettext "Let's try a fast game! {{2 python snake -s f }}"`" 0 2 1 0
+
+    inputLoop 'python snake -s f' 'python snake --speed f'
+    python -B $dir -ms f
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 6: 'python snake -t jungle'
+if [ "$mod_stage" -eq 5 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [6/9]: Amazon style}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "You are changing Snake using computer commands."`" 0 2 1 0
+    typewriter_echo "`gettext "Now try modifying its theme (how Snake looks)."`" 0 2 1 0
+    typewriter_echo "`gettext "Type {{2 python snake -t jungle }} to play Amazon style!"`" 0 2 1 0
+
+    inputLoop 'python snake -t jungle' 'python snake --theme jungle'
+    python -B $dir -mt jungle
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 7: 'python snake -e'
+if [ "$mod_stage" -eq 6 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [7/9]: Make my own theme}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Do you know you can even create your own themes?"`" 0 2 1 0
+    typewriter_echo "`gettext "Type {{2 python snake -e }} to open the theme editor."`" 0 2 1 0
+
+    inputLoop 'python snake -e' 'python snake --editor'
+    python -B $dir -me
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 8: 'python snake -t custom-theme'
+if [ "$mod_stage" -eq 7 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [8/9]: Show your colours}}"`"
+    breakline
+    breakline
+    getLastCreatedTheme
+    typewriter_echo "`gettext "It's looking good!"`" 0 2 1 0
+    typewriter_echo "`eval_gettext "Type {{2 python snake -t \\\$theme_name }} to play with the design that you saved in the editor."`" 0 2 1 0
+    inputLoop "python snake -t $theme_name" "python snake --theme $theme_name"
+    python -B $dir -mt $theme_name
+    saveLevel
+    printGainedExp
+fi
+
+# Exercise 9: 'python snake --help'
+if [ "$mod_stage" -eq 8 ]; then
+    header
+    colourEcho "`gettext "{{3Challenge [9/9]: Life saver}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Use the help option to learn all the different spells, with commands, arguments, and options."`" 0 2 1 0
+    typewriter_echo "`gettext "Type {{2 python snake --help }} to get help."`" 0 2 1 0
+
+    inputLoop 'python snake --help' 'python snake -h'
+    python -B $dir --help | sed "s/^/    /"
+    saveLevel
+    printGainedExp
+
+    breakline
+    typewriter_echo "`gettext "{{4 + }} {{3 Great! You've completed Make Snake!}}"`" 1 2 1 0
+    typewriter_echo "`gettext "Press {{1 ENTER }} to continue"`" 0 0 1 0
+    read
+fi
+
+# Playground
+if [ "$mod_stage" -ge 9 ]; then
+    header
+    colourEcho "`gettext "{{3Playground mode}}"`"
+    breakline
+    breakline
+    typewriter_echo "`gettext "Try what you have learned, type {{2 python snake --help }} for help"`" 0 2 1 0
+    # Infinite loop
+    while true; do
+        # Read command
+        read -erp $'    \1\e[96m\2>\1\e[0m\2 ' command
+        # Check for exit command
+        if [ "$command" == "exit" ]; then
+            exit 0
+        fi
+        history -s $command
+        # Check for correct command
+        array=($command)
+        len="${#array[@]}"
+        if [ $len -ge 2 ] && [ ${array[0]} == "python" ] && [ ${array[1]} == "snake" ]; then
+            # Parse commands
+            param=""
+            space=" "
+            for (( index=2; index<$len; index++ )); do
+                param=${param}${array[$index]}${space}
+            done
+            # Launch game
+            python -B $dir $param
+            rc=$?
+            # Check if snake exited due to parsing parameters
+            if [ $rc == 2 ]; then
+                breakline
+            # Check if the command contains a help option
+            elif [[ $param == *"--help"* ]] || [[ $param == *"-h"* ]]; then
+                breakline
+            # Check if command contains reset option
+            elif [[ $param == *"--reset"* ]] || [[ $param == *"-r"* ]]; then
+                typewriter_echo "`gettext "{{4 + }} {{3 Make Snake has been reset, closing now...}}"`" 1 2 1 0
+                exit 0
+            else
+                # Clean terminal + header
+                header
+                colourEcho "`gettext "{{3Playground mode}}"`"
+                breakline
+                breakline
+                colourEcho "`gettext "Remember: type {{2 python snake --help }} for help\n"`" 0 2 1 0
+            fi
+        else
+            colourEcho "`gettext "Need help? Type {{2 python snake --help }} or {{2 exit }} to finish."`" 0 2 1 0
+            breakline
+        fi
+    done
+fi
+
+exit 0
