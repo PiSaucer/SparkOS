@@ -1,0 +1,7 @@
+behave
+coverage-badge
+mock
+pyfakefs==3.3.0
+pytest
+pytest-cov
+pytest-flake8

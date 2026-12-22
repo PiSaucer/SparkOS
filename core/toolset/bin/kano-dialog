@@ -1,0 +1,51 @@
+#!/usr/bin/env python
+
+# kano-dialog
+#
+# Copyright (C) 2014 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+#
+# usage: kano-dialog title=title description=desc buttons=abc:orange:1,bcd:red:2
+#
+
+import os
+import sys
+
+
+if __name__ == '__main__' and __package__ is None:
+    dir_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    if dir_path != '/usr':
+        sys.path.insert(1, dir_path)
+
+from kano.gtk3.kano_dialog import parse_items, KanoDialog
+from kano.utils import is_number
+
+
+def main():
+    text = sys.argv[1:]
+    title, description, buttons, custom_widget, entry_bool, list_bool, scrolled_text, global_style, hide_from_taskbar = parse_items(text)
+    kdialog = KanoDialog(
+        title_text=title,
+        description_text=description,
+        button_dict=buttons,
+        widget=custom_widget,
+        has_entry=entry_bool,
+        has_list=list_bool,
+        scrolled_text=scrolled_text,
+        global_style=global_style,
+        hide_from_taskbar=hide_from_taskbar)
+    response = kdialog.run()
+
+    # Printing out response means we can read the return value in bash via
+    # var = $(kano-dialog button=ok,return_value:ok)
+    # echo $var
+    print response
+
+    if is_number(response):
+        sys.exit(response)
+
+if __name__ == '__main__':
+    if len(sys.argv) == 1:
+        sys.exit('Nothing to display!')
+    main()

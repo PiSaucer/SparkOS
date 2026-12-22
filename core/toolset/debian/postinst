@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# postinst
+#
+# Copyright (C) 2014-2016 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+
+TMP_FILE=/tmp/kano-toolset_conf
+
+case "$1" in
+    configure)
+        if [ "$2" != "" ]; then
+            # When separating utils into submodules, the .pyc isn't deleted
+            if `dpkg --compare-versions $2 lt 2.3.0-2`; then
+                rm -f /usr/lib/python2.7/dist-packages/kano/utils.pyc
+            fi
+        fi
+
+        # Create custom sudoers file
+        echo 'Defaults env_keep += "KLOG_FORCE_FLUSH NO_AT_BRIDGE"' > $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-launcher" >> $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/is_internet" >> $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/sbin/ifplugstatus" >> $TMP_FILE
+
+        # The owner and group for the sudoers file must both be 0
+        chown root:root $TMP_FILE
+        # The file permissions must be set to 0440
+        chmod 0440 $TMP_FILE
+        # Move the file to the sudoers directory
+        mv $TMP_FILE /etc/sudoers.d/
+
+        # Configure kano.logging
+        if [ ! -f /etc/kano-logs.conf ]; then
+            cat >/etc/kano-logs.conf <<EOF
+log_level: error
+output_level: none
+EOF
+        fi
+
+	# kano-launcher is setuid root to allow use of CLONE_NEWUTS
+	chmod u+s /usr/bin/kano-launcher
+
+	# FIXME there is a problem with the interaction of udev and ifplugd.
+	# for now, disable the udev action script
+	chmod 644 /lib/udev/ifplugd.agent
+
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
