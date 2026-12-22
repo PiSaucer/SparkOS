@@ -1,0 +1,12 @@
+table Icon
+  Caption:
+  AppID: pcmanfm
+  Command: /usr/bin/kano-launcher "pcmanfm $HOME" "pcmanfm"
+  Singleton: true
+  Icon: /usr/share/kano-desktop/icons/kano-homefolder.png
+  IconHover: /usr/share/kano-desktop/icons/Home-hover.png
+  HoverXOffset: 0
+  Relative-To: grid
+  X: 6
+  Y: 0
+end

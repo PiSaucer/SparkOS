@@ -1,0 +1,19 @@
+#
+# kano-common-notifications
+#
+# Daemon to provide system wide notifications using QML
+#
+# FIXME: This service deprecates /usr/bin/kano-notifications-daemon
+# which is still contained in the kano-widgets package.
+#
+
+[Unit]
+Description=Kano user notifications daemon
+IgnoreOnIsolate=true
+
+[Service]
+ExecStart=/usr/bin/kano-notifications -d --sound=file:////usr/share/kano-media/sounds/kano_achievement_unlock.wav --timeout=3000
+Type=forking
+StandardOutput=syslog
+RestartSec=1
+Restart=always

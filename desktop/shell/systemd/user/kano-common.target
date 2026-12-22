@@ -1,0 +1,18 @@
+#
+# kano-common.service
+#
+# Common keep-alive services until logoff or shutdown
+#
+# Note that "Wanted" is a softer version of "Requires".
+# This unit will try to bring up all dependent services,
+# regardless if any should fail to start.
+#
+
+[Unit]
+Description=Kano Common User Services
+IgnoreOnIsolate=true
+Wants=kano-common-tracker.service kano-common-notifications.service \
+ kano-boards.service kano-speakerleds.service \
+ kano-common-keyboard.service kano-home-button.service \
+ kano-common-track-space.service kano-touch-flip.service \
+ kano-common-refresh-token.timer

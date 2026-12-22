@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# kano-uixinit-systemd
+#
+# Copyright (C) 2016 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+#  This script runs each time the Kano OS Desktop mode is reached.
+#  Most of the tasks have moved to /usr/bin/kano-ui-startup,
+#  since the introduction of Dashboard mode and systemd units.
+#
+
+# Just in case the cursor is missing, put it back.
+kano-dashboard-cursor --terminate
+
+exit 0

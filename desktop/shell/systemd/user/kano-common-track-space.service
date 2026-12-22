@@ -1,0 +1,11 @@
+#
+# kano-common-track-space.service
+#
+
+[Unit]
+Description=Kano SD card space tracking
+Requires=kano-common-tracker.service
+
+[Service]
+ExecStart=/usr/bin/kano-track-space
+

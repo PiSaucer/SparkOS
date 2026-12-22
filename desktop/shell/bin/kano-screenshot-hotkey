@@ -1,0 +1,59 @@
+#!/bin/bash
+
+# kano-screenshot-hotkey
+#
+# Copyright (C) 2014,2015 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+# This script is executed when the Screenshot hotkey is pressed. It saves a timestamped
+# image file under $dirname directory, which is created if it does not exist.
+#
+
+# pull i18n macros and set translation file
+. gettext.sh
+export TEXTDOMAIN="kano-desktop"
+
+lockfile="/var/run/lock/kano-screenshot-hotkey.lock"
+
+function unlock {
+    rm -f $lockfile
+}
+
+if [ -f $lockfile ]; then
+    # kano-screenshot is in progress
+    exit 1
+else
+    touch $lockfile
+    trap unlock EXIT
+fi
+
+# Create the screenshots directory if needed
+dirname=`echo $HOME/Screenshots`
+if [ ! -d "$dirname" ] && [[ $dirname == /home/* ]]; then
+    mkdir -p "$dirname"
+fi
+
+# Play camera shutter sound and take a screenshot
+aplay /usr/share/kano-media/sounds/kano_camera_shutter.wav
+kano-screenshot -f $dirname
+rc=$?
+
+if [ -p $notification_pipe ]; then
+
+    # Prepare a Desktop notification message
+    if [ $rc == 0 ]; then
+        title=`eval_gettext "Screenshot taken!"`
+        byline=`eval_gettext "You'll find it in ~/Screenshots"`
+    else
+        title=`eval_gettext "Could not take a screenshot"`
+        byline=""
+    fi
+
+    image="/usr/share/kano-screenshot/media/notification.png"
+    sound="/usr/share/kano-media/sounds/kano_open_app.wav"
+
+    message="{\"title\": \"$title\", \"byline\": \"$byline\", \"image\": \"$image\", \"sound\": \"$sound\"}"
+    echo $message >> $HOME/.kano-notifications.fifo
+fi
+
+exit $rc

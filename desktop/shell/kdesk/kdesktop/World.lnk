@@ -1,0 +1,15 @@
+table Icon
+  Caption:
+  AppID: /usr/bin/kano-world-launcher
+  Command: /usr/bin/kano-world-launcher
+  Singleton: true
+  Message: {75,38} Loading...
+  Icon: /usr/share/kano-desktop/icons/kano-world-launcher.png
+  HoverXOffset: 0
+  HAlign: right
+  Width: 250
+  Height: 90
+  Relative-To: top-right
+  X: 50
+  Y: 30
+end

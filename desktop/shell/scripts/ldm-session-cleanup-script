@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# ldm-session-cleanup-script
+#
+# Copyright (C) 2014,2015 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+#  https://wiki.ubuntu.com/LightDM
+#
+#  This script is called by lightm when the user logs off
+#  We collect the time the users spent on this session and save it on the tracker
+#
+
+su - $USER -c "kano-tracker-ctl session end logon-session 0"
+su - $USER -c "kano-tracker-ctl clear"
+su - $USER -c "kano-tracker-ctl new-token"
+su - $USER -c "kano-sync --upload-tracking-data --silent"
+
+# All user apps and keep-alive processes
+# are killed automatically by systemd, nothing to do here.
+
+exit 0

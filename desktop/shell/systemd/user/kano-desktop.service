@@ -1,0 +1,26 @@
+#
+# kano-desktop.service
+#
+# Starts the Desktop systemd service
+#
+# The "Requires" clause makes a the lxpanel start along with it,
+# which allows for grouping several services from this one.
+#
+# Forcibly closing scratch on termination, because it is sudoed
+# and is misteriously started outside systemd cgroup.
+#
+# On ExecStartPost we launch the touch home button, which guarantees
+# that Classic mode is ready, and the home button can work.
+#
+
+[Unit]
+Description=Kano Desktop Icons
+Requires=kano-desktop-lxpanel.service kano-desktop-uixinit.service
+AllowIsolate=yes
+Conflicts=kano-dashboard.service
+
+[Service]
+ExecStartPre=/usr/bin/kdesk-hourglass-app "lxpanel"
+ExecStart=/usr/bin/kdesk
+ExecStartPost=/usr/bin/kano-home-button-visible yes
+Environment="KDESK_EGLSAVER_LAYER=5"
