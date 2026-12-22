@@ -169,6 +169,7 @@ RPI_COMPUTE_3_KEY = 'RPI/Compute/3'
 RPI_2_B_KEY = 'RPI/2/B'
 RPI_3_KEY = 'RPI/3'
 RPI_3_PLUS_KEY = 'RPI/3/B+'
+RPI_5_KEY = 'RPI/5'
 
 
 # "performance" scores for RPi boards
@@ -183,6 +184,7 @@ RPI_2_B_SCORE = 5000
 RPI_COMPUTE_3_SCORE = 7000
 RPI_3_SCORE = 7000
 RPI_3_PLUS_SCORE = 8000
+RPI_5_SCORE = 16000
 
 RPI_1_CPU_PROFILE = 'rpi_1'
 RPI_2_CPU_PROFILE = 'rpi_2'
@@ -198,6 +200,12 @@ Lookup table with keys as given by get_rpi_model() containing:
     * 'performance' scores
 '''
 BOARD_PROPERTIES = {
+    RPI_5_KEY: {
+        'name': 'Raspberry Pi 5',
+        'cpu_profile': RPI_3_CPU_PROFILE,
+        'performance': RPI_5_SCORE,
+        'arch': 'armv8'
+    },
     RPI_A_KEY: {
         'name': 'Raspberry Pi A',
         'cpu_profile': RPI_1_CPU_PROFILE,
@@ -306,6 +314,8 @@ def get_rpi_model(revision=None, use_cached=True):
     """
     global _g_revision
 
+    from kano.logging import logger
+
     try:
         model_name = overclocked = ''
 
@@ -316,7 +326,10 @@ def get_rpi_model(revision=None, use_cached=True):
             revision_hex = 0
 
         # The order of checks here is done Descending by Most Likely Model.
-        if revision_hex & 0x00FFFFFF in (0x00A02082, 0x00A22082, 0x00A32082, 0x00A52082):
+        if (revision_hex & (1 << 23)) and ((revision_hex >> 4) & 0xFF) == 0x17:
+            model_name = RPI_5_KEY
+
+        elif revision_hex & 0x00FFFFFF in (0x00A02082, 0x00A22082, 0x00A32082, 0x00A52082):
             model_name = RPI_3_KEY
 
         elif revision_hex & 0x00FFFFFF in (0x00A01040, 0x00A01041, 0x00A21041, 0x00A22042):

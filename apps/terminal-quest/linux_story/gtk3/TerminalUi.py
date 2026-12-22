@@ -10,7 +10,7 @@ import os
 
 from gi import require_version
 require_version('Gtk', '3.0')
-require_version('Vte', '2.90')
+require_version('Vte', '2.91')
 
 from gi.repository import Vte, GLib, Gdk, Pango
 
@@ -21,15 +21,19 @@ class TerminalUi(Vte.Terminal):
         Vte.Terminal.__init__(self)
         self.__dark = dark
 
-        self.fork_command_full(
+        success, self._child_pid = self.spawn_sync(
             Vte.PtyFlags.DEFAULT,
             os.environ['HOME'],
             ["/bin/sh"],
-            [],
-            GLib.SpawnFlags.DO_NOT_REAP_CHILD,
+            None,
+            GLib.SpawnFlags.DEFAULT,
+            None,
             None,
             None
         )
+
+        if not success:
+            raise RuntimeError("Failed to start Terminal Quest shell")
 
         # This prevents the user scrolling back through the history
         # self.set_scrollback_lines(0)
@@ -47,19 +51,19 @@ class TerminalUi(Vte.Terminal):
         self.set_font(font_desc)
 
     def __apply_fg_and_bg_colours(self):
-        fg_color = Gdk.Color.parse("#ffffff")[1]
+        fg_color = Gdk.RGBA()
+        fg_color.parse("#ffffff")
         bg_color = self.__get_bg_colour()
         self.set_colors(fg_color, bg_color, [])
         self.show_all()
 
     def __get_bg_colour(self):
-        if self.__dark:
-            return Gdk.Color.parse("#260000")[1]
-        else:
-            return Gdk.Color.parse("#262626")[1]
+        color = Gdk.RGBA()
+        color.parse("#260000" if self.__dark else "#262626")
+        return color
 
     def feed_child(self, command):
-        Vte.Terminal.feed_child(self, command, len(command))
+        Vte.Terminal.feed_child(self, command.encode("utf-8"))
 
     def launch_command(self, command):
         command = "temp=$(tty) ; " + command + " > $temp | reset\n"
