@@ -1,0 +1,58 @@
+#!/usr/bin/python
+
+# kano-init-flow
+#
+# Copyright (C) 2015 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Main entry point to the application
+#
+
+"""
+kano-init-flow onboards users to Kano OS.
+
+Usage:
+  kano-init-flow [-d <stage-id>]
+
+Options:
+  -h, --help        Show this message.
+  -d, --debug=<id>  Launch in debug mode [default: none].
+"""
+
+import os
+import sys
+
+# Add the parent directory in the python path
+# TODO: move this elsewhere?
+if __name__ == '__main__' and __package__ is None:
+    dir_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    if dir_path != '/usr':
+        sys.path.insert(1, dir_path)
+
+
+import docopt
+from gi.repository import Gtk, GObject
+
+from kano_profile.tracker import Tracker
+
+from kano_init_flow.ui.main_window import MainWindow
+from kano_init_flow.paths import common_media_path
+from kano.utils import get_partition_info
+
+args = docopt.docopt(__doc__)
+
+start_from = args['--debug'] if args['--debug'] != 'none' else None
+GObject.threads_init()
+mw = MainWindow(start_from)
+if not mw.prepare_first_stage():
+    sys.exit(mw.return_value)
+
+# if on NOOBS, cover delay using splash image
+if len(get_partition_info()) >3:
+    path = common_media_path('waitscreen.png')
+    os.system("kano-start-splash -t 50 -b 0 {}".format(path))
+
+Tracker()
+mw.show_all()
+Gtk.main()
+sys.exit(mw.return_value)
