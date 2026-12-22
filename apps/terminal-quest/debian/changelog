@@ -1,0 +1,32 @@
+linux-story (4.0.0-0) unstable; urgency=low
+
+  * Fixed Gtk3 styling and import issues for packages in Stretch
+  * Updated debian dependencies for the project
+
+ -- Team Kano <dev@kano.me>  Fri, 20 Apr 2018 19:40:00 +0100
+
+linux-story (3.15.0-0) unstable; urgency=low
+
+  * Fixed app icon on the Desktop to be the same as on Dashboard
+
+ -- Team Kano <dev@kano.me>  Wed, 20 Dec 2017 14:24:00 +0100
+
+linux-story (3.14.0-0) unstable; urgency=low
+
+  * Applied changes from v3.9.1 es_AR backports to latest
+  * Added Loading animation splash window
+
+ -- Team Kano <dev@kano.me>  Mon, 16 Nov 2017 17:04:00 +0100
+
+linux-story (3.9.1-0) unstable; urgency=low
+
+  * i18n: Add updated es_AR translations and fixes (backport)
+  * Fix app shortcut to acquire interactive shell environment (backport)
+
+ -- Team Kano <dev@kano.me>  Fri, 21 Jul 2017 13:48:50 +0001
+
+linux-story (1.2-1) unstable; urgency=low
+
+  * Initial release.
+
+ -- Team Kano <dev@kano.me>  Wed, 22 Oct 2014 09:57:49 +0001
