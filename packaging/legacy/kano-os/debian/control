@@ -1,0 +1,45 @@
+Source: kano-os
+Maintainer: Team Kano <dev@kano.me>
+Section: metapackages
+Priority: optional
+Standards-Version: 3.9.4
+Build-Depends: debhelper (>=9.0.0)
+
+Package: kano-os
+Architecture: all
+Depends:
+    ${shlibs:Depends},
+    ${misc:Depends},
+    kano-apps,
+    kano-credits,
+    kano-dashboard,
+    kano-desktop,
+    kano-draw,
+    kano-feedback,
+    kano-graphics-libs,
+    kano-greeter,
+    kano-init,
+    kano-home-button,
+    kano-motd,
+    kano-overworld,
+    kano-platform-essential,
+    kano-profile,
+    kano-safe-mode,
+    kano-screenshot,
+    kano-settings,
+    kano-updater,
+    kano-vnc,
+    kano2-app,
+    kit-app,
+    make-apps,
+    make-light,
+    make-minecraft,
+    make-pong,
+    make-music,
+    make-snake,
+    linux-story,
+    overture,
+    tactile,
+    qmlmatrix,
+    kano-jupyter
+Description: Meta package to group all top level experience apps in Kano OS
