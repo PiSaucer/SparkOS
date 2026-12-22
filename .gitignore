@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# JavaScript
+node_modules/
+.npm/
+
+# Rust
+target/
+
+# Build artifacts
+/build/
+/dist/
+/out/
+*.deb
+*.img
+*.img.xz
+*.iso
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local learner data
+.kanoprofile/
+.local/
+/profiles/
+/saves/
+/backups/
+/test-home/
+/logs/
+*.log
+
+# Security reports
+gitleaks-report.json
+sparkos-gitleaks.json
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini

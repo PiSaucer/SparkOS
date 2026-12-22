@@ -1,0 +1,4 @@
+# False positives: Raspberry Pi board identification constants
+533036834c9b68eb5b0d743028aed28be08ec3fd:kano/utils/__init__.py:generic-api-key:168
+943911f458860061c814ca9f32a59c3897a0e988:tests/fixtures/boards.py:generic-api-key:27
+53d2ea8e65838db496cff6888d59c1fec7316a7f:kano/utils/hardware.py:generic-api-key:22
