@@ -1,0 +1,235 @@
+/**
+ * style.css
+ *
+ * Copyright (C) 2014 - 2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * This controls the styles specific to kano-settings
+ */
+
+/* Top wiriting in internet status box */
+.internet_status_top {
+    padding:0px 10px;
+    color: @title_color;
+    font-family: Bariol Bold;
+    font-size: 16pt;
+}
+
+/* Bottom wiriting in internet status box */
+.internet_status_bottom {
+    padding:0px 10px;
+    color: @subheading_color;
+    font-family: Bariol;
+    font-size: 14pt;
+}
+
+.connected {
+    background: @kano_green;
+    font-family: Bariol Bold;
+    margin:10px;
+}
+
+.not_connected {
+    background: #F76868;
+    font-family: Bariol Bold;
+    margin:10px;
+}
+
+.app-grid {
+    padding: 0px;
+    margin: 0px;
+}
+
+.app-grid GtkViewport {
+    padding: 0px;
+}
+
+/* Wallpaper icons */
+/* wallpaper_box is the image that shows the wallpaper the user can choose */
+.wallpaper_box {
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: transparent;
+    background: transparent;
+}
+.wallpaper_box:hover {
+    background: @kano_green;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: @kano_green;
+}
+.wallpaper_box_active {
+    background: @kano_green;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: @kano_green;
+}
+
+/* grey_box does not contain a wallpaper but will have the option for the user to add a custom wallpaper */
+.grey_box {
+    background: @inactive_border;
+    border-radius:10px;
+}
+.grey_box:hover {
+    border-color: @active_border;
+    border-style: solid;
+    border-width: 3px;
+    border-radius:10px;
+}
+/* Styling used on labels in set_overclock and set_mouse */
+/* */
+.bold_toggle GtkLabel {
+    font-family: Bariol Bold;
+    font-size: 13pt;
+}
+.normal_label {
+    font-family: Bariol;
+    font-size: 13pt;
+    color: @subheading_color;
+}
+
+.slider_label {
+    font-family: Bariol;
+    font-size: 13pt;
+    color: @subheading_color;
+}
+
+/* Info from the about screen */
+.about_version {
+    font-family: Bariol Bold;
+    font-size: 18pt;
+    color: @title_color;
+}
+
+.about_label {
+    font-family: Bariol;
+    font-size: 15pt;
+    color: @subheading_color;
+}
+
+.parental_activated {
+    color: @kano_green;
+    font-family: Bariol Bold;
+}
+
+.parental_desc_activated {
+    color: @title_color;
+}
+
+GtkTreeView:hover {
+    color: #ffffff;
+    background: @kano_orange_lighter;
+}
+
+GtkTreeView:selected {
+    color: #ffffff;
+    background: @kano_orange;
+}
+
+GtkVScale, GtkScale {
+    background: #dddddd;
+    border-radius: 3px;
+}
+
+GtkScale.slider:disabled {
+    background: #bbbbbb;
+}
+
+GtkVScale.slider, GtkScale.slider {
+    background: @kano_green;
+}
+
+.checkbutton_label {
+    font-family: Bariol Bold;
+    font-size: 14pt;
+    color: #333333;
+}
+
+
+GtkNotebook {
+    background-color: #e3e3e3;
+    -GtkNotebook-tab-overlap: -12px;
+    -GtkWidget-focus-line-width: 0px;
+    -GtkNotebook-initial-gap: 28px;
+    padding: 0px;
+}
+
+.notebook_page {
+    background: #fff;
+}
+
+GtkNotebook.bottom {
+    background-color: #fff;
+}
+
+GtkNotebook tab:active {
+    background-color: #fff;
+    border: 0px;
+}
+
+GtkNotebook tab {
+    border: none;
+    background-color: #d1d1d1;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 12px 10px 12px 10px;
+}
+
+GtkNotebook tab GtkLabel {
+    font-family: Bariol Bold;
+    font-size: 13pt;
+    color: #323232;
+    /* Preferably want inactive tab to have color writing #6e6e6e
+    but can't get it to work*/
+}
+
+/************************************************
+* Dark theme for Gtk.Plug
+************************************************/
+
+@define-color plug_background #44423d;
+
+.plug .parental_activated{
+    color: @kano_green;
+}
+
+.plug GtkEntry {
+    background: @plug_background;
+    color: #ffffff;
+}
+
+.plug {
+    background: @plug_background;
+}
+
+.plug GtkLabel {
+    color: #ffffff;
+}
+
+.plug GtkCheckButton {
+    background: @plug_background;
+}
+
+.plug GtkVScale.slider, .plug GtkScale.slider {
+    background: @kano_green;
+}
+
+.plug GtkVScale, .plug GtkScale {
+    background: #222200;
+    border-radius: 3px;
+}
+
+/************************************************
+* Bluetooth selection screen
+************************************************/
+
+.white-bg {
+    background: #fff;
+}
+
+.grey-bg {
+    background: #f0f0f0;
+}

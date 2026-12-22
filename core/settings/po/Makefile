@@ -1,0 +1,52 @@
+APPNAME=kano-settings
+ORG="Kano Computing Ltd."
+
+MSGLANGS=$(notdir $(wildcard *po))
+MSGOBJS=$(addprefix ../locale/,$(MSGLANGS:.po=/LC_MESSAGES/$(APPNAME).mo))
+
+.PHONY: clean_locales messages
+
+build: $(MSGOBJS)
+
+update: $(MSGLANGS)
+
+clean_locales:
+	rm -rf ../locale
+
+clean: clean_locales
+	rm -f messages.pot
+
+define generate-pypotfiles
+grep "env python" -rl --exclude=*.py --exclude=Makefile .. > PYPOTFILES
+find .. -name *.py >> PYPOTFILES
+endef
+
+define run-xgettext
+xgettext -f PYPOTFILES -L Python --force-po -o messages.pot \
+    --keyword=N_ --package-name=$(APPNAME) --copyright-holder=$(ORG)
+xgettext -o messages.pot -j -L Shell --keyword=eval_gettext ../etc/init.d/kano-settings \
+    --keyword=N_ --package-name=$(APPNAME) --copyright-holder=$(ORG)
+xgettext -o messages.pot -j -L C --keyword=Q_ ../lxpanel-plugin/*.c \
+    --keyword=N_ --package-name=$(APPNAME) --copyright-holder=$(ORG)
+xgettext -o messages.pot -j -L C --keyword=Q_ ../lxpanel-plugin-internet/*.c \
+    --keyword=N_ --package-name=$(APPNAME) --copyright-holder=$(ORG)
+endef
+
+messages:
+	$(generate-pypotfiles)
+	$(run-xgettext)
+
+messages.pot:
+	$(generate-pypotfiles)
+	$(run-xgettext)
+
+%.po: messages.pot
+	msgmerge -N -U $*.po messages.pot
+	touch $*.po
+
+en_QQ.po: messages.pot
+	../../kano-i18n/dev_locale/fake_locale messages.pot en_QQ.po
+
+../locale/%/LC_MESSAGES/$(APPNAME).mo: clean_locales
+	mkdir -p $(dir $@)
+	msgfmt -c -o $@ $*.po

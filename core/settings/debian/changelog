@@ -1,0 +1,290 @@
+kano-settings (4.3.3-0) unstable; urgency=low
+
+  * Moved the DNS Sentry server to a system systemd service
+    and refactored lib
+
+ -- Team Kano <dev@kano.me>  Mon, 16 Sep 2019 11:15:00 +0100
+
+kano-settings (4.3.2-0) unstable; urgency=low
+
+  * Added parental settings to kano-settings-cli
+
+ -- Team Kano <dev@kano.me>  Fri, 30 Aug 2019 13:15:00 +0100
+
+kano-settings (4.2.1-0) unstable; urgency=low
+
+  * Fixed race condition at boot preventing Wi-Fi from reconnecting to existing network
+
+ -- Team Kano <dev@kano.me>  Wed, 16 Jan 2019 13:34:00 +0100
+
+kano-settings (4.2.0-0) unstable; urgency=low
+
+  * Fixed an issue in Parental Controls when going from Ultimate
+    to High and then selecting to configure the security level
+  * Fixed corrupt config.txt recovery errors when file is missing
+  * Fixed tbk caused by not closing config transaction during
+    kano-settings-onboot
+  * Enable styling settings on Dashboard
+  * Migrated Safe Mode functionality to its own project
+  * Added config_copy_to() and config_copy_from() transaction functions
+
+ -- Team Kano <dev@kano.me>  Tue, 20 Nov 2018 12:58:00 +0000
+
+kano-settings (4.1.0-0) unstable; urgency=low
+
+  * Added a simplistic system integrity script to verify debian packages.
+  * Removed default RPi2 CPU frequency settings from config.txt
+  * Mechanism to ensure SK display orientation consistency if EDID is lost
+  * Fix inconsistent Settings > Display > Resolution: Auto behaviour for
+    displays with corrupted EDID
+  * Switch to use the "dtparam" value to check for config.txt corruption
+  * Fix corrupt config.txt logging message
+
+ -- Team Kano <dev@kano.me>  Thu, 27 Sep 2018 12:11:00 +0100
+
+kano-settings (4.0.6-0) unstable; urgency=low
+
+  * Changes for Kano OS 4.0.0:
+  * Fixed an issue with automatic resolution setting for screens with aspect
+    ratios that are not 4:3, 16:9, 16:10
+  * Fix support for Gtk packages included with Stretch
+  * Fixed Safe Mode configuration sometimes not getting applied correctly
+  * Changed to require immediate reboot when adding an account.
+  * Avoid traceback if bluetooth service failed to start.
+
+ -- Team Kano <dev@kano.me>  Fri, 22 Jun 2018 10:17:00 +0100
+
+kano-settings (4.0.5-0) unstable; urgency=low
+
+  * Changes for Kano OS 3.15.0:
+  * Fixed long delay when going into the Notifications menu
+  * Disabled hdmi_drive config option when going into Safe Mode
+  * Add splash animation for Settings app
+  * Fixed the Wi-Fi refresh screen on connection failure
+  * Create test coverage report
+  * Run tests on push
+  * Fixed applying setting when clicking on Flip Screen option
+
+ -- Team Kano <dev@kano.me>  Wed, 24 Jan 2018 14:15:00 +0100
+
+kano-settings (4.0.4-1) unstable; urgency=low
+
+  * Changes for Kano OS 3.14.1:
+  * Disabled hdmi_drive config option when going into Safe Mode
+  * Make safe mode use the preferred mode of the screen
+  * Fixed bug that causes no timeout on Wi-Fi failure
+
+ -- Team Kano <dev@kano.me>  Tue, 16 Feb 2018 15:39:30 +0100
+
+kano-settings (4.0.4-0) unstable; urgency=low
+
+  * Changes for Kano OS 3.14.0:
+  * Reduced execution time of kano-safeboot-mode reducing time to boot by ~3.5s
+  * Migrated parental whitelist over to use the master branch
+  * Added CKC speaker claim page to whitelist
+  * Removed duplication of configuring /etc/hosts for Hack Minecraft
+  * Added sentinel file on /boot partition to use custom config.txt settings
+  * Write /boot/cpuid.txt
+  * Ensure that the LightDM configuration exists on boot and regenerate if needed
+  * Add kano zendesk to the parental control whitelist.
+
+ -- Team Kano <dev@kano.me>  Tue, 5 Dec 2017 17:22:00 +0100
+
+kano-settings (4.0.3-0) unstable; urgency=low
+
+  * Changes for Kano OS 3.13.0:
+  * Migrate Busybox dhcp client to a more modern implementation
+  * Added Volume Boost option in Settings > Audio for CKCv1
+  * Ensured volume levels at bootup for CKCv1 only
+  * Included full screen model EDID in Settings > Display
+  * Removed unused kano_screen_used config comment
+  * Added edid-tools for dumping and flashing EDIDs
+  * Added check for wireless passphrase lenght in GUI connect app
+
+ -- Team Kano <dev@kano.me>  Thu, 12 Oct 2017 14:27:15 +0100
+
+kano-settings (4.0.2-0) unstable; urgency=low
+
+  * Changes for Kano OS 3.12.0:
+  * Ensuring maximum volume level on CKC and other
+  * Fixed resolution policy to account for preferred hdmi_group
+  * Removed hdmi_drive=2 config option for old monitors
+  * Added display configuration in config.txt for all our SKs
+  * Added tests for display functions with an EDID dataset
+  * Added CKC v1.1 EDID to tests and detection functions
+
+ -- Team Kano <dev@kano.me>  Thu, 7 Sep 2017 18:11:09 +0100
+
+kano-settings (4.0.1-0) unstable; urgency=low
+
+  * Disable bootup sound init script, as alsa driver is disabled
+  * Added the new Matrix screen saver selection into kano-settings
+  * User preference in Advanced to enable or disable the SSH client
+  * Mechanism to enable SSH client at boot with a /boot/ssh file
+  * CPU id displayed in about section
+
+ -- Team Kano <dev@kano.me>  Thu, 13 Jul 2017 17:41:09 +0100
+
+kano-settings (4.0.0-0) unstable; urgency=low
+
+  * Add Speed up boot times into Dashboard
+
+ -- Team Kano <dev@kano.me>  Thu, 25 May 2017 16:38:00 +0100
+
+kano-settings (3.9.1-1) unstable; urgency=low
+
+  * Add API to detect the Kano Screen Kit
+
+ -- Team Kano <dev@kano.me>  Thu, 30 Mar 2017 17:24:00 +0100
+
+kano-settings (3.9.0-1) unstable; urgency=low
+
+  * Add Minecraft local hostname
+
+ -- Team Kano <dev@kano.me>  Tue 13 Dec 2016 13:08:00 +0000
+
+kano-settings (3.8.0-1) unstable; urgency=low
+
+  * Add kano-boot-check command to check for improper shutdown.
+
+ -- Team Kano <dev@kano.me>  Thu, 13 Oct 2016 17:47:00 +0100
+
+kano-settings (3.7.0-1) unstable; urgency=low
+
+  * i18n setup and Spanish translations
+
+ -- Team Kano <dev@kano.me>  Tue, 27 Sep 2016 11:30:00 +0100
+
+kano-settings (3.2.0-1) unstable; urgency=low
+
+  * Remove kano_settings.system.advanced.set_user_cookies API
+
+ -- Team Kano <dev@kano.me>  Thu, 5 May 2016 11:00:00 +0100
+
+kano-settings (2.3.0-1) unstable; urgency=low
+
+  * Extending the wallpaper settings API with a getter function
+
+ -- Team Kano <dev@kano.me>  Wed, 20 Jan 2016 15:44:00 +0000
+
+kano-settings (2.2-4) unstable; urgency=low
+
+  * Change config API to use a transactional approach
+
+ -- Team Kano <dev@kano.me>  Fri, 15 Jan 2016 11:00:00 +0000
+
+kano-settings (2.2-3) unstable; urgency=low
+
+  * Add kano-checked-reboot
+
+ -- Team Kano <dev@kano.me>  Thu, 07 Jan 2016 19:18:00 +0000
+
+kano-settings (2.2-2) unstable; urgency=low
+
+  * Changes on Parental Control
+
+ -- Team Kano <dev@kano.me>  Thu, 24 Sep 2015 17:22:00 +0000
+
+kano-settings (2.2-1) unstable; urgency=low
+
+  * Adding Gtk.Plug support
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Aug 2015 17:22:00 +0000
+
+kano-settings (2.0-3) unstable; urgency=low
+
+  * Add Midori/Youtube cookie functionality
+
+ -- Team Kano <dev@kano.me>  Mon, 29 Jun 2015 14:49:00 +0000
+
+kano-settings (2.0-2) unstable; urgency=low
+
+  * Add ability to set hostname
+
+ -- Team Kano <dev@kano.me>  Fri, 24 Apr 2015 15:49:00 +0000
+
+kano-settings (2.0-1) unstable; urgency=low
+
+  * Adding the new background selector for the initflow
+
+ -- Team Kano <dev@kano.me>  Fri, 24 Apr 2015 15:49:00 +0000
+
+kano-settings (1.3-3) unstable; urgency=low
+
+  * support for the new kano-init
+
+ -- Team Kano <dev@kano.me>  Fri, 27 Mar 2015 15:05:00 +0000
+
+kano-settings (1.3-2) unstable; urgency=low
+
+  * Added Option to restore users customized LXPanels to original settings
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Nov 2014 14:45:00 +0000
+
+kano-settings (1.3-2) unstable; urgency=low
+
+  * Allow kano-settings to close splash screens.
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Nov 2014 14:45:00 +0000
+
+kano-settings (1.3-1) unstable; urgency=low
+
+  * Added No Internet screen
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Nov 2014 14:45:00 +0000
+
+kano-settings (1.2.2-1) unstable; urgency=low
+
+  * Refactoring system-related functions
+
+ -- Team Kano <dev@kano.me>  Wed, 18 Sep 2014 11:45:00 +0000
+
+kano-settings (1.1-2) unstable; urgency=low
+
+  * kano-uixinit removed
+
+ -- Team Kano <dev@kano.me>  Wed, 13 May 2014 18:11:00 +0000
+
+kano-settings (1.1-1) unstable; urgency=low
+
+  * Merged with the kano-connect scripts
+  * The connect scripts are now a subpackage of kano-settings
+
+ -- Team Kano <dev@kano.me>  Wed, 26 Mar 2014 15:59:19 +0000
+
+kano-settings (1.0-7) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 77f4b499.
+
+ -- Team Kano <dev@kano.me>  Tue, 04 Mar 2014 11:00:32 +0000
+
+kano-settings (1.0-6) unstable; urgency=low
+
+  * Package rebuilt, updated to revision bb1c6e46.
+
+ -- Team Kano <dev@kano.me>  Mon, 03 Mar 2014 21:02:12 +0000
+
+kano-settings (1.0-5) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 54f93581.
+
+ -- Team Kano <dev@kano.me>  Mon, 03 Mar 2014 17:31:06 +0000
+
+kano-settings (1.0-4) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 789f27ea.
+
+ -- Team Kano <dev@kano.me>  Mon, 03 Mar 2014 16:48:55 +0000
+
+kano-settings (1.0-3) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 971a910c.
+
+ -- Team Kano <dev@kano.me>  Mon, 03 Mar 2014 14:18:10 +0000
+
+kano-settings (1.0-2) unstable; urgency=low
+
+  [ Team Kano ]
+  * Package rebuilt, updated to revision 52a5cb59.
+
+ -- Team Kano <dev@kano.me>  Mon, 03 Mar 2014 13:59:12 +0000

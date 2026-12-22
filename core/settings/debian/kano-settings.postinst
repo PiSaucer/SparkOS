@@ -1,0 +1,91 @@
+#!/bin/bash
+
+# postinst
+#
+# Copyright (C) 2014 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+#
+
+TMP_FILE=/tmp/kano-settings_conf
+rclocal_backup="/etc/rc.local.backup"
+
+systemd_fsck_root="/lib/systemd/system/systemd-fsck-root.service"
+systemd_fsck_other="/lib/systemd/system/systemd-fsck@.service"
+fsck_sed='s/^StandardOutput=journal+console/StandardOutput\=journal/g'
+
+case "$1" in
+    configure)
+
+        # Create custom sudoers file
+        echo 'Defaults!/usr/bin/kano-settings env_keep += "SPLASH_PID SPLASH_START_TIME"' > $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-settings" > $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-settings-cli" >> $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/regenerate-ssh-keys" >> $TMP_FILE
+
+        # The owner and group for the sudoers file must both be 0
+        chown root:root $TMP_FILE
+
+        # The file permissions must be set to 0440
+        chmod 0440 $TMP_FILE
+
+        # Move the file to the sudoers directory
+        mv $TMP_FILE /etc/sudoers.d/
+
+        # Provide a libc symbolic link for dante, as it uses a hardcoded libname
+        ln -sf /lib/arm-linux-gnueabihf/libc.so.6 /lib/arm-linux-gnueabihf/libc.so
+
+        # Tighten security to the blacklist file for parental protection
+        chmod 400 /usr/share/kano-settings/media/Parental/parental-hosts-blacklist.gz
+
+        # Save a backup copy of the original rc.local
+        if [ ! -f "$rclocal_backup" ]; then
+            mv -f /etc/rc.local /etc/rc.local.backup
+        fi
+
+        # Replace rc.local with Kano rc.local
+        cp -f /etc/kano-rc.local /etc/rc.local
+
+        cp -r /usr/share/kano-settings/etc_override/* /etc
+
+        # add kano-settings-onboot to startup
+        systemctl enable kano-settings
+
+        # TODO: Re enable the bootup sound when we find a way to enable
+        # the sound driver at boot time (see kano-peripherals repo)
+        # add kano-bootup-sound to startup
+        #systemctl enable kano-bootup-sound
+
+        # add kano-reboot-clear to startup
+        systemctl enable kano-reboot-clear
+
+        # add kano-boot-check to startup
+        systemctl enable kano-boot-check
+
+        # add kano-expand-rootfs to startup
+        systemctl enable kano-expand-rootfs
+
+        # Check for default hostname and set to name of first user
+        python -c "from kano_settings.system.advanced import set_hostname_postinst; set_hostname_postinst()"
+
+        # On Jessie, tell systemd.fsck service to send messages to journal only (no console)
+        if [ -f "$systemd_fsck_root" ]; then
+            sed -i $fsck_sed $systemd_fsck_root
+        fi
+
+        if [ -f "$systemd_fsck_other" ]; then
+            sed -i $fsck_sed $systemd_fsck_other
+        fi
+
+        # Disable the setup console service, as it takes 35% of boot time,
+        # and we do not use console apps anymore. See rc.others for console font.
+        if [ -x "/etc/init.d/console-setup" ]; then
+            insserv -r console-setup
+        fi
+
+        systemctl enable check-enable-ssh
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
