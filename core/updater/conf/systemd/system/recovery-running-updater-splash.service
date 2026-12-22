@@ -1,0 +1,17 @@
+# recovery-running-updater-splash.service
+#
+# Copyright (C) 2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Runs the splash screen for the recovery mechanism when it is running the
+# updater.
+
+
+[Unit]
+Description=Update recovery splash for when the Updater is running
+DefaultDependencies=no
+ConditionPathExists=/usr/lib/python2.7/dist-packages/kano_updater/ui/media/images/en_US/update-interrupted/updater-running
+
+[Service]
+Restart=no
+ExecStart=/usr/bin/kano-start-splash -t -1 /usr/lib/python2.7/dist-packages/kano_updater/ui/media/images/en_US/update-interrupted/updater-running

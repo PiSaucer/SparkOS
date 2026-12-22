@@ -1,0 +1,373 @@
+#!/usr/bin/env python
+
+# kano-updater-recovery
+#
+# Copyright (C) 2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Recovery flow for the updater.
+# Needs to be run with sudo.
+
+
+MINUTE = 60  # seconds
+HOUR = 60 * MINUTE
+
+SYSTEM_PROGRESS_TIMEOUT = 3 * HOUR
+PERMITTED_WIFI_RETRIES = 3
+RECOVERY_STATUS_PATH = '/var/cache/kano-updater/recovery.txt'
+
+
+class RC(object):
+    """
+    Return code constants
+    """
+
+    SUCCESS = 0
+    UF1 = 1  # dpkg couldn't resolve problems (shouldn't be called from here)
+    UF2 = 2  # Problem launching the updater
+    UF3 = 3  # WiFi connection problems
+    UF4 = 4  # WiFi retries exceeded
+    UF5 = 5  # Progress update timeout
+    UF6 = 6  # System timeout
+
+    @staticmethod
+    def rc_to_str(rc_val):
+        """
+        Returns an RC string for the supplied RC value corresponding to the
+        variable name as defined above.
+
+        For example, RC.rc_to_str(RC.UF1) returns 'UF1'.
+
+        Look through the RC object, ignoring all private members, checking for
+        equality, returning the string of the property found.
+        """
+
+        for attr_name in filter(lambda x: not x.startswith('_'), dir(RC)):
+            attr = getattr(RC, attr_name)
+            if attr == rc_val:
+                return attr_name
+
+        # Not found but return gracefully
+        return ''
+
+
+def _stop_systemd_service(service):
+    """
+    Helper function to stop SystemD services
+
+    Args:
+        service (str): Name of the SystemD service to kill
+    """
+
+    import os
+    os.system('systemctl stop {}'.format(service))
+
+
+def _start_systemd_service(service):
+    """
+    Helper function to launch SystemD services
+
+    Args:
+        service (str): Name of the SystemD service to launch
+    """
+
+    import os
+    os.system('systemctl start {}'.format(service))
+
+
+def show_recovery_splash():
+    """
+    Shows the main recovery splash
+    """
+
+    _start_systemd_service('recovery-running-updater-splash')
+    import time
+    time.sleep(0.2)
+    _stop_systemd_service('recovery-boot-splash')
+
+
+def show_success_splash():
+    """
+    Shows the splash for a successful recovery
+    """
+
+    _start_systemd_service('recovery-success-splash')
+    import time
+    time.sleep(0.2)
+    _stop_systemd_service('recovery-running-updater-splash')
+
+    import kano_updater.utils
+    kano_updater.utils.track_data_and_sync('update-recovery-successful', dict())
+
+
+def show_err(err_code):
+    """
+    Shows the error splash screen associated with the error code. Requires a
+    directory in :attr:`kano_updater.ui.paths.MEDIA_PATH`.
+
+    Args:
+        err_code (int): Error code to show. Should be a member of :class:`RC`.
+    """
+
+    err_str = RC.rc_to_str(err_code)
+    err_service = 'recovery-err-splash@{}'.format(err_str)
+    _start_systemd_service(err_service)
+
+    import time
+    time.sleep(0.2)
+    _stop_systemd_service('recovery-running-updater-splash')
+
+    import kano_updater.utils
+    kano_updater.utils.track_data_and_sync(
+        'update-recovery-failed', {'rc': err_str}
+    )
+
+
+def get_wifi_retries():
+    """
+    Calculates how many times the recovery mechanism has encountered the WiFi
+    connection failure screen.
+
+    Returns:
+        int: WiFi connection failure count
+    """
+
+    try:
+        with open(RECOVERY_STATUS_PATH, 'r') as status:
+            return int(status.read().strip())
+    except (IOError, ValueError):
+        return 0
+
+
+def increment_wifi_retries():
+    """
+    Increase the count of WiFi failures
+    """
+
+    try:
+        retries = get_wifi_retries()
+
+        with open(RECOVERY_STATUS_PATH, 'w') as status:
+            status.write(str(retries + 1))
+    except (IOError, TypeError):
+        pass
+
+
+def reset_wifi_retries():
+    """
+    Resets the count of recovery mechanism has encountered the WiFi
+    connection failure screen.
+    """
+
+    try:
+        import os
+        os.remove(RECOVERY_STATUS_PATH)
+    except (IOError, OSError):
+        pass
+
+
+def is_err_being_shown():
+    """Check if a UFx error splash is currently being shown.
+
+    Returns:
+        bool: Whether a recovery-err-splash service is active
+    """
+
+    import os
+    return (os.system('systemctl is-active -q recovery-err-splash@*.service') == 0)
+
+
+def run_updater():
+    """Launch the updater recovery in the background
+
+    Assumes the state was already checked to be INSTALLING_UPDATES.
+
+    Returns:
+        subprocess.Popen: Launched updater process
+    """
+
+    import os
+    import subprocess
+
+    import kano_updater.utils
+    kano_updater.utils.track_data_and_sync('update-recovery-started', dict())
+
+    # Launch the Updater in a subprocess and assign a group id to it.
+    return subprocess.Popen(
+        ['kano-updater', 'install', '--keep-uuid'],
+        shell=False,
+        preexec_fn=os.setsid
+    )
+
+
+def stop_updater(proc):
+    """Stops the Updater process.
+
+    Args:
+        proc (subprocess.Popen): The process of the Updater
+    """
+
+    import os
+    import signal
+
+    # Stop the Updater subprocess with a signal to then entire procress group.
+    os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+
+
+def parse_updater_rc(rc):
+    """
+    Parses the return code from the updater terminating to the language of the
+    UFx codes.
+
+    Args:
+        rc (int): Return code from the updater's termination
+
+    Returns:
+        int: Return code corresponding to the updater's finished state (Member
+        of :class:`RC` class).
+    """
+
+    from kano_updater.return_codes import RC as UpdaterRC
+
+    if rc == UpdaterRC.SUCCESS:
+        reset_wifi_retries()
+        return rc
+
+    elif rc in [UpdaterRC.NO_NETWORK, UpdaterRC.CANNOT_REACH_KANO]:
+        if get_wifi_retries() > PERMITTED_WIFI_RETRIES:
+            return RC.UF4
+        else:
+            increment_wifi_retries()
+            return RC.UF3
+
+    elif rc == UpdaterRC.HANGED_INDEFINITELY:
+        return RC.UF5
+
+    else:
+        return RC.UF2
+
+
+def reboot(delay=0):
+    """Perform a system reboot.
+
+    Args:
+        delay (int): Time in seconds to delay the operation (same thread).
+    """
+
+    if delay:
+        import time
+        time.sleep(delay)
+
+    import os
+    os.system('systemctl reboot')
+
+
+def prepare_for_hard_shutdown(sysrq_path='/proc/sysrq-trigger'):
+    """Set the system in a state where it is safe for a hard poweroff gracefully.
+
+    The function requests the kernel - through sysrq calls -
+    to flush disk buffers, then remount the filesystems in read-only mode.
+    https://en.wikipedia.org/wiki/Magic_SysRq_key
+    """
+
+    import os
+
+    # Sync all mounted filesystems
+    os.system('echo s > {}'.format(sysrq_path))
+
+    # Remount all mounted filesystems in read-only mode
+    os.system('echo u > {}'.format(sysrq_path))
+
+
+def infinite_loop():
+    """Start an infinite loop within the main thread.
+
+    Note:
+        This function is designed to be the last thing you call. It will
+        block indefinitely.
+    """
+
+    import time
+    while True:
+        time.sleep(1 * HOUR)
+
+
+def main():
+    """Main recovery program."""
+
+    from kano_updater.status import UpdaterStatus
+    if not UpdaterStatus.get_instance().is_recovery_needed():
+        return RC.SUCCESS
+
+    # Check if any UFx error splash is being shown, e.g. kano-os-recovery had
+    # a timeout. Treat this external error as a recovery error and terminate.
+    if is_err_being_shown():
+        prepare_for_hard_shutdown()
+        infinite_loop()
+        return RC.SUCCESS
+
+    show_recovery_splash()
+
+    proc = run_updater()
+    rc = 0
+
+    import time
+    start_time = time.time()
+    duration = 0
+
+    # Poll the status of the Updater process and implement an overall timeout
+    # to prevent this from hanging and/or taking too long.
+    while True:
+        updater_rc = proc.poll()
+
+        if updater_rc is not None:
+            rc = parse_updater_rc(updater_rc)
+
+            if rc == RC.SUCCESS:
+                show_success_splash()
+                import kano_updater.utils
+                kano_updater.utils.clear_tracking_uuid()
+                reboot(delay=10)
+                return rc
+            else:
+                show_err(rc)
+                break
+
+        now = time.time()
+        duration = now - start_time
+
+        if duration > SYSTEM_PROGRESS_TIMEOUT:
+            stop_updater(proc)
+            rc = RC.UF6
+            show_err(rc)
+            break
+
+        time.sleep(1)
+
+    import kano_updater.utils
+    kano_updater.utils.clear_tracking_uuid()
+
+    # If the script has gotten to this point, a UFx is being shown. It's
+    # expected that the recovery shows the error indefinitely until the user
+    # unplugs to power off.
+    prepare_for_hard_shutdown()
+    infinite_loop()
+    return rc
+
+
+if __name__ == '__main__':
+    """
+    Catch everything to show something in the case of catastrophic failure. To
+    ensure that this always runs no matter if some dependency is missing due to
+    having a corrupt system, do as many imports as possible within the try
+    block.
+    """
+
+    try:
+        import sys
+        sys.exit(main())
+    except Exception, err:
+        print '[kano-updater-recovery] Unexpected error:', err
+        show_err(RC.UF2)
+        prepare_for_hard_shutdown()
+        infinite_loop()

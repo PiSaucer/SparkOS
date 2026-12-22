@@ -1,0 +1,66 @@
+Source: kano-updater
+Maintainer: Team Kano <dev@kano.me>
+Section: admin
+Priority: optional
+Standards-Version: 3.9.2
+Build-Depends:
+    debhelper (>= 9),
+    build-essential,
+    pkg-config,
+    libgtk2.0-dev,
+    lxpanel-dev,
+    lxpanel,
+    libfm-dev,
+    libkdesk-dev,
+    python-sphinx,
+    gettext
+
+Package: kano-os-sources
+Architecture: all
+Description: Debian sources for Kano OS
+
+Package: kano-updater
+Architecture: any
+Depends:
+    ${misc:Depends},
+    kano-os-sources (>= 4.2.1),
+    kano-os-pip-transition,
+    kano-toolset (>= 4.0.0-0),
+    python,
+    libkdesk-dev,
+    gir1.2-gtk-3.0 (>= 3.22.11),
+    kano-settings (>= 4.3.3),
+    apt-transport-https (>= 1.4.8),
+    python-apt,
+    python-docopt (>= 0.6.2),
+    python-jsonschema,
+    python-ping (>= 0.2),
+    schedtool,
+    kano-i18n (>= 3.15.0-1),
+    jq,
+    kano-init (>= 3.10.2-1),
+    kano-peripherals (>= 4.0.0),
+    kano-profile (>= 3.16.0),
+    kano-os-recovery
+Suggests: kano-profile
+Description: Tool to update Kanux
+ A tool written in Python to upgrade Debian packages, upgrade Python modules and extend filesystem.
+
+Package: kano-updater-i18n-orig
+Architecture: all
+Description: Data for working on translations of kano-updater
+Multi-Arch: foreign
+
+Package: kano-os-pip-transition
+Architecture: any
+Depends:
+    python-pip (>= 9.0.1),
+    python-requests (>= 2.6.0),
+    python-tzupdate (>= 1.2.0),
+    pypy-python-pam (>= 0.1.4),
+    python-slugify (>= 1.2.4),
+    python-decorator (>= 4.1.2),
+    python-futures (>= 2.1.4)
+Description: Transition from pip to debian
+ It pins the versions of the required packages (from Kanux 3.14.1) ensuring the safe
+ depedencies for the transition to the Debian packaging system.

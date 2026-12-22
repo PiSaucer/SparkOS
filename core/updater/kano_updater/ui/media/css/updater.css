@@ -1,0 +1,59 @@
+/**
+ * updater.css
+ *
+ * Copyright (C) 2014-2018 Kano Computing Ltd.
+ * License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPLv2
+ *
+ * Styling for the Updater app.
+ */
+
+
+window {
+    background: #41464A;
+}
+
+label {
+    font-family: Bariol;
+    font-weight: normal;
+    color: #FFFFFF;
+}
+
+.phase,
+.complete {
+    font-family: Bariol Bold;
+    font-size: 30pt;
+    color: white;
+}
+
+.psa {
+    font-size: 24px;
+}
+
+.countdown,
+.finish-now {
+    font-size: 20px;
+}
+
+.percent {
+    color: #D5E2EB;
+    font-size: 19px;
+}
+
+.finish-now {
+    padding-top: 24px;
+}
+
+.H1 {
+    font-family: Bariol Bold;
+    font-size: 25px;
+}
+
+.H2 {
+    font-size: 19px;
+    color: #D5E2EB;
+}
+
+.H3 {
+    font-size: 17px;
+    color: #858B8F;
+}

@@ -1,0 +1,681 @@
+kano-updater (4.3.3-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.3.3 "Hopper"
+  * Enabled Ultimate parental control level for all users
+
+ -- Team Kano <dev@kano.me>  Thu, 12 Sep 2019 16:52:00 +0100
+
+kano-updater (4.3.2-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.3.2 "Hopper"
+  * Remove non COPPA compliant apps during upgrade
+
+ -- Team Kano <dev@kano.me>  Fri, 30 Aug 2019 11:12:00 +0100
+
+kano-updater (4.3.1-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.3.1 "Hopper"
+
+ -- Team Kano <dev@kano.me>  Tue, 13 Aug 2019 10:12:00 +0100
+
+kano-updater (4.3.0-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.3.0 "Hopper"
+
+ -- Team Kano <dev@kano.me>  Fri, 15 Mar 2019 14:12:00 +0000
+
+kano-updater (4.2.1-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.2.1 "Hopper"
+  * Fixed an unhandled traceback in PreUpdate scenario from 3.14.1 to 3.15.0
+  * Fixed a few tracebacks when logging Exceptions
+  * Fixed kano-profile dependency for import touch() traceback
+  * Added 10s cooldown to launching Flappy to prevent many instances
+  * Launching Flappy with systemd-run and low scheduling priority
+  * Added apt HTTPS dependency
+  * Increased the minimum disk requirement buffer to 850MB for dpkg
+  * Added free disk space check before download phase
+  * Restore DHCP hotfix for users experiencing Wireless reconnection issues on boot
+  * Migrate to using mirrored version of Raspbian repo
+  * Prioritised update from v3.7 to v3.8 over installation of 3rd party
+    apps in PostUpdate scenario
+  * Report UI progress in v3.7 to v3.8 PostUpdate scenario when installing
+    3rd party apps
+
+ -- Team Kano <dev@kano.me>  Wed, 13 Feb 2019 14:12:00 +0000
+
+kano-updater (4.2.0-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.2.0 "Hopper"
+  * Send heartbeat signal with every progress change event
+  * Increase update recovery timeout from 2h to 3h
+  * Split v3.x to v4.x update into two distinct updates
+  * Increase monitor timeout to 30 minutes
+  * Change the install location of Kano sources to be version agnostic
+  * Fix problem which prevents update check from working
+  * Increase the logging level so that by default more details are in crash
+    reports
+  * Send crash report on fail
+  * Retry updating sources before failure
+  * Ensuring old network iface naming scheme with net.ifnames=0
+
+ -- Team Kano <dev@kano.me>  Wed, 12 Dec 2018 18:07:00 +0000
+
+kano-updater (4.1.1-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.1.1 "Hopper"
+
+ -- Team Kano <dev@kano.me>  Mon, 26 Nov 2018 09:20:00 +0100
+
+kano-updater (4.1.0-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.1.0 "Hopper"
+
+ -- Team Kano <dev@kano.me>  Thu, 2 Aug 2018 14:40:00 +0100
+
+kano-updater (4.0.0-0) unstable; urgency=low
+
+  * Bump version for Kano OS v4.0.0 "Hopper"
+  * Fix GTK compatibility for Stretch release
+  * Add support for CKT
+  * Support expanding the filesystem of images with recovery partitions
+  * Configure dpkg to run in noninteractive mode to avoid potential update freezes
+
+ -- Team Kano <dev@kano.me>  Fri, 6 Jul 2018 11:48:00 +0100
+
+kano-updater (3.16.2-0) unstable; urgency=low
+
+  * Minor backport fixes update for Jessie users
+  * Backport: Fixed an unhandled traceback in PreUpdate scenario from 3.14.1 to 3.15.0
+  * Backport: Fixed a few tracebacks when logging Exceptions
+  * Backport: Fixed kano-profile dependency for import touch() traceback
+  * Backport: Added 10s cooldown to launching Flappy to prevent many instances
+  * Backport: Launching Flappy with systemd-run and low scheduling priority
+  * Backport: Added apt HTTPS dependency
+  * Backport: Increased the minimum disk requirement buffer to 850MB for dpkg
+  * Backport: Added free disk space check before download phase
+  * Backport: Migrate to using mirrored version of Raspbian repo
+  * PreUpdate workaround for installing firmware-ralink over firmware-misc-nonfree
+  * Backport: Configure dpkg to run in noninteractive mode to avoid potential update freezes
+  * Backport: Prioritised update from v3.7 to v3.8 over installation of 3rd
+    party apps in PostUpdate scenario
+  * Backport: Report UI progress in v3.7 to v3.8 PostUpdate scenario when
+    installing 3rd party apps
+
+ -- Team Kano <dev@kano.me>  Wed, 13 Feb 2019 15:12:00 +0000
+
+kano-updater (3.16.1-0) unstable; urgency=low
+
+  * Minor backport fixes update for Jessie users
+  * Backport: Increase update recovery timeout from 2h to 3h
+  * Backport: Split v3.x to v4.x update into two distinct updates
+  * Backport: Increase monitor timeout to 30 minutes
+  * Backport: Change the install location of Kano sources to be version agnostic
+  * Backport: Fix problem which prevents update check from working
+  * Backport: Increase the logging level so that by default more details are in crash
+              reports
+  * Backport: Send crash report on fail
+  * Backport: Retry updating sources before failure
+
+ -- Team Kano <dev@kano.me>  Wed, 5 Dec 2018 13:12:00 +0000
+
+kano-updater (3.16.0-0) unstable; urgency=low
+
+  * Bump version for Kano OS v3.16.0 "Lovelace". Provides the final update for
+    Jessie and allows transition over to Stretch (and 4.x.x) for those with
+    the correct hardware
+
+ -- Team Kano <dev@kano.me>  Fri, 6 Jul 2018 11:48:00 +0100
+
+kano-updater (3.15.0-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.15.0
+  * Improve app launch time by eliminating D-Bus iface retries
+  * Fixed Python package to be importable and not execute code at import
+  * Download & Install commands now re-check and re-download over an old cache
+  * Removed deprecated ChangesDialog and unused app assets
+  * Fixed binary execution permissions
+  * Moved background update downloads into project through dhcpcd hook
+  * Switch the boot splash to inform the user when the update was interrupted
+  * Intelligently gather disk space required for installation
+  * Added functionality to empty-trash bin as to clean old core dumps
+  * Automatically clean and remove unrequired deb packages
+  * Removed old code for installing docopt
+  * Added autologin configuration on multi-user systems during recovery mode
+  * Implemented a Recovery Mode for interrupted updates
+  * Removed deprecated code and general cleanup
+  * Implemented various exit codes for the Updater
+  * Removed pip and replaced with debian package installation on depedencies
+  * Added a monitor program to inform the user if the updater indefinitely hangs
+  * Implemented installation and recovery process tracking events
+
+ -- Team Kano <dev@kano.me>  Tue, 8 Mar 2018 11:28:00 +0100
+
+kano-updater (3.14.1-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.14.1
+
+ -- Team Kano <dev@kano.me>  Mon, 8 Jan 2018 11:45:00 +0100
+
+kano-updater (3.14.0-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.14.0
+  * Applied changes from v3.9.2 es_AR backports to latest
+  * Moved 'first-boot' tracking event to kano-tracker-ctl generate
+  * Add scenario to install scratch2
+  * Redesigned application views and included a spinner animation
+  * Added note to not unplug kit from power during update
+
+ -- Team Kano <dev@kano.me>  Wed, 22 Nov 2017 17:58:00 +0100
+
+kano-updater (3.13.0-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.13.0
+  * Replaced /boot/config.txt in PostUpdate with newer one
+  * Removed orhpan udhcp package, replaced by dhcpcd5
+
+ -- Team Kano <dev@kano.me>  Mon, 25 Sep 2017 12:15:00 +0100
+
+kano-updater (3.12.1-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.12.1
+
+ -- Team Kano <dev@kano.me>  Mon, 25 Sep 2017 10:19:00 +0100
+
+kano-updater (3.12.0-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.12.0
+  * Removed local ALSA config files from all users
+
+ -- Team Kano <dev@kano.me>  Fri, 8 Sep 2017 10:48:00 +0100
+
+kano-updater (3.11.0-0) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.11.0
+
+ -- Team Kano <dev@kano.me>  Thu, 3 Aug 2017 15:13:00 +0100
+
+kano-updater (3.10.5-1) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.10.5
+
+ -- Team Kano <dev@kano.me>  Mon, 21 Aug 2017 16:00:00 +0100
+
+kano-updater (3.10.4-1) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.10.4
+
+ -- Team Kano <dev@kano.me>  Thu, 3 Aug 2017 15:00:00 +0100
+
+kano-updater (3.10.3-2) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.10.3
+
+ -- Team Kano <dev@kano.me>  Mon, 26 Jun 2017 14:00:00 +0100
+
+kano-updater (3.10.3-1) unstable; urgency=low
+
+  * Ensure overture finalises after the update
+  * Bump version for Kanux Beta v3.10.2
+
+ -- Team Kano <dev@kano.me>  Mon, 19 Jun 2017 10:49:00 +0100
+
+kano-updater (3.10.2-1) unstable; urgency=low
+
+  * Bump version for Kanux Beta v3.10.1
+
+ -- Team Kano <dev@kano.me>  Wed, 14 Jun 2017 18:49:00 +0100
+
+kano-updater (3.10.1-0) unstable; urgency=low
+
+  * Added dry-run to kano-updarer-quickcheck
+
+ -- Team Kano <dev@kano.me>  Fri, 26 May 2017 12:08:00 +0100
+
+kano-updater (3.10.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Tue, 21 Mar 2017 15:52:00 +0000
+
+kano-updater (3.9.2-1) unstable; urgency=low
+
+  * Bump version (backport for edu es-ar)
+
+ -- Team Kano <dev@kano.me>  Wed, 25 Jul 2017 13:50:00 +0000
+
+kano-updater (3.9.1-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Wed, 19 Jul 2017 16:50:00 +0000
+
+kano-updater (3.9.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Wed, 14 Dec 2016 12:30:00 +0000
+
+kano-updater (3.8.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Wed, 5 oct 2016 12:16:00 +0000
+
+kano-updater (3.7.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Thu, 22 Sep 2016 19:42:30 +0000
+
+kano-updater (3.6.0-1) unstable; urgency=low
+
+  * Fixed a race condition to prevent multiple instances
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Thu, 15 Sep 2016 10:53:00 +0100
+
+kano-updater (3.5.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Mon, 8 Aug 2016 11:03:00 +0100
+
+kano-updater (3.4.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Mon, 20 Jun 2016 17:22:00 +0100
+
+kano-updater (3.3.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Tue, 7 Jun 2016 17:45:00 +0100
+
+kano-updater (3.2.0-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Fri, 29 Apr 2016 18:00:00 +0100
+
+kano-updater (3.0.1-1) unstable; urgency=low
+
+  * Bump version
+
+ -- Team Kano <dev@kano.me>  Mon, 18 Apr 2016 11:23:00 +0100
+
+kano-updater (3.0.0-1) unstable; urgency=low
+
+  * Add kano-updater-quickcheck command
+
+ -- Team Kano <dev@kano.me>  Mon, 11 Apr 2016 18:04:00 +0100
+
+kano-updater (2.5.0-1) unstable; urgency=low
+
+  * Fixed urgent updates for Jessie users
+
+ -- Team Kano <dev@kano.me>  Mon, 11 Apr 2016 18:04:00 +0100
+
+kano-updater (2.4.0-1) unstable; urgency=low
+
+  * Improved Flappy Judoka game launching
+
+ -- Team Kano <dev@kano.me>  Wed, 20 Jan 2016 14:35:00 +0000
+
+kano-updater (2.3.0-1) unstable; urgency=low
+
+  * Install Make Light by default
+
+ -- Team Kano <dev@kano.me>  Wed, 20 Jan 2016 14:35:00 +0000
+
+kano-updater (2.2.0-1) unstable; urgency=low
+
+  * Add support for security hotfixes
+  * Add support for scheduling updates for later
+
+ -- Team Kano <dev@kano.me>  Fri, 25 Sep 2015 14:35:00 +0000
+
+kano-updater (2.1-1) unstable; urgency=low
+
+  * Keeping the version in sync with the OS version.
+
+ -- Team Kano <dev@kano.me>  Thu, 02 Jul 2015 17:05:00 +0000
+
+kano-updater (2.0.0-2) unstable; urgency=low
+
+  * Adding new subcommand: first-boot to be used from kano-uixinit
+
+ -- Team Kano <dev@kano.me>  Wed, 29 Apr 2015 16:00:00 +0000
+
+kano-updater (2.0.0-1) unstable; urgency=low
+
+  * Keeping the version in sync with the OS version.
+
+ -- Team Kano <dev@kano.me>  Wed, 17 Apr 2015 18:04:00 +0000
+
+kano-updater (1.3.4-1) unstable; urgency=low
+
+  * A huge refactor of the codebase.
+  * Split the update procedure in two (downlaod and install)
+  * Reimplemented both the CLI interface and the GUI.
+
+ -- Team Kano <dev@kano.me>  Mon, 16 Mar 2015 11:20:00 +0000
+
+kano-updater (1.3-2) unstable; urgency=low
+
+  * Adding gettext integration.
+
+ -- Team Kano <dev@kano.me>  Wed, 25 Feb 2015 12:16:00 +0000
+
+kano-updater (1.3-1) unstable; urgency=low
+
+  * Bumping updater to 1.3
+  * get_dpkg_dict() accepts an optional argument
+
+ -- Team Kano <dev@kano.me>  Tue, 17 Feb 2015 17:51:00 +0000
+
+kano-updater (1.1-1) unstable; urgency=low
+
+  * Bumping updater to 1.1
+
+ -- Team Kano <dev@kano.me>  Tue, 17 Jun 2014 20:15:01 +0000
+
+kano-updater (1.0.2-1) unstable; urgency=low
+
+  * Bumping updater to 1.0.2
+
+ -- Team Kano <dev@kano.me>  Fri, 25 Apr 2014 14:04:02 +0000
+
+kano-updater (1.0.1-1) unstable; urgency=low
+
+  * Bumping updater to 1.0.1
+
+ -- Team Kano <dev@kano.me>  Wed, 09 Apr 2014 19:07:11 +0000
+
+kano-updater (1.0-46) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 6c6ffd04.
+
+ -- Team Kano <dev@kano.me>  Fri, 07 Mar 2014 21:04:15 +0000
+
+kano-updater (1.0-45) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 33293719.
+
+ -- Team Kano <dev@kano.me>  Thu, 06 Mar 2014 21:04:19 +0000
+
+kano-updater (1.0-44) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 9d52e673.
+
+ -- Team Kano <dev@kano.me>  Wed, 05 Mar 2014 18:19:52 +0000
+
+kano-updater (1.0-43) unstable; urgency=low
+
+  * Package rebuilt, updated to revision ad06d98c.
+
+ -- Team Kano <dev@kano.me>  Tue, 25 Feb 2014 21:02:23 +0000
+
+kano-updater (1.0-42) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 4a0a44da.
+
+ -- Team Kano <dev@kano.me>  Tue, 25 Feb 2014 15:38:49 +0000
+
+kano-updater (1.0-41) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 0925810e.
+
+ -- Team Kano <dev@kano.me>  Thu, 20 Feb 2014 21:04:16 +0000
+
+kano-updater (1.0-40) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 06b62bcb.
+
+ -- Team Kano <dev@kano.me>  Tue, 18 Feb 2014 15:36:58 +0000
+
+kano-updater (1.0-39) unstable; urgency=low
+
+  * Package rebuilt, updated to revision d6c806e9.
+
+ -- Team Kano <dev@kano.me>  Mon, 17 Feb 2014 21:04:02 +0000
+
+kano-updater (1.0-38) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 7e1099e4.
+
+ -- Team Kano <dev@kano.me>  Fri, 14 Feb 2014 15:10:50 +0000
+
+kano-updater (1.0-37) unstable; urgency=low
+
+  * Package rebuilt, updated to revision b5f6acc3.
+
+ -- Team Kano <dev@kano.me>  Tue, 11 Feb 2014 02:21:11 +0000
+
+kano-updater (1.0-36) unstable; urgency=low
+
+  * Package rebuilt, updated to revision da5401ef.
+
+ -- Team Kano <dev@kano.me>  Fri, 07 Feb 2014 02:15:27 +0000
+
+kano-updater (1.0-35) unstable; urgency=low
+
+  * Package rebuilt, updated to revision f267d0df.
+
+ -- Team Kano <dev@kano.me>  Thu, 06 Feb 2014 02:23:06 +0000
+
+kano-updater (1.0-34) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 0e9d6531.
+
+ -- Team Kano <dev@kano.me>  Wed, 05 Feb 2014 02:19:47 +0000
+
+kano-updater (1.0-33) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1e3f26e8.
+
+ -- Team Kano <dev@kano.me>  Fri, 17 Jan 2014 11:36:45 +0000
+
+kano-updater (1.0-32) unstable; urgency=low
+
+  * Package rebuilt, updated to revision cef9553d.
+
+ -- Team Kano <dev@kano.me>  Thu, 16 Jan 2014 02:22:09 +0000
+
+kano-updater (1.0-31) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 497bfe57.
+
+ -- Team Kano <dev@kano.me>  Wed, 15 Jan 2014 02:21:51 +0000
+
+kano-updater (1.0-30) unstable; urgency=low
+
+  * Package rebuilt, updated to revision e73c9e29.
+
+ -- Team Kano <dev@kano.me>  Sat, 11 Jan 2014 02:34:31 +0000
+
+kano-updater (1.0-29) unstable; urgency=low
+
+  * Package rebuilt, updated to revision d5211752.
+
+ -- Team Kano <dev@kano.me>  Wed, 08 Jan 2014 12:34:17 +0000
+
+kano-updater (1.0-28) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 9de2e400.
+
+ -- Team Kano <dev@kano.me>  Thu, 02 Jan 2014 02:49:12 +0000
+
+kano-updater (1.0-27) unstable; urgency=low
+
+  * Package rebuilt, updated to revision b4203a52.
+
+ -- Team Kano <dev@kano.me>  Wed, 01 Jan 2014 02:48:55 +0000
+
+kano-updater (1.0-26) unstable; urgency=low
+
+  * Package rebuilt, updated to revision bb27bc24.
+
+ -- Team Kano <dev@kano.me>  Tue, 31 Dec 2013 02:49:08 +0000
+
+kano-updater (1.0-25) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 0d78db47.
+
+ -- Team Kano <dev@kano.me>  Mon, 30 Dec 2013 02:48:13 +0000
+
+kano-updater (1.0-24) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 19b20e61.
+
+ -- Team Kano <dev@kano.me>  Sun, 29 Dec 2013 02:48:09 +0000
+
+kano-updater (1.0-23) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 16b8814d.
+
+ -- Team Kano <dev@kano.me>  Sat, 28 Dec 2013 02:48:11 +0000
+
+kano-updater (1.0-22) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 42f81ef0.
+
+ -- Team Kano <dev@kano.me>  Fri, 27 Dec 2013 02:48:10 +0000
+
+kano-updater (1.0-21) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1a5bdf65.
+
+ -- Team Kano <dev@kano.me>  Thu, 26 Dec 2013 02:47:41 +0000
+
+kano-updater (1.0-20) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2018a3e8.
+
+ -- Team Kano <dev@kano.me>  Wed, 25 Dec 2013 02:48:29 +0000
+
+kano-updater (1.0-19) unstable; urgency=low
+
+  * Package rebuilt, updated to revision a5545904.
+
+ -- Team Kano <dev@kano.me>  Tue, 24 Dec 2013 02:48:27 +0000
+
+kano-updater (1.0-18) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 96e13f6b.
+
+ -- Team Kano <dev@kano.me>  Mon, 23 Dec 2013 02:48:04 +0000
+
+kano-updater (1.0-17) unstable; urgency=low
+
+  * Package rebuilt, updated to revision ab5d3ebb.
+
+ -- Team Kano <dev@kano.me>  Sun, 22 Dec 2013 02:48:21 +0000
+
+kano-updater (1.0-16) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 30939cd9.
+
+ -- Team Kano <dev@kano.me>  Sat, 21 Dec 2013 02:48:07 +0000
+
+kano-updater (1.0-15) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1bca377d.
+
+ -- Team Kano <hello@kano.me>  Fri, 20 Dec 2013 13:53:07 +0000
+
+kano-updater (1.0-14.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Package rebuilt, updated to revision 34e66b8c.
+
+ -- Team Kano <hello@kano.me>  Tue, 17 Dec 2013 02:40:20 +0000
+
+kano-updater (1.0-14) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 8142ff1a.
+
+ -- Team Kano <dev@kano.me>  Thu, 12 Dec 2013 02:24:39 +0000
+
+kano-updater (1.0-13) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 2661c347.
+
+ -- Team Kano <dev@kano.me>  Wed, 11 Dec 2013 02:22:53 +0000
+
+kano-updater (1.0-12) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 89d046bf.
+
+ -- Team Kano <dev@kano.me>  Mon, 09 Dec 2013 18:14:24 +0000
+
+kano-updater (1.0-11) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 025bb996.
+
+ -- Team Kano <dev@kano.me>  Mon, 09 Dec 2013 02:43:59 +0000
+
+kano-updater (1.0-10) unstable; urgency=low
+
+  * Package rebuilt, updated to revision a605cee4.
+
+ -- Team Kano <dev@kano.me>  Sun, 08 Dec 2013 02:43:47 +0000
+
+kano-updater (1.0-9) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 1417ab6c.
+
+ -- Team Kano <dev@kano.me>  Sat, 07 Dec 2013 02:43:59 +0000
+
+kano-updater (1.0-8) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 5c94085e.
+
+ -- Team Kano <dev@kano.me>  Thu, 05 Dec 2013 18:46:37 +0000
+
+kano-updater (1.0-7) unstable; urgency=low
+
+  * Package rebuilt, updated to revision bdb1d67d.
+
+ -- Team Kano <dev@kano.me>  Wed, 04 Dec 2013 02:43:26 +0000
+
+kano-updater (1.0-6) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 846e5b8d.
+
+ -- Team Kano <dev@kano.me>  Tue, 03 Dec 2013 22:31:38 +0000
+
+kano-updater (1.0-5) unstable; urgency=low
+
+  * Package rebuilt, updated to revision c3949cd4.
+
+ -- Team Kano <dev@kano.me>  Mon, 02 Dec 2013 22:14:02 +0000
+
+kano-updater (1.0-4) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 39b38998.
+
+ -- Team Kano <dev@kano.me>  Fri, 29 Nov 2013 22:18:52 +0000
+
+kano-updater (1.0-3) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 58889fe7.
+
+ -- Team Kano <dev@kano.me>  Wed, 27 Nov 2013 13:28:09 +0000
+
+kano-updater (1.0-2) unstable; urgency=low
+
+  * Package rebuilt, updated to revision 92fb3d12.
+
+ -- Team Kano <dev@kano.me>  Tue, 26 Nov 2013 14:00:38 +0000
+
+kano-updater (1.0-1.1) unstable; urgency=low
+
+  [ Alex ]
+  * Initial release. (Closes: #XXXXXX)
+
+  [ Team Kano ]
+  * Package rebuilt, updated to revision 1345cdfa.
+
+ -- Team Kano <dev@kano.me>  Mon, 25 Nov 2013 18:54:48 +0000

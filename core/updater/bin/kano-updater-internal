@@ -1,0 +1,353 @@
+#!/usr/bin/env python
+
+# kano-updater-internal
+#
+# Copyright (C) 2015-2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+
+"""
+kano-updater will help you keep your Kano OS up-to-date.
+
+Usage:
+  kano-updater check [--gui] [--interval <time>] [--urgent]
+  kano-updater download [--low-prio]
+  kano-updater install [--gui [--no-confirm] [--splash-pid <pid>] [--no-power-check]]
+  kano-updater install [--keep-uuid]
+  kano-updater set-state <state>
+  kano-updater set-scheduled (1|0)
+  kano-updater first-boot
+  kano-updater clean
+  kano-updater avail-ind-pkgs
+  kano-updater update-ind-pkg <package>
+  kano-updater ui (relaunch-splash <parent-pid> | shutdown-window)
+  kano-updater [-f] [-n]
+
+Options:
+  -h, --help        Show this message.
+  -v, --version     Print the version of the updater.
+  -g, --gui         Run the install procedure with a GUI.
+  -l, --low-prio    Run the process with low shed and io priority.
+  --interval        Minimum time interval between checks (in hours)
+  --no-confirm      Don't confirm before installing
+  --urgent          Check for urgent updates
+  --no-power-check  Skip verifying if the kit is plugged in
+  --keep-uuid       Do not remove the tracking uuid when exiting (non-gui only)
+"""
+
+
+import os
+import sys
+import atexit
+import time
+import signal
+import docopt
+
+os.environ['DEBIAN_FRONTEND'] = 'noninteractive'
+
+if __name__ == '__main__' and __package__ is None:
+    DIR_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    if DIR_PATH != '/usr':
+        sys.path.insert(0, DIR_PATH)
+        LOCALE_PATH = os.path.join(DIR_PATH, 'locale')
+    else:
+        LOCALE_PATH = None
+
+import kano_i18n.init
+kano_i18n.init.install('kano-updater', LOCALE_PATH)
+
+from kano.utils.user import enforce_root
+from kano.logging import logger
+from kano.gtk3.kano_dialog import KanoDialog
+
+from kano_updater.os_version import get_target_version
+from kano_updater.commands.download import download
+from kano_updater.commands.install import install, install_ind_package
+from kano_updater.commands.check import check_for_updates
+from kano_updater.commands.clean import clean
+from kano_updater.progress import CLIProgress, Relaunch
+from kano_updater.status import UpdaterStatus
+from kano_updater.utils import make_low_prio, is_running, \
+    remove_pid_file, pause_notifications, resume_notifications, show_kano_dialog, \
+    run_bg, enable_power_button, disable_power_button, verify_kit_is_plugged, \
+    clear_tracking_uuid
+from kano_updater.return_codes import RC, RCState
+import kano_updater.priority as Priority
+
+
+# Keep a global status of wether we are working in GUI or console mode
+_g_gui_mode = False
+_g_keep_uuid = False
+
+
+def sigterm_on_download(signo, frame):
+    status = UpdaterStatus.get_instance()
+    if status.state == UpdaterStatus.DOWNLOADING_UPDATES:
+        msg = 'Updater got SIGTERM  while downloading in the background'
+        logger.debug(msg)
+        # Download was interrupted, go back one state
+        status.state = UpdaterStatus.UPDATES_AVAILABLE
+    # Exit from the signal handler to trigger the atexit hook
+    sys.exit(RC.SIG_TERM)
+
+
+def clean_up(relaunch=False):
+    global _g_gui_mode
+    global _g_keep_uuid
+
+    status = UpdaterStatus.get_instance()
+    status.notifications_muted = False
+    status.save()
+
+    resume_notifications()
+    logger.flush()
+
+    remove_pid_file()
+
+    if not _g_keep_uuid and not relaunch:
+        clear_tracking_uuid()
+
+    if _g_gui_mode:
+        # Restore the home button only if we are on Desktop mode
+        run_bg('systemctl --user is-active --quiet kano-desktop.service && '
+               '/usr/bin/kano-home-button-visible yes')
+
+        # Enable any hardware power button.
+        enable_power_button()
+
+
+def schedule_install(gui=False, confirm=True, splash_pid=None):
+    status = UpdaterStatus.get_instance()
+
+    # if install is already scheduled, do the install, otherwise, ask for scheduling
+    if status.state == UpdaterStatus.UPDATES_DOWNLOADED and status.is_urgent:
+        # stops the confirm window for urgent updates
+        confirm = False
+
+        title = "Updater"
+        description = "Urgent updates have been downloaded! We'll need to" \
+                      " install these as soon as possible to ensure the" \
+                      " best experience."
+        buttons = "INSTALL NOW:green:1,LATER:orange:0"
+        install_now = show_kano_dialog(title, description, buttons)
+
+        # schedule the install to happen at shutdown
+        # prevents unscheduling if the user closes the dialog from the startbar
+        status.is_scheduled = True
+        status.save()
+
+        # user clicked INSTALL NOW, abort install
+        if install_now:
+            run_install(gui, confirm, splash_pid)
+
+
+def run_install(gui=False, confirm=True, splash_pid=None):
+    logger.info('Running install with GUI: {}, confirm: {}, splash PID {}'
+                 .format(gui, confirm, splash_pid))
+    if gui:
+        pause_notifications()
+
+        status = UpdaterStatus.get_instance()
+        status.notifications_muted = True
+        if splash_pid:  # When relaunching, we always want updates
+            status.state = UpdaterStatus.UPDATES_DOWNLOADED
+
+        status.save()
+
+        from kano_updater.ui.main import launch_install_gui
+
+        try:
+            launch_install_gui(confirm=confirm, splash_pid=splash_pid)
+        except Relaunch as relaunch_exception:
+            clean_up(relaunch=True)
+            cmd_args = ['kano-updater-internal', 'install', '--gui', '--no-confirm']
+            if relaunch_exception.pid:
+                cmd_args += ['--splash-pid', str(relaunch_exception.pid)]
+            os.execvp('kano-updater-internal', cmd_args)
+    else:
+        try:
+            progress = CLIProgress()
+            install(progress, gui)
+        except Relaunch:
+            clean_up(relaunch=True)
+            os.execvp('kano-updater-internal', ['kano-updater-internal', 'install'])
+
+
+def run_install_ind_pkg(package):
+    progress = CLIProgress()
+    install_ind_package(progress, package)
+
+
+def main():
+
+    global _g_gui_mode
+    global _g_keep_uuid
+
+    msg = _('Administrator priviledges are required to perform this operation')
+    enforce_root(u"{}: {}".format(_('ERROR'), msg))
+
+    args = docopt.docopt(__doc__, version=str(get_target_version()))
+    _g_gui_mode = args['--gui']
+    _g_keep_uuid = args['--keep-uuid']
+
+    if not args['relaunch-splash'] and is_running():
+        msg = _('An instance of Kano Updater is already running')
+        logger.error(msg)
+        sys.stderr.write("{}: {}\n".format(_('ERROR'), msg))
+        return RC.MULTIPLE_INSTANCES
+
+    # This is registered after the test for whether an updater was already
+    # running, because it deletes the pid file.
+    atexit.register(clean_up)
+
+    if _g_gui_mode:
+        # Hide the home button only if we are on Desktop mode
+        run_bg('/usr/bin/kano-home-button-visible no')
+
+        # Disable any hardware power button.
+        disable_power_button()
+
+    # We always want to keep the logs from updates
+    logger.force_log_level('info')
+
+    if args['set-state']:
+        status = UpdaterStatus.get_instance()
+        status.state = args['<state>']
+        status.save()
+
+    elif args['set-scheduled']:
+        status = UpdaterStatus.get_instance()
+        # if 1 was supplied, is_scheduled becomes True, else False
+        status.is_scheduled = args['1']
+        status.save()
+
+    elif args['clean']:
+        clean()
+
+    elif args['ui']:
+        if args['relaunch-splash']:
+            from kano_updater.ui.main import launch_relaunch_countdown_gui
+            logger.set_app_name('kano-updater-splash') # avoid overwriting logs from other process
+            launch_relaunch_countdown_gui(int(args['<parent-pid>']))
+
+        elif args['shutdown-window']:
+            status = UpdaterStatus.get_instance()
+            status.is_shutdown = True
+            status.save()
+            from kano_updater.ui.main import launch_shutdown_gui
+            launch_shutdown_gui()
+
+    elif args['first-boot']:
+        # spoof the last_check timestamp to four days ago so the user won't
+        # be prompted to update in the first three days after boot
+        status = UpdaterStatus.get_instance()
+        # stop update notifications for three days
+        three_days = 3 * 24 * 60 * 60
+        status.first_boot_countdown = int(time.time() + three_days)
+        # set the last check flag four days ago to only check for updates in 3 days again
+        four_days_ago = int(time.time() - 4 * 24 * 60 * 60)
+        status.last_check = status.last_update = four_days_ago
+        # set the urgent last check flag to yesterday to immediately check again
+        one_day_ago = int(time.time() - 24 * 60 * 60)
+        status.last_check_urgent = one_day_ago
+        status.save()
+
+    else:
+        # In fullscreen mode, make sure kit is plugged in before continuing.
+        if args['--gui'] and \
+           not args['--splash-pid'] and \
+           not args['--no-power-check'] and \
+           not verify_kit_is_plugged():
+            return RC.NOT_PLUGGED_IN
+
+        clean()
+
+        progress = CLIProgress()
+        status = UpdaterStatus.get_instance()
+
+        if args['download']:
+            if args['--low-prio']:
+                signal.signal(signal.SIGTERM, sigterm_on_download)
+                make_low_prio()
+            download(progress, gui=False)
+            schedule_install(gui=True)
+
+        elif args['install']:
+            splash_pid = None
+            if args['--splash-pid']:
+                splash_pid = int(args['<pid>'])
+
+            run_install(gui=args['--gui'], confirm=not args['--no-confirm'],
+                        splash_pid=splash_pid)
+
+        elif args['update-ind-pkg']:
+            package = args['<package>']
+            run_install_ind_pkg(package)
+
+        elif args['avail-ind-pkgs']:
+            print status.updatable_independent_packages
+
+        elif args['check']:
+            if args['--interval']:
+                target_delta = float(args['<time>']) * 60 * 60
+
+                time_now = time.time()
+                delta = time_now - status.last_check
+
+                if delta > target_delta:
+                    logger.info(_('Time check passed, doing update check!'))
+                else:
+                    msg = _('Not enough time passed for a new update check!')
+                    logger.warn(msg)
+                    progress.abort(msg)
+
+                    # Return if the check happened too early.
+                    return RC.CHECK_QUIET_PERIOD
+
+            priority = Priority.NONE
+
+            if args['--urgent']:
+                priority = Priority.URGENT
+
+            updates_available = check_for_updates(progress=progress,
+                                                  priority=priority,
+                                                  is_gui=args['--gui'])
+
+            if updates_available:
+                status = UpdaterStatus.get_instance()
+                if status.is_urgent:
+                    logger.info(_('Urgent updates available.'))
+                    progress = CLIProgress()
+                    download(progress, gui=False)
+                    schedule_install(gui=True)
+                else:
+                    logger.info(_('Updates available.'))
+            else:
+                if args['--gui']:
+                    # Show dialogue
+                    kdialog = KanoDialog(
+                        "Updater",
+                        "My brain already has the latest bits and bytes"
+                        " - high five!",
+                        {
+                            "OK": {
+                                "return_value": True,
+                                "color": "green"
+                            },
+                        },
+                    )
+                    kdialog.run()
+                    del kdialog
+                logger.info(_('No updates found.'))
+
+            # Return 0 if there's an update, non-zero if there isn't one
+            return RC.SUCCESS if updates_available else RC.NO_UPDATES_AVAILABLE
+        else:
+            # Launch the GUI if no arguments were given for
+            # backwards compatiblity
+            run_install(gui=True, confirm=False)
+
+    return RCState.get_instance().rc
+
+
+if __name__ == '__main__':
+    sys.exit(main() or RC.SUCCESS)

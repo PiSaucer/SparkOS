@@ -1,0 +1,31 @@
+#
+# Kano OS Stretch Official Package Repository
+# Key:
+#   curl -L http://repo.kano.me/archive-stretch/repo.gpg.key | apt-key add -
+#
+
+deb http://repo.kano.me/archive-stretch/ release main
+
+# Release urgent repository
+deb http://repo.kano.me/archive-stretch/ release-urgent main
+
+# i18n Repository
+# Note: Doesn't exist at the moment
+# deb http://repo.kano.me/raspberrypi-stretch-i18n/ release-i18n main
+
+#
+# Mirrored versions of 3rd party repositories
+#
+# Raspberry Pi Foundation
+#
+#     The original repo is avaiable at:
+#       http://archive.raspberrypi.org/debian/
+#
+# Raspbian
+#
+#     The original repo is avaiable at:
+#       http://raspbian.raspberrypi.org/raspbian/
+#
+
+deb http://repo.kano.me/raspberrypi-stretch/ stretch main ui
+deb http://stretch.raspbian.repo.os.kano.me/ stretch main contrib non-free rpi

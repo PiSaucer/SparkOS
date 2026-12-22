@@ -1,0 +1,47 @@
+#!/bin/bash
+#
+# postinst
+#
+# Copyright (C) 2014 - 2018 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Post deb package install script.
+#
+
+# Remove obsolete conffiles
+dpkg-maintscript-helper rm_conffile \
+     /etc/apt/preferences 4.1.0-0~ kano-updater -- "$@"
+
+
+TMP_FILE=/tmp/kano-updater_conf
+OLD_UPDATER_STATUS=/var/cache/kano-updater/status
+
+case "$1" in
+    configure)
+
+        # Create custom sudoers file
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-updater" > $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-updater-recovery" >> $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/kano-updater-quickcheck" >> $TMP_FILE
+        echo "%sudo   ALL=(root) NOPASSWD: /usr/bin/expand-rootfs" >> $TMP_FILE
+
+        # The owner and group for the sudoers file must both be 0
+        chown root:root $TMP_FILE
+
+        # The file permissions must be set to 0440
+        chmod 0440 $TMP_FILE
+
+        # Move the file to the sudoers directory
+        mv $TMP_FILE /etc/sudoers.d/
+
+        # Remove the old status file - if present
+        if [ -f "$OLD_UPDATER_STATUS" ]; then
+            rm $OLD_UPDATER_STATUS
+        fi
+
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
