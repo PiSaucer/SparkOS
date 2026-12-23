@@ -49,7 +49,7 @@ class AsciiArt(object):
     def drawArt(self):
         global width
 
-        x = width / 20
+        x = width // 20
         y = self.currentHeight
         tempy = self.currentHeight
         idx = 0

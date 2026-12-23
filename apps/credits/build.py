@@ -45,13 +45,11 @@ class Build(object):
                 # Swap ; with whitepace and a new line character
                 text = re.sub('\n', ' '.ljust(14) + '\n', self.text[i])
                 text = re.sub(';', '\n', text)
-
-                h = open(TMP_FILE, 'a')
                 h.write(text)
 
             # should fail at the end of the file, so just close the file.
-            except:
-                h.close()
+            except IndexError:
+                break
 
         h.close()
 

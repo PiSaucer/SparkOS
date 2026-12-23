@@ -25,22 +25,16 @@ def drawTile(x, y, tile='', color=None):
     #x = x * 2 + stage.padding[3] * 2 + stage.width / 2
     #y += stage.padding[0] + stage.height / 2
     try:
-        screen.addstr(y, x, tile, color)
+        screen.addstr(int(y), int(x), tile, color)
         if (len(tile) < 2):
-            screen.addstr(y, x + 1, tile, color)
+            screen.addstr(int(y), int(x) + 1, tile, color)
 
-    except:
-        # suppress output
-        print('')
+    except curses.error:
+        pass
 
 
 def drawBackground():
-    #global width, height
-
-    print(width)
-    print(height)
-    # max_y = int(math.floor(height) / 2)
-    max_x = int(math.floor(width) / 2)
+    max_x = int(math.floor(width) // 2)
 
     # Top to bottom
     for y in range(0, height):
@@ -85,6 +79,7 @@ def drawBorders():
 
 
 def update():
+    screen.erase()
 
     changeText()
     text.currentText[0].drawText()
@@ -94,6 +89,8 @@ def update():
     # Go through visibleAsciiArt array, and draw seleted asci art on the page
     for i in range(len(ascii.visibleAsciiArt)):
         ascii.visibleAsciiArt[i].drawArt()
+
+    screen.refresh()
 
 
 def popOffTop():

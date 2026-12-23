@@ -31,7 +31,15 @@ def main(argv=None):
         return 1
 
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(CREDITS_DIR)
+    py_paths = [
+        str(CREDITS_DIR),
+        str(ROOT / "core" / "toolset"),
+        str(ROOT / "compatibility" / "learner"),
+        str(ROOT / "src"),
+    ]
+    if env.get("PYTHONPATH"):
+        py_paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(py_paths)
 
     if parsed.terminal:
         term = find_terminal()
@@ -39,15 +47,21 @@ def main(argv=None):
             print("No terminal emulator found.", file=sys.stderr)
             return 1
         cmd = [term]
-        if Path(term).name == "lxterminal":
-            cmd.append("--no-remote")
+        term_name = Path(term).name
+        if term_name == "lxterminal":
+            cmd.extend(["--no-remote", "--geometry=120x36"])
+        elif term_name == "xfce4-terminal":
+            cmd.append("--geometry=120x36")
+        elif term_name == "xterm":
+            cmd.extend(["-geometry", "120x36"])
         cmd.extend([
             "-e",
             "sh",
             "-c",
-            "cd \"$1\" && python3 build.py && python3 main.py",
+            "cd \"$1\" && PYTHONPATH=\"$2\" python3 build.py && PYTHONPATH=\"$2\" python3 main.py; code=$?; if [ $code -ne 0 ]; then printf '\\nCredits exited with error %s. Press Enter to close.' \"$code\"; read _; fi",
             "sunquestos-credits",
             str(CREDITS_DIR),
+            env["PYTHONPATH"],
         ])
         return subprocess.call(cmd, cwd=str(CREDITS_DIR), env=env)
 
