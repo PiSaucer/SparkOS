@@ -10,8 +10,8 @@ On the Pi, quit Make Pong first. From the SunQuestOS checkout:
 
 ```sh
 python3 scripts/import-make-pong.py capture \
-    --source "$HOME/Projects/kano-recovery/make-pong-port" \
-    --rootfs "$HOME/Projects/kano-recovery/rootfs"
+    --source /path/to/make-pong-port \
+    --rootfs /path/to/rootfs
 ```
 
 The importer makes a separate local copy; it does not remove the recovery

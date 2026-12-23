@@ -1,6 +1,14 @@
 # Offline learner profile
 
-From the SunQuestOS checkout run one of these commands.
+To start the Kano Dashboard (which opens Profile from both the Profile tile and user header), run:
+
+```sh
+python3 scripts/run-dashboard.py
+```
+
+See [Development Guide](development.md) for preparing `.local/dashboard-runtime/` and configuring Wayland over SSH.
+
+From the SunQuestOS checkout you can also launch Profile screens directly:
 
 ```sh
 python3 scripts/run-profile.py --profile

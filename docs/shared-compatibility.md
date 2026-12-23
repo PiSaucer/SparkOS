@@ -57,6 +57,7 @@ python3 compatibility/bin/kano-profile-cli show love-minigames
 python3 compatibility/bin/kano-profile-cli show make-pong
 python3 tests/test_shared_profiles.py
 python3 tests/test_make_pong_import.py
+python3 tests/test_terminal_quest_profile.py
 ```
 
 Profile files, lock files, generated projects and recovered runtime assets
@@ -73,9 +74,11 @@ remain local. No data is transmitted to a server by these new services.
 - Direct unmanaged LÖVE launches retain their legacy fallbacks.
 - Flappy Judoka is now allowlisted in the supervisor, but hardware gameplay
   and quest synchronization must be tested on the Pi.
-- Terminal Quest and other existing Python 2 profile tools are not migrated
-  to this writer yet. Do not run old profile writers concurrently with
-  managed apps. The shared store does not provide learner code sandboxing,
+- Terminal Quest now uses the shared `ProfileStore` for app state
+  (`apps/terminal-quest/kano_profile/apps.py`, covered by
+  `tests/test_terminal_quest_profile.py`). Other legacy Python 2 profile tools
+  are not migrated to this writer; do not run old profile writers concurrently
+  with managed apps. The shared store does not provide learner code sandboxing,
   account switching, or a complete replacement for the old profile service.
 - Keep the existing ignored Make Pong runtime and archive. This change does
   not distribute recovered assets or make a fresh clone self-contained.
