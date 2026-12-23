@@ -141,7 +141,7 @@ class Desktop(Stage):
         scene.add_widget(
             SpeechBubble(
                 text="This was Kano World.\n"
-                     "In SparkOS everything works\n"
+                     "In SunQuestOS everything works\n"
                      "offline on your Raspberry Pi.\n"
                      "Click to continue.",
                 source=SpeechBubble.TOP,
@@ -593,7 +593,7 @@ class Desktop(Stage):
         return taskbar
 
     def _launch_login(self):
-        # Only advance once; Kano World login is discontinued in offline SparkOS.
+        # Only advance once; Kano World login is discontinued in offline SunQuestOS.
         if not self._login_launched:
             self._login_launched = True
             self._second_scene.remove_widget("world_icon_speechbubble")

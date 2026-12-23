@@ -61,22 +61,22 @@ def monitor_backend(url):
             flush=True
         )
 
-# Legacy request monitor disabled; SparkBackend logs requests.
+# Legacy request monitor disabled; SunQuestBackend logs requests.
 
-from spark_backend import SparkBackend
-backend = SparkBackend(view, root)
+from sunquest_backend import SunQuestBackend
+backend = SunQuestBackend(view, root)
 
 from PyQt6.QtWebChannel import QWebChannel
-from spark_transport import SparkTransport
+from sunquest_transport import SunQuestTransport
 
 channel = QWebChannel(page)
-transport = SparkTransport(backend)
+transport = SunQuestTransport(backend)
 
-channel.registerObject("sparkTransport", transport)
+channel.registerObject("sunQuestTransport", transport)
 page.setWebChannel(channel)
 
 
-view.setWindowTitle("Make Pong - SparkOS Preview")
+view.setWindowTitle("Make Pong - SunQuestOS Preview")
 view.resize(1280, 720)
 view.load(QUrl.fromLocalFile(str(index)))
 view.showMaximized()

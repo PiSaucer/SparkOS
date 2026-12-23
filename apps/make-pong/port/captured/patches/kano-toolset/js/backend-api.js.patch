@@ -32,7 +32,7 @@
 -                    timestamp: timestamp,
 -                    func: func,
 +/*
-+ * SparkOS compatibility transport for Kano Blocks.
++ * SunQuestOS compatibility transport for Kano Blocks.
 + * Preserves the legacy backend.call interface.
 + */
 +
@@ -133,7 +133,7 @@
 -        window.location.hash = 'api:' + func + '/' + this.seq + '/' + args_string;
 -    },
 +    new QWebChannel(qt.webChannelTransport, function (channel) {
-+        transport = channel.objects.sparkTransport;
++        transport = channel.objects.sunQuestTransport;
  
 -    trigger_cb: function(cb_name, timestamp, result) {
 -        if (typeof result === 'string') {
@@ -157,6 +157,6 @@
  
 -    }
 -};
-+        console.log("[SparkOS] WebChannel ready");
++        console.log("[SunQuestOS] WebChannel ready");
 +    });
 +})();

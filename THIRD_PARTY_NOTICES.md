@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-SparkOS incorporates software originally developed by Kano Computing and other open-source contributors.
+SunQuestOS incorporates software originally developed by Kano Computing and other open-source contributors.
 
 All original copyright notices, license terms, and attribution requirements remain applicable to their respective components.
 

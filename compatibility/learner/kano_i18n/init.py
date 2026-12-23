@@ -1,7 +1,7 @@
 # Copyright (C) 2015 Kano Computing Ltd.
 # License: GNU GPL v2
 #
-# Modernized for SparkOS and Python 3.
+# Modernized for SunQuestOS and Python 3.
 # Preserves the original Kano internationalization API.
 
 import builtins

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 SHARE = ROOT / "share"
 
 app = QGuiApplication(sys.argv)
-app.setApplicationName("SparkOS Dashboard Preview")
+app.setApplicationName("SunQuestOS Dashboard Preview")
 
 register_types()
 

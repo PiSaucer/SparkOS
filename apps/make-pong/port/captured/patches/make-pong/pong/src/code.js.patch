@@ -5,9 +5,9 @@
      // Launch the game
      backend.call('launch', function(rv) {
 +      Code.enableButton('runButton');
-+      // SparkOS: Do not advance after a failed game.
++      // SunQuestOS: Do not advance after a failed game.
 +      if (Number(rv) !== 1) {
-+        console.log('[SparkOS] Game execution failed');
++        console.log('[SunQuestOS] Game execution failed');
 +        return;
 +      }
 +

@@ -1,6 +1,6 @@
 # Offline learner profile
 
-From the SparkOS checkout run one of these commands.
+From the SunQuestOS checkout run one of these commands.
 
 ```sh
 python3 scripts/run-profile.py --profile
@@ -13,7 +13,7 @@ Use a graphical session with GTK 3. The last option focuses Change password on t
 
 XP uses local application states and completed quests. The dashboard ring shows progress between consecutive thresholds and fills at the maximum level. The original challenge counter sums app levels. It does not infer challenge completions from saved files.
 
-Linux supplies the login and full name. Profile mirrors them to ~/.kanoprofile/profile/profile.json on launch. Save name uses PolicyKit and chfn. Change password runs passwd in the system terminal. Administrator reset uses PolicyKit to authorize passwd for the current login. An administrator can also use the system's passwd utility from their own session if the learner is locked out. SparkOS never receives the password. The desktop needs a PolicyKit authentication agent and x-terminal-emulator.
+Linux supplies the login and full name. Profile mirrors them to ~/.kanoprofile/profile/profile.json on launch. Save name uses PolicyKit and chfn. Change password runs passwd in the system terminal. Administrator reset uses PolicyKit to authorize passwd for the current login. An administrator can also use the system's passwd utility from their own session if the learner is locked out. SunQuestOS never receives the password. The desktop needs a PolicyKit authentication agent and x-terminal-emulator.
 
 ## Login migration
 
@@ -28,8 +28,8 @@ python3 scripts/rename-learner.py OLD NEW
 python3 scripts/rename-learner.py OLD NEW --apply
 ```
 
-4. The script uses usermod to rename the login and move /home/OLD to /home/NEW. It keeps numeric ownership and the existing group names. A compatibility symlink at /home/OLD keeps absolute desktop paths usable. Reserve OLD while that link exists. It updates matching Raspberry Pi LightDM and tty1 autologin lines in /etc/lightdm/lightdm.conf and /etc/systemd/system/getty@tty1.service.d/autologin.conf. Each changed file gets a .sparkos-backup copy.
-5. Verify id NEW, home ownership, SSH keys, a new SSH connection using NEW, permissions, SparkOS startup and learner data before closing the administrator console. Check autologin after a controlled reboot. Profile reconciles the learner identity on first launch.
+4. The script uses usermod to rename the login and move /home/OLD to /home/NEW. It keeps numeric ownership and the existing group names. A compatibility symlink at /home/OLD keeps absolute desktop paths usable. Reserve OLD while that link exists. It updates matching Raspberry Pi LightDM and tty1 autologin lines in /etc/lightdm/lightdm.conf and /etc/systemd/system/getty@tty1.service.d/autologin.conf. Each changed file gets a .sunquestos-backup copy.
+5. Verify id NEW, home ownership, SSH keys, a new SSH connection using NEW, permissions, SunQuestOS startup and learner data before closing the administrator console. Check autologin after a controlled reboot. Profile reconciles the learner identity on first launch.
 
 ### Recovery
 
@@ -45,7 +45,7 @@ A disposable local Linux learner passed chfn full-name changes, an ordinary pass
 
 The dashboard's QML Profile action launched the full GTK window and refreshed the displayed XP from 89 to 389 after a change to a test copy. Both the profile tile and user header use the full Profile launcher.
 
-The recovered 2018 Profile window used Character and Badges. The 734 × 596 layout and all 803 recovered image files are retained. The port uses updated GTK selectors and the bundled Bariol fonts. Account is a SparkOS extension. Window borders and theme details depend on the compositor.
+The recovered 2018 Profile window used Character and Badges. The 734 × 596 layout and all 803 recovered image files are retained. The port uses updated GTK selectors and the bundled Bariol fonts. Account is a SunQuestOS extension. Window borders and theme details depend on the compositor.
 
 ## Story Mode and Pong
 
@@ -67,6 +67,6 @@ For per-user first-run mode (including additional Linux accounts on the same Pi)
 python3 scripts/run-welcome.py --first-run
 ```
 
-Each Linux user has their own `~/.init-flow.json` completion flag. If it already marks `"completed": true`, `--first-run` exits immediately (`--force` overrides this). In first-run mode, Character Creator edits save to that user's own profile and completion writes `~/.init-flow.json` atomically. A tracked XDG autostart template is provided at `desktop/first-run/xdg/sparkos-welcome.desktop`.
+Each Linux user has their own `~/.init-flow.json` completion flag. If it already marks `"completed": true`, `--first-run` exits immediately (`--force` overrides this). In first-run mode, Character Creator edits save to that user's own profile and completion writes `~/.init-flow.json` atomically. A tracked XDG autostart template is provided at `desktop/first-run/xdg/sunquestos-welcome.desktop`.
 
 The `wifi` stage replaces the legacy X11 `Gtk.Socket` plug with a Wayland-safe `nmcli` panel and a **Continue Offline** option. The `desktop` stage removes the discontinued Kano World step and online profile sync icon. The legacy `OverscanOld` and `Wallpaper` stages remain skipped.

@@ -67,7 +67,7 @@ class ProfileStore:
         try:
             with tempfile.NamedTemporaryFile(
                 mode="w", encoding="utf-8", dir=path.parent,
-                prefix=".sparkos-profile-", delete=False,
+                prefix=".sunquestos-profile-", delete=False,
             ) as stream:
                 temporary = Path(stream.name)
                 json.dump(data, stream, indent=4, ensure_ascii=False, allow_nan=False)
@@ -147,6 +147,55 @@ class ProfileStore:
         defaults = MAKE_PONG_DEFAULTS.copy() if app == "make-pong" else {}
         defaults.update(self._read(self._app_path(app)))
         return defaults
+
+    def update_app(self, app, change):
+        return self._update(self._app_path(app), change)
+
+    def set_app_state(self, app, data):
+        if not isinstance(data, dict):
+            raise ValueError("App state must be a JSON object")
+
+        def change(state):
+            state.clear()
+            state.update(data)
+            return dict(state)
+
+        return self._update(self._app_path(app), change)
+
+    def set_app_variable(self, app, key, value):
+        if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
+            raise ValueError("Invalid state variable")
+
+        def change(state):
+            state[key] = value
+            return dict(state)
+
+        return self._update(self._app_path(app), change)
+
+    def increment_app_variable(self, app, key, delta=1):
+        if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
+            raise ValueError("Invalid state variable")
+
+        def change(state):
+            current = state.get(key, 0)
+            if current is None:
+                current = 0
+            state[key] = current + delta
+            return state[key]
+
+        return self._update(self._app_path(app), change)
+
+    def update_app_upwards(self, app, key, value):
+        if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
+            raise ValueError("Invalid state variable")
+
+        def change(state):
+            current = state.get(key, 0)
+            if current is None or current < value:
+                state[key] = value
+            return state.get(key)
+
+        return self._update(self._app_path(app), change)
 
     def get(self, app, key):
         if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):

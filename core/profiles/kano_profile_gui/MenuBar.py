@@ -12,7 +12,7 @@
 import os
 from gi.repository import Gtk, GObject
 from kano.gtk3.cursor import attach_cursor_events
-from sparkos_core.accounts import identity
+from sunquestos_core.accounts import identity
 from kano_profile.badges import calculate_kano_level
 from kano_profile_gui.components.icons import get_ui_icon
 

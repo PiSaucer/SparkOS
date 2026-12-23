@@ -1,4 +1,4 @@
-"""Offline Kano Content compatibility for SparkOS.
+"""Offline Kano Content compatibility for SunQuestOS.
 
 Bundled content is loaded directly by the original applications.
 Optional downloadable content packs are not yet supported.

@@ -4,7 +4,7 @@
              selected = Utilities.getBlockFromId(self.getStep().selected_id.last()),
              conns;
  
-+        // SparkOS: The tutorial target may not exist yet.
++        // SunQuestOS: The tutorial target may not exist yet.
 +        if (!selected) {
 +            return -1;
 +        }

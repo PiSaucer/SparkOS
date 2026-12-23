@@ -27,7 +27,7 @@ def deny_network(*args, **kwargs):
 
 def main():
     with tempfile.TemporaryDirectory(
-        prefix="sparkos-avatar-"
+        prefix="sunquestos-avatar-"
     ) as directory:
 
         home = Path(directory)

@@ -421,7 +421,7 @@ def save_app_state_with_dialog(app_name, data):
         write_notifications(f1, notifications)
         write_notifications(f2, notifications)
 
-    # SparkOS progression is stored locally.
+    # SunQuestOS progression is stored locally.
 
 
 def save_app_state_variable_with_dialog(app_name, variable, value):

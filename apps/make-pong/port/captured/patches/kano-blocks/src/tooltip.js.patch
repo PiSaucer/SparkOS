@@ -7,7 +7,7 @@
 -        backend.call('readFile', xmlFile, function(xmlString) {
 -            data = xmlString;
 -        });
-+        // SparkOS: Load bundled tutorial XML synchronously.
++        // SunQuestOS: Load bundled tutorial XML synchronously.
 +        var request = new XMLHttpRequest();
 +        var resource = new URL(
 +            '../../' + xmlFile,
@@ -32,7 +32,7 @@
 +        }
 +
 +        console.log(
-+            '[SparkOS] Tutorial loaded:',
++            '[SunQuestOS] Tutorial loaded:',
 +            resource.href,
 +            data.length
 +        );

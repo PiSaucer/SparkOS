@@ -7,7 +7,7 @@ from kano.utils import read_json
 from kano_profile.apps import get_app_data_dir
 from kano_profile.badges import calculate_kano_level, count_badges, count_completed_challenges
 from kano_profile.paths import app_profiles_file
-from sparkos_core.accounts import change_display_name, identity, password, validate_login
+from sunquestos_core.accounts import change_display_name, identity, password, validate_login
 
 
 def creations():

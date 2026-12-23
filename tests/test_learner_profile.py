@@ -13,8 +13,8 @@ sys.path[:0] = [str(ROOT / name) for name in (
 from kano_i18n.init import install
 install("kano-profile")
 from kano_profile import badges
-from sparkos_core import accounts
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core import accounts
+from sunquestos_core.profiles import ProfileStore
 
 
 class ProgressTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class ProgressTests(unittest.TestCase):
 class DashboardTests(unittest.TestCase):
     def test_header_and_app_tile_launch_full_profile(self):
         backend = ROOT / "desktop/dashboard/port/captured/glue/backend"
-        with patch.dict("os.environ", SPARKOS_ROOT=str(ROOT)):
+        with patch.dict("os.environ", SUNQUESTOS_ROOT=str(ROOT)):
             commands = runpy.run_path(str(backend / "commands.py"))
         for program, args in (("kano-dashboard-xapp", ["kano-profile-gui"]),
                               ("kano-profile", [])):

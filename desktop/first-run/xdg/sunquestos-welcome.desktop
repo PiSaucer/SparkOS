@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to SunQuestOS
+Comment=Per-user first-run welcome experience for SunQuestOS
+Exec=/usr/bin/python3 /opt/sunquestos/scripts/run-welcome.py --first-run
+Terminal=false
+OnlyShowIn=LXDE;labwc;wlroots;
+X-GNOME-Autostart-enabled=true

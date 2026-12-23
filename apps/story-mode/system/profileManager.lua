@@ -13,8 +13,8 @@ local Locale = require 'system.locale'
 local f = love.filesystem
 
 local Profile = {}
-local compatRoot = os.getenv("SPARKOS_COMPAT_ROOT")
-local SparkProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
+local compatRoot = os.getenv("SUNQUESTOS_COMPAT_ROOT")
+local SunQuestProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
 Profile.__index = Profile
 
 -- local function forward declaration
@@ -62,8 +62,8 @@ end
 function Profile:load()
  --     print("LOADING Profile Manager")  -- DEBUG_TAG
     local homedir = os.getenv("HOME")
-    if SparkProfile then
-        self.progressText, g_resMngr.spriteReady = SparkProfile.game()
+    if SunQuestProfile then
+        self.progressText, g_resMngr.spriteReady = SunQuestProfile.game()
     end
     -- Load username
     self.username, self.loggedIn = loadUsername(homedir)
@@ -91,9 +91,9 @@ function Profile:load()
     self.savedLevels[self.MAKE_ART_PIXEL] = g_resMngr:getSaveData().appLevels.make_art_pixel
     -- 10 self.PONG Goals scored stored as {goalsfor = X, goalsagainst = Y}
     self.savedLevels[self.PONG] = getLastPongScore()
-    if SparkProfile then
+    if SunQuestProfile then
         local score = self.savedLevels[self.PONG]
-        print(string.format("[SparkOS] Pong profile: %d,%d", score.goalsfor, score.goalsagainst))
+        print(string.format("[SunQuestOS] Pong profile: %d,%d", score.goalsfor, score.goalsagainst))
     end
     -- 11 self.FLAPPY_JUDOKA
     self.savedLevels[self.FLAPPY_JUDOKA] = g_resMngr:getSaveData().appLevels.flappy_judoka
@@ -125,9 +125,9 @@ function Profile:load()
     self.profileLevels[self.MAKE_PONG] = level
     self.profileShares[self.MAKE_PONG] = shares
 
-    if os.getenv("SPARKOS_LAUNCH_REQUEST") then
+    if os.getenv("SUNQUESTOS_LAUNCH_REQUEST") then
         print(string.format(
-            "[SparkOS] Make Pong profile: level=%s, saved=%s",
+            "[SunQuestOS] Make Pong profile: level=%s, saved=%s",
             tostring(level),
             tostring(self.savedLevels[self.MAKE_PONG])
         ))
@@ -169,8 +169,8 @@ function Profile:getMomaValue(x)
 end
 
 function Profile:save(discovered)
-    if SparkProfile and discovered then
-        SparkProfile.saveStoryProgress(discovered)
+    if SunQuestProfile and discovered then
+        SunQuestProfile.saveStoryProgress(discovered)
     end
     -- Levels
     if self:hasProgressed(self.MINECRAFT_ORIGIN) then
@@ -275,8 +275,8 @@ end
 
 -- Returns username and if logged in to Kano World or not
 function loadUsername(homedir)
-    if SparkProfile then
-        return SparkProfile.username() or Locale.text("you"), false
+    if SunQuestProfile then
+        return SunQuestProfile.username() or Locale.text("you"), false
     end
     local username = Locale.text("you")
     local path = homedir .. '/.kanoprofile/profile/profile.json'
@@ -311,8 +311,8 @@ function loadUsername(homedir)
 end
 
 function getAppInfo(homedir, app)
-    if SparkProfile then
-        return SparkProfile.levels(app)
+    if SunQuestProfile then
+        return SunQuestProfile.levels(app)
     end
     -- Retrieve the level and shares per given app
     local path = homedir .. '/.kanoprofile/apps/' .. app .. '/state.json'
@@ -365,8 +365,8 @@ function getHackMinecraftLevel(homedir, group)
 end
 
 function getFlappyBestScore(homedir)
-    if SparkProfile then
-        return tonumber(SparkProfile.get("love-minigames", "flappy_judoka_best_score")) or 0
+    if SunQuestProfile then
+        return tonumber(SunQuestProfile.get("love-minigames", "flappy_judoka_best_score")) or 0
     end
     local bestScore = Utils.launchCmd(
         'jq .flappy_judoka_best_score ' ..
@@ -377,8 +377,8 @@ end
 
 function getLastPongScore()
     local pong_result
-    if SparkProfile then
-        pong_result = SparkProfile.get("love-minigames", "pong_result")
+    if SunQuestProfile then
+        pong_result = SunQuestProfile.get("love-minigames", "pong_result")
     else
         pong_result = Utils.launchCmd(
             "/usr/bin/kano-profile-cli load_app_state_variable love-minigames pong_result"

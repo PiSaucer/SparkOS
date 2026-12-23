@@ -6,7 +6,7 @@ imported upstream project in `apps/make-pong/`.
 
 ## Capture the developer's working port
 
-On the Pi, quit Make Pong first. From the SparkOS checkout:
+On the Pi, quit Make Pong first. From the SunQuestOS checkout:
 
 ```sh
 python3 scripts/import-make-pong.py capture \
@@ -33,7 +33,7 @@ reported the archive SHA-256 as
 `7b881d52ca1c15cfe735f3342e5cde44615a74906a2ab42082d57a9a255fe7e9`.
 This is provenance, not an assertion of redistribution permission.
 
-## Run from SparkOS
+## Run from SunQuestOS
 
 The developer's Raspberry Pi OS Trixie environment uses Python 3, Pygame,
 PyQt6 with Qt WebEngine and WebChannel, Qt Multimedia, and a running Wayland

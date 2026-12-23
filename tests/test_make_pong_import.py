@@ -39,7 +39,7 @@ class ImportTests(unittest.TestCase):
         self.write(self.rootfs / "usr/share" / self.relative, "original\n")
         self.write(self.source / "make-pong/pong/other.js", "local only\n")
         self.write(self.source / "user-content/game.py", "# Private project\n")
-        self.write(self.source / "spark_backend.py.pre-audio", "# Backup\n")
+        self.write(self.source / "sunquest_backend.py.pre-audio", "# Backup\n")
 
     @staticmethod
     def write(path, content):
@@ -53,7 +53,7 @@ class ImportTests(unittest.TestCase):
         self.assertIn("make-pong/pong/other.js", manifest["local_only_modified_files"])
         self.assertTrue((IMPORTER.RUNTIME / "user-content/game.py").is_file())
         self.assertFalse((IMPORTER.CAPTURED / "user-content").exists())
-        self.assertFalse((IMPORTER.RUNTIME / "spark_backend.py.pre-audio").exists())
+        self.assertFalse((IMPORTER.RUNTIME / "sunquest_backend.py.pre-audio").exists())
         self.assertEqual((self.source / self.relative).read_text(), "ported\n")
         with self.assertRaisesRegex(RuntimeError, "already exists"):
             IMPORTER.capture(self.source, self.rootfs)

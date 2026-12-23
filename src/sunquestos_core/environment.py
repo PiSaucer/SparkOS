@@ -8,7 +8,7 @@ from pathlib import Path
 def app_environment(root, existing=None):
     root = Path(root).resolve()
     env = dict(os.environ if existing is None else existing)
-    env["SPARKOS_COMPAT_ROOT"] = str(root / "compatibility")
+    env["SUNQUESTOS_COMPAT_ROOT"] = str(root / "compatibility")
     python_path = [str(root / "src")]
     if env.get("PYTHONPATH"):
         python_path.extend(env["PYTHONPATH"].split(os.pathsep))

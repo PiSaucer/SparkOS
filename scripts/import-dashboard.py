@@ -110,8 +110,8 @@ def portable_glue(path, source, destination):
     if path.suffix == '.py':
         # Replace the two known development checkout expressions with an
         # environment override. Keep the rest of the tested implementation.
-        data, count = re.subn(r'Path\.home\(\)\s*/\s*[\"\']Projects[\"\']\s*/\s*[\"\']SparkOS[\"\']|Path\.home\(\)\s*/\s*[\"\']Projects/SparkOS[\"\']',
-            'Path(__import__("os").environ.get("SPARKOS_ROOT", str(Path.home() / "Projects/SparkOS")))', data)
+        data, count = re.subn(r'Path\.home\(\)\s*/\s*[\"\']Projects[\"\']\s*/\s*[\"\']SunQuestOS[\"\']|Path\.home\(\)\s*/\s*[\"\']Projects/SunQuestOS[\"\']',
+            'Path(__import__("os").environ.get("SUNQUESTOS_ROOT", str(Path.home() / "Projects/SunQuestOS")))', data)
         compile(data, str(path.name), 'exec')
     # Keep the exact original shell entry point for review; the repo runner
     # invokes preview.py itself, so a hardcoded developer cwd is not used.
@@ -277,9 +277,9 @@ def run():
     sync(RUNTIME, CAPTURED)
     env = os.environ.copy()
     sys.path.insert(0, str(ROOT / 'src'))
-    from sparkos_core.environment import app_environment
+    from sunquestos_core.environment import app_environment
     env = app_environment(ROOT, env)
-    env['SPARKOS_ROOT'] = str(ROOT)
+    env['SUNQUESTOS_ROOT'] = str(ROOT)
     if not env.get('WAYLAND_DISPLAY') and not env.get('DISPLAY'):
         directory = Path(env.get('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'))
         if (directory / 'wayland-0').is_socket():

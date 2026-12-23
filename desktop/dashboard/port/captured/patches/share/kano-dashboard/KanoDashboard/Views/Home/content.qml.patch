@@ -5,7 +5,7 @@
      LatestView.Notifications {
          id: shares
 +
-+        // SparkOS: Disable legacy Kano World account prompts.
++        // SunQuestOS: Disable legacy Kano World account prompts.
 +        // Preserve the original offline connectivity warning.
 +        visible: !kano_networking.internet_available
          anchors.top: parent.top

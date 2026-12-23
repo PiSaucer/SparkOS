@@ -12,8 +12,8 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from sparkos_core.environment import app_environment
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.environment import app_environment
+from sunquestos_core.profiles import ProfileStore
 
 
 class ProfileTests(unittest.TestCase):
@@ -95,9 +95,9 @@ class ProfileTests(unittest.TestCase):
             self.store.update_make_pong_stats(-1, 1, 2)
         self.assertFalse((self.root / "apps/make-pong/state.json").exists())
         env = app_environment(REPO, {"PYTHONPATH": "/other"})
-        self.assertEqual(env["SPARKOS_COMPAT_ROOT"], str(REPO / "compatibility"))
+        self.assertEqual(env["SUNQUESTOS_COMPAT_ROOT"], str(REPO / "compatibility"))
         self.assertEqual(env["PYTHONPATH"], f"{REPO / 'src'}{os.pathsep}/other")
-        self.assertNotIn("SPARKOS_LAUNCH_REQUEST", env)
+        self.assertNotIn("SUNQUESTOS_LAUNCH_REQUEST", env)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.profiles import ProfileStore
 
 
 def main(args):
@@ -60,7 +60,7 @@ def main(args):
                                  "save_app_state_variable love-minigames, or show")
         return 0
     except (OSError, ValueError, TypeError) as error:
-        print(f"SparkOS profile: {error}", file=sys.stderr)
+        print(f"SunQuestOS profile: {error}", file=sys.stderr)
         return 1
 
 

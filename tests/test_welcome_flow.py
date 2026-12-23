@@ -221,7 +221,7 @@ class WelcomeFlowTests(unittest.TestCase):
             self.assertEqual(data, {"location": "desktop", "completed": True})
 
     def test_autostart_desktop_entry_has_no_hardcoded_user_home(self):
-        entry = ROOT / "desktop/first-run/xdg/sparkos-welcome.desktop"
+        entry = ROOT / "desktop/first-run/xdg/sunquestos-welcome.desktop"
         text = entry.read_text(encoding="utf-8")
         self.assertIn("--first-run", text)
         self.assertNotIn("/home/", text)

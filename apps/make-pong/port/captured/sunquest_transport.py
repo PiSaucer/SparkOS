@@ -9,7 +9,7 @@ class ApiRequest:
         return self._fragment
 
 
-class SparkTransport(QObject):
+class SunQuestTransport(QObject):
     def __init__(self, backend):
         super().__init__(backend)
         self.backend = backend

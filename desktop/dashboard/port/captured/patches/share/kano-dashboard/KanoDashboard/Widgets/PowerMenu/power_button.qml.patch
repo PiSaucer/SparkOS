@@ -4,7 +4,7 @@
      }
  
      onClicked: {
-+        console.log("[SparkOS] Power button clicked");
++        console.log("[SunQuestOS] Power button clicked");
          app_state.play_click_sound();
          menu.toggle_state();
      }

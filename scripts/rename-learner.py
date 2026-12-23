@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sparkos_core.accounts import validate_login
+from sunquestos_core.accounts import validate_login
 
 LIGHTDM = Path("/etc/lightdm/lightdm.conf")
 GETTY = Path("/etc/systemd/system/getty@tty1.service.d/autologin.conf")
@@ -31,10 +31,10 @@ def autologin_changes(old, new):
         if matches:
             # Both names are restricted to simple login characters.
             expression = f"s#^{prefix}{old}([[:space:]]|$)#{prefix}{new}\\1#"
-            backup = Path(str(file) + ".sparkos-backup")
+            backup = Path(str(file) + ".sunquestos-backup")
             if os.path.lexists(backup):
                 raise ValueError(f"Archive the previous backup first: {backup}")
-            yield ["/usr/bin/sed", "-E", "-i.sparkos-backup", expression, str(file)]
+            yield ["/usr/bin/sed", "-E", "-i.sunquestos-backup", expression, str(file)]
 
 
 def plan(old, new):

@@ -7,10 +7,10 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 from PyQt6.QtCore import QObject, QUrl, QTimer
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.profiles import ProfileStore
 
 
-class SparkBackend(QObject):
+class SunQuestBackend(QObject):
 
     def __init__(self, view, root):
         super().__init__(view)

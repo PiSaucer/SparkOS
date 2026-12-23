@@ -6,7 +6,7 @@
      // Save to profile.
 -    backend.call('update_stats', getBlocksAdded(),
 -                 getMakes(), getCodeLinesAddCount(code));
-+    // SparkOS: Wait for the asynchronous statistics response.
++    // SunQuestOS: Wait for the asynchronous statistics response.
 +    var blocksAdded = getBlocksAdded();
 +    var makes = getMakes();
 +

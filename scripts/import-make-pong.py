@@ -13,11 +13,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sparkos_core.environment import app_environment
+from sunquestos_core.environment import app_environment
 
 CAPTURED = ROOT / "apps/make-pong/port/captured"
 RUNTIME = ROOT / ".local/make-pong-runtime"
-GLUE = ("preview.py", "spark_backend.py", "spark_transport.py")
+GLUE = ("preview.py", "sunquest_backend.py", "sunquest_transport.py")
 RUNTIME_DIRS = ("make-pong", "kano-blocks", "kano-toolset", "kano-media",
                 "fonts", "assets", "kano-profile", "user-content")
 REQUIRED_DIRS = ("make-pong", "kano-blocks", "kano-toolset")
@@ -229,7 +229,7 @@ def main():
     default = Path.home() / "Projects/kano-recovery"
     imp.add_argument("--source", type=Path, default=default / "make-pong-port")
     imp.add_argument("--rootfs", type=Path, default=default / "rootfs")
-    sub.add_parser("run", help="Run the captured port from inside SparkOS")
+    sub.add_parser("run", help="Run the captured port from inside SunQuestOS")
     args = parser.parse_args()
     try:
         if args.command == "capture":

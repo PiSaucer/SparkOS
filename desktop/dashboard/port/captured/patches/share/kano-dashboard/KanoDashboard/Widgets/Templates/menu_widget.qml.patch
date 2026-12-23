@@ -22,7 +22,7 @@
 +            menu.parent = scope;
 +            menu.z = 100;
 +
-+            console.log("[SparkOS] Popup menu registered");
++            console.log("[SunQuestOS] Popup menu registered");
          }
  
          if (app_state.global_scope) {
@@ -39,7 +39,7 @@
  
      function open() {
 +        position_menu();
-+        console.log("[SparkOS] Opening popup menu");
++        console.log("[SunQuestOS] Opening popup menu");
          menu.state = 'shown';
      }
  

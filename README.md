@@ -1,6 +1,6 @@
-# SparkOS
+# SunQuestOS
 
-SparkOS is an open-source educational operating system inspired by Kano OS.
+SunQuestOS is an open-source educational operating system inspired by Kano OS.
 
 The project aims to preserve, modernize, and extend the original Kano learning experience for modern hardware, beginning with the Raspberry Pi 5.
 
@@ -26,7 +26,7 @@ The project aims to preserve, modernize, and extend the original Kano learning e
 | desktop/ | Desktop environment and first-run experience |
 | compatibility/ | Legacy Kano compatibility components |
 | modules/ | Expandable educational modules |
-| src/ | Native SparkOS components |
+| src/ | Native SunQuestOS components |
 | image/ | Operating system image generation |
 | packaging/ | Software packaging and distribution |
 | scripts/ | Development and maintenance tools |
@@ -35,13 +35,13 @@ The project aims to preserve, modernize, and extend the original Kano learning e
 
 ## Development Status
 
-SparkOS is currently in early development. Imported applications and system components are being evaluated and adapted for modern Raspberry Pi OS.
+SunQuestOS is currently in early development. Imported applications and system components are being evaluated and adapted for modern Raspberry Pi OS.
 
-SparkOS is not yet a complete or installable operating system.
+SunQuestOS is not yet a complete or installable operating system.
 
 ## Upstream Projects
 
-SparkOS incorporates historical source code from Kano Computing and community-maintained recovery projects.
+SunQuestOS incorporates historical source code from Kano Computing and community-maintained recovery projects.
 
 Original Git history and copyright notices are preserved where available.
 
@@ -57,5 +57,5 @@ Imported third-party components remain subject to their respective original lice
 
 ## Disclaimer
 
-SparkOS is an independent community project and is not affiliated with, endorsed by, or sponsored by Kano Computing.
+SunQuestOS is an independent community project and is not affiliated with, endorsed by, or sponsored by Kano Computing.
 

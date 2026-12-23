@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Python 3 compatibility of the SparkOS learner experience."""
+"""Check Python 3 compatibility of the SunQuestOS learner experience."""
 
 import importlib
 import sys

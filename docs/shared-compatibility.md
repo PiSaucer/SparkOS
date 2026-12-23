@@ -1,6 +1,6 @@
 # Shared compatibility services
 
-SparkOS now has a native Python 3 profile service and a small Lua adapter.
+SunQuestOS now has a native Python 3 profile service and a small Lua adapter.
 The original profile path remains the source of truth:
 
 - `~/.kanoprofile/profile/profile.json`: local identity
@@ -69,7 +69,7 @@ remain local. No data is transmitted to a server by these new services.
 - Managed Lua apps skip legacy tracking, use zero overscan on the modern
   desktop, and treat legacy Kano cloud and update services as unavailable.
   Those results are not statements about actual network connectivity or
-  real SparkOS updates.
+  real SunQuestOS updates.
 - Direct unmanaged LÖVE launches retain their legacy fallbacks.
 - Flappy Judoka is now allowlisted in the supervisor, but hardware gameplay
   and quest synchronization must be tested on the Pi.

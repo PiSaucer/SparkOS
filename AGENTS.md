@@ -1,12 +1,12 @@
-# AGENTS.md — SparkOS
+# AGENTS.md — SunQuestOS
 
 ## Project Overview
 
-SparkOS is an open-source project dedicated to restoring, modernizing, and extending the original Kano OS experience for modern Raspberry Pi hardware.
+SunQuestOS is an open-source project dedicated to restoring, modernizing, and extending the original Kano OS experience for modern Raspberry Pi hardware.
 
 The goal is to preserve the original Kano educational experience while replacing obsolete dependencies, discontinued cloud services, unsupported operating system components, and legacy hardware requirements.
 
-SparkOS is not intended to be an independently redesigned educational desktop. Preserve the original Kano interface, artwork, educational applications, games, progression systems, and interaction patterns whenever practical.
+SunQuestOS is not intended to be an independently redesigned educational desktop. Preserve the original Kano interface, artwork, educational applications, games, progression systems, and interaction patterns whenever practical.
 
 ## Project Principles
 
@@ -58,7 +58,7 @@ These values describe the current development environment. Detect actual session
 The primary development workspace is:
 
 ```text
-~/Projects/SparkOS
+~/Projects/SunQuestOS
 ```
 
 The upstream recovery workspace is:
@@ -75,9 +75,9 @@ The recovered Kano filesystem is located at:
 
 ### Mandatory Workspace Rules
 
-- Perform as much development as possible inside the SparkOS Git repository.
+- Perform as much development as possible inside the SunQuestOS Git repository.
 - Do not use `kano-recovery` as the primary development workspace.
-- Copy necessary recovered files into appropriate SparkOS directories when needed.
+- Copy necessary recovered files into appropriate SunQuestOS directories when needed.
 - Treat the recovery filesystem as a reference and resource source.
 - Keep generated runtimes, temporary files, recovered archives, and local testing data under `.local/`.
 - Do not commit `.local/` contents.
@@ -90,7 +90,7 @@ The recovered Kano filesystem is located at:
 ## Repository Structure
 
 ```text
-SparkOS/
+SunQuestOS/
 ├── apps/
 │   ├── flappy-judoka/
 │   ├── make-art/
@@ -118,7 +118,7 @@ SparkOS/
 ├── packaging/
 ├── scripts/
 ├── src/
-│   └── sparkos_core/
+│   └── sunquestos_core/
 ├── tests/
 ├── .local/
 ├── AGENTS.md
@@ -131,7 +131,7 @@ Inspect the actual repository before assuming that every listed directory or pro
 
 ## Upstream Source Preservation
 
-SparkOS incorporates original Kano source code and community-maintained ports.
+SunQuestOS incorporates original Kano source code and community-maintained ports.
 
 When modifying upstream components:
 
@@ -173,7 +173,7 @@ Replace obsolete backends while retaining original frontend interfaces wherever 
 
 ## Offline-First Architecture
 
-Core SparkOS functionality must not require internet access.
+Core SunQuestOS functionality must not require internet access.
 
 The following must work locally:
 
@@ -191,7 +191,7 @@ The following must work locally:
 - Local project creation and saving
 - Previously installed educational content
 
-Optional internet-dependent applications may remain available, but their failure must not prevent core SparkOS functionality.
+Optional internet-dependent applications may remain available, but their failure must not prevent core SunQuestOS functionality.
 
 Do not restore discontinued Kano World authentication, registration, synchronization, or mandatory cloud dependencies.
 
@@ -199,12 +199,12 @@ When legacy code attempts to contact Kano World, replace the relevant behavior w
 
 Do not falsely report successful synchronization or internet connectivity.
 
-## Shared SparkOS Core
+## Shared SunQuestOS Core
 
 Shared modern functionality belongs under:
 
 ```text
-src/sparkos_core/
+src/sunquestos_core/
 ```
 
 Avoid implementing separate, competing profile systems for individual applications.
@@ -212,7 +212,7 @@ Avoid implementing separate, competing profile systems for individual applicatio
 Existing shared profile functionality is implemented in:
 
 ```text
-src/sparkos_core/profiles.py
+src/sunquestos_core/profiles.py
 ```
 
 Use the existing `ProfileStore` where appropriate.
@@ -296,7 +296,7 @@ For isolated testing, use a temporary home or explicit profile root.
 Example:
 
 ```bash
-cd ~/Projects/SparkOS
+cd ~/Projects/SunQuestOS
 
 mkdir -p .local/profile-preview/home
 
@@ -499,7 +499,7 @@ Preserve:
 - Desktop settings
 - Application configuration
 - Automatic login configuration
-- SparkOS installation access
+- SunQuestOS installation access
 
 Validate usernames and detect collisions.
 
@@ -821,7 +821,7 @@ Add isolated learner profile regression tests
 
 ## Security and Privacy
 
-SparkOS is intended for educational use, including younger learners.
+SunQuestOS is intended for educational use, including younger learners.
 
 Security requirements include:
 
@@ -888,7 +888,7 @@ For every development task:
 2. Understand the original implementation.
 3. Identify existing shared services and compatibility layers.
 4. Determine the smallest appropriate change.
-5. Implement changes inside SparkOS.
+5. Implement changes inside SunQuestOS.
 6. Copy recovered files only when necessary.
 7. Add or update relevant regression tests.
 8. Run available tests.
@@ -922,7 +922,7 @@ A component is complete only when:
 
 The immediate Learner Experience milestone is complete when a learner can:
 
-1. Launch SparkOS Dashboard.
+1. Launch SunQuestOS Dashboard.
 2. Open the full original Kano Profile application.
 3. View their actual Linux username and display name.
 4. Change their display name locally.
@@ -939,10 +939,10 @@ The immediate Learner Experience milestone is complete when a learner can:
 
 ## Final Instructions
 
-SparkOS exists to bring the original Kano experience back to life on modern hardware.
+SunQuestOS exists to bring the original Kano experience back to life on modern hardware.
 
 Preserve what made Kano special. Modernize what is necessary. Keep the experience local, reproducible, secure, and accessible.
 
 When uncertain, inspect the original implementation before replacing it.
 
-Keep the work in SparkOS.
+Keep the work in SunQuestOS.

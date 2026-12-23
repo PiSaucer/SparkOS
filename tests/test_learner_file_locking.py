@@ -28,11 +28,11 @@ class TestFileLocking(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
 
         self.path = Path(self.directory.name) / "test.txt"
-        self.path.write_text("SparkOS")
+        self.path.write_text("SunQuestOS")
 
     def test_read(self):
         with open_locked(self.path, "r") as handle:
-            self.assertEqual(handle.read(), "SparkOS")
+            self.assertEqual(handle.read(), "SunQuestOS")
 
     def test_write(self):
         with open_locked(self.path, "a") as handle:
@@ -40,7 +40,7 @@ class TestFileLocking(unittest.TestCase):
 
         self.assertEqual(
             self.path.read_text(),
-            "SparkOS Learner",
+            "SunQuestOS Learner",
         )
 
     def test_release(self):

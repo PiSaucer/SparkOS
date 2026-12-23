@@ -8,8 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sparkos_core.environment import app_environment
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.environment import app_environment
+from sunquestos_core.profiles import ProfileStore
 
 STORY = ROOT / "apps" / "story-mode"
 
@@ -38,23 +38,23 @@ def main():
     try:
         ProfileStore().initialize()
     except (OSError, ValueError, TypeError) as error:
-        print(f"[SparkOS] Cannot initialize local profile: {error}", file=sys.stderr)
+        print(f"[SunQuestOS] Cannot initialize local profile: {error}", file=sys.stderr)
         return 1
 
     with tempfile.TemporaryDirectory(
-        prefix="sparkos-story-"
+        prefix="sunquestos-story-"
     ) as temporary:
         request = Path(temporary) / "launch-request"
 
         story_env = env.copy()
 
-        story_env["SPARKOS_LAUNCH_REQUEST"] = str(request)
+        story_env["SUNQUESTOS_LAUNCH_REQUEST"] = str(request)
 
         while True:
             request.unlink(missing_ok=True)
 
             print(
-                "[SparkOS] Starting Story Mode",
+                "[SunQuestOS] Starting Story Mode",
                 flush=True,
             )
 
@@ -66,20 +66,20 @@ def main():
 
             if result.returncode != 0:
                 print(
-                    "[SparkOS] Story Mode exited with:",
+                    "[SunQuestOS] Story Mode exited with:",
                     result.returncode,
                 )
                 return result.returncode
 
             if not request.is_file():
-                print("[SparkOS] Story Mode closed")
+                print("[SunQuestOS] Story Mode closed")
                 return 0
 
             app = request.read_text().strip()
 
             if app not in APPS:
                 print(
-                    "[SparkOS] Application not supported:",
+                    "[SunQuestOS] Application not supported:",
                     app,
                 )
                 continue
@@ -87,7 +87,7 @@ def main():
             command, directory = APPS[app]
 
             print(
-                f"[SparkOS] Launching {app}",
+                f"[SunQuestOS] Launching {app}",
                 flush=True,
             )
 
@@ -98,13 +98,13 @@ def main():
             )
 
             print(
-                f"[SparkOS] {app} exited: "
+                f"[SunQuestOS] {app} exited: "
                 f"{result.returncode}",
                 flush=True,
             )
 
             print(
-                "[SparkOS] Returning to Story Mode",
+                "[SunQuestOS] Returning to Story Mode",
                 flush=True,
             )
 

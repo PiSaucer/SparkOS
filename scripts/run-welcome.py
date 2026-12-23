@@ -173,7 +173,7 @@ def main(argv=None):
     if args.first_run and not args.force and is_first_run_completed(args.status_file):
         return 0
 
-    from sparkos_core.fonts import load_kano_fonts
+    from sunquestos_core.fonts import load_kano_fonts
     load_kano_fonts()
     import gi
     gi.require_version("Gtk", "3.0")

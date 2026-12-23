@@ -21,4 +21,4 @@ def register_types():
 
     for cls, module, name in types:
         qmlRegisterType(cls, module, 1, 0, name)
-        print(f"[SparkOS] Registered {module}: {name}", flush=True)
+        print(f"[SunQuestOS] Registered {module}: {name}", flush=True)

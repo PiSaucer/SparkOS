@@ -5,17 +5,17 @@ from PyQt5.QtCore import (
     QObject, pyqtSignal, pyqtSlot, pyqtProperty
 )
 
-SPARKOS = Path(__import__("os").environ.get("SPARKOS_ROOT", str(Path.home() / "Projects/SparkOS")))
-sys.path[:0] = [str(SPARKOS / path) for path in (
+SUNQUESTOS = Path(__import__("os").environ.get("SUNQUESTOS_ROOT", str(Path.home() / "Projects/SunQuestOS")))
+sys.path[:0] = [str(SUNQUESTOS / path) for path in (
     "compatibility/learner", "src", "core/profiles", "core/toolset"
 )]
 
 from kano_i18n.init import install
 install("kano-profile")
 from kano_profile import badges
-from sparkos_core.accounts import identity
+from sunquestos_core.accounts import identity
 
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.profiles import ProfileStore
 
 
 class GridControl(QObject):

@@ -21,7 +21,7 @@ def notify_error(message):
         subprocess.run([
             zenity,
             "--error",
-            "--title=SparkOS",
+            "--title=SunQuestOS",
             f"--text={message}",
         ])
 
@@ -87,7 +87,7 @@ def execute_power_action(action):
     confirmed = subprocess.run([
         zenity,
         "--question",
-        "--title=SparkOS",
+        "--title=SunQuestOS",
         f"--text={messages[action]}",
         "--ok-label=Yes",
         "--cancel-label=Cancel",

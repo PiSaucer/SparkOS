@@ -14,7 +14,7 @@ from PyQt5.QtCore import (
 from backend.power import POWER_ACTIONS, execute_power_action
 
 from backend.commands import (
-    SPARKOS,
+    SUNQUESTOS,
     NATIVE_APPS,
     WEB_APPS,
     normalize,
@@ -90,7 +90,7 @@ class Process(QObject):
                 zenity,
                 [
                     "--info",
-                    "--title=SparkOS",
+                    "--title=SunQuestOS",
                     f"--text={message}",
                     "--width=400",
                 ],
@@ -142,14 +142,14 @@ class Process(QObject):
         env = QProcessEnvironment.systemEnvironment()
 
         env.insert(
-            "SPARKOS_COMPAT_ROOT",
-            str(SPARKOS / "compatibility"),
+            "SUNQUESTOS_COMPAT_ROOT",
+            str(SUNQUESTOS / "compatibility"),
         )
 
         env.insert(
             "PYTHONPATH",
             os.pathsep.join(filter(None, [
-                str(SPARKOS / "src"),
+                str(SUNQUESTOS / "src"),
                 env.value("PYTHONPATH"),
             ])),
         )

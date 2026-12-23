@@ -10,8 +10,8 @@ local love = love
 local g = love.graphics
 
 local Utils = {}
-local compatRoot = os.getenv("SPARKOS_COMPAT_ROOT")
-local SparkProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
+local compatRoot = os.getenv("SUNQUESTOS_COMPAT_ROOT")
+local SunQuestProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
 local username
 
 -- Fonts
@@ -93,7 +93,7 @@ end
 
 -- Get pi overscan. Should return zeros on non-pi
 function Utils.getOverscan()
-    if SparkProfile then
+    if SunQuestProfile then
         -- The modern desktop manages display scaling.
         return {bottom = 0, top = 0, left = 0, right = 0}
     end
@@ -115,7 +115,7 @@ end
 -- Tracker ------------------------------------------------------------------------------
 
 function Utils.trackSessionStart(name)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     if not Utils.fileExists('/usr/bin/kano-tracker-ctl') then
         print('Tracking tool not found!')
         return
@@ -124,7 +124,7 @@ function Utils.trackSessionStart(name)
 end
 
 function Utils.trackSessionEnd(name)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     if not Utils.fileExists('/usr/bin/kano-tracker-ctl') then
         print('Tracking tool not found!')
         return
@@ -133,7 +133,7 @@ function Utils.trackSessionEnd(name)
 end
 
 function Utils.trackData(name, key, value)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     if not Utils.fileExists('/usr/bin/kano-tracker-ctl') then
         print('Tracking tool not found!')
         return
@@ -154,7 +154,7 @@ function Utils.trackData(name, key, value)
 end
 
 function Utils.trackAction(name)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     if not Utils.fileExists('/usr/bin/kano-tracker-ctl') then
         print('Tracking tool not found!')
         return
@@ -165,8 +165,8 @@ end
 -- Profile ------------------------------------------------------------------------------
 
 function Utils.profileSaveAppStateVariable(key, value)
-    if SparkProfile then
-        return SparkProfile.saveMinigame(key, value)
+    if SunQuestProfile then
+        return SunQuestProfile.saveMinigame(key, value)
     end
     if not Utils.fileExists('/usr/bin/kano-tracker-ctl') then
         print('Tracking tool not found!')
@@ -195,8 +195,8 @@ function Utils.profileSaveAppStateVariable(key, value)
 end
 
 function Utils.getMinigamesVariable(variable)
-    if SparkProfile then
-        return tonumber(SparkProfile.get("love-minigames", variable)) or 0
+    if SunQuestProfile then
+        return tonumber(SunQuestProfile.get("love-minigames", variable)) or 0
     end
     local homedir = os.getenv("HOME")
     local value = Utils.launchCmd(
@@ -214,8 +214,8 @@ end
 
 -- Returns username and if logged in to Kano World or not
 function loadUsername()
-    if SparkProfile then
-        return SparkProfile.username(), false
+    if SunQuestProfile then
+        return SunQuestProfile.username(), false
     end
     local homedir = os.getenv("HOME")
     local path = homedir .. '/.kanoprofile/profile/profile.json'

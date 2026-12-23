@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Welcome to SparkOS
-Comment=Per-user first-run welcome experience for SparkOS
-Exec=/usr/bin/python3 /opt/sparkos/scripts/run-welcome.py --first-run
-Terminal=false
-OnlyShowIn=LXDE;labwc;wlroots;
-X-GNOME-Autostart-enabled=true

@@ -4,7 +4,7 @@
   * Caching of blocks means this must be different to Minecraft
   */
  ProjectBase.prototype.changeLastUnlocked = function(newLevel) {
-+    console.log("[SparkOS] Unlocking challenge:", newLevel);
++    console.log("[SunQuestOS] Unlocking challenge:", newLevel);
 +
      var self = this;
      this.level = newLevel;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch the original Kano learner interface on SparkOS."""
+"""Launch the original Kano learner interface on SunQuestOS."""
 
 import argparse
 import sys
@@ -19,7 +19,7 @@ sys.path[:0] = [
 
 def main():
     parser = argparse.ArgumentParser(
-        description="SparkOS Learner Profile"
+        description="SunQuestOS Learner Profile"
     )
 
     modes = parser.add_mutually_exclusive_group()
@@ -34,7 +34,7 @@ def main():
 
     args = parser.parse_args()
 
-    from sparkos_core.fonts import load_kano_fonts
+    from sunquestos_core.fonts import load_kano_fonts
     load_kano_fonts()
 
     import gi
@@ -49,18 +49,18 @@ def main():
     if args.character_editor:
         from kano_avatar_gui.customise import show_wardrobe
 
-        print("[SparkOS] Launching Character Creator")
+        print("[SunQuestOS] Launching Character Creator")
 
         show_wardrobe()
 
-        print("[SparkOS] Starting GTK event loop", flush=True)
+        print("[SunQuestOS] Starting GTK event loop", flush=True)
         Gtk.main()
-        print("[SparkOS] Character Creator closed", flush=True)
+        print("[SunQuestOS] Character Creator closed", flush=True)
     else:
         from runpy import run_path
 
-        from sparkos_core.accounts import identity
-        from sparkos_core.profiles import ProfileStore
+        from sunquestos_core.accounts import identity
+        from sunquestos_core.profiles import ProfileStore
 
         ProfileStore().set_identity(*identity())
         window = run_path(

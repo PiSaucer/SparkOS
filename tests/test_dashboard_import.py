@@ -39,7 +39,7 @@ class MigrationTests(unittest.TestCase):
         self.put(self.source / self.rel, 'Item { visible: false }\n')
         self.put(self.image / 'usr' / self.rel, 'Item { visible: true }\n')
         for name in ('context', 'commands', 'process', 'registry', 'power', 'networking'):
-            self.put(self.source / f'backend/{name}.py', 'from pathlib import Path\nSPARKOS = Path.home() / "Projects/SparkOS"\n')
+            self.put(self.source / f'backend/{name}.py', 'from pathlib import Path\nSUNQUESTOS = Path.home() / "Projects/SunQuestOS"\n')
         self.put(self.source / 'preview.py', 'print("preview")\n')
         self.put(self.source / 'run.sh', '#!/bin/sh\nexit 0\n')
         self.put(self.source / 'test-context.py', 'print("test")\n')
@@ -63,7 +63,7 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(len(manifest['patches']), 2)
         self.assertEqual(len(manifest['review_local_only']), 1)
         self.assertTrue((self.capture / 'glue/backend/power.py').is_file())
-        self.assertIn('SPARKOS_ROOT', (self.capture / 'glue/backend/commands.py').read_text())
+        self.assertIn('SUNQUESTOS_ROOT', (self.capture / 'glue/backend/commands.py').read_text())
         self.assertTrue((self.runtime / 'share/kano-dashboard/logo.png').is_file())
         self.assertFalse(any(self.capture.rglob('*.png')))
         self.assertFalse(any(self.capture.rglob('*.log')))

@@ -13,8 +13,8 @@ local f = love.filesystem
 
 
 local Utils = {}
-local compatRoot = os.getenv("SPARKOS_COMPAT_ROOT")
-local SparkProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
+local compatRoot = os.getenv("SUNQUESTOS_COMPAT_ROOT")
+local SunQuestProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
 
 -- upvalues
  -- local debugMode = false  -- DEBUG_TAG
@@ -335,17 +335,17 @@ function Utils.saveEvents()
 end
 
 function Utils.trackSessionStart()
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl session start "kano-overworld" $PPID &')
 end
 
 function Utils.trackSessionEnd()
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl session end "kano-overworld" $PPID &')
 end
 
 function Utils.trackData(name, key, value)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     if type(value) == 'number' then
         Utils.launchCmd(
             "kano-tracker-ctl data " .. name .. " '{\"" .. key .. "\": " .. value ..
@@ -367,22 +367,22 @@ function Utils.trackData(name, key, value)
 end
 
 function Utils.trackDataJSON(name, key, value)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     Utils.launchCmd(
         "kano-tracker-ctl data " .. name .. " '{\"" .. key .. "\": " .. value .. "}' &"
     )
 end
 
 function Utils.trackAction(name)
-    if SparkProfile then return end -- no legacy telemetry
+    if SunQuestProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl action "' .. name .. '" &')
 end
 
 -- System -------------------------------------------------------------------------------
 
 function Utils.launchApp(cmd)
-    -- SparkOS local application supervisor.
-    local request = os.getenv("SPARKOS_LAUNCH_REQUEST")
+    -- SunQuestOS local application supervisor.
+    local request = os.getenv("SUNQUESTOS_LAUNCH_REQUEST")
 
     if request then
         local applications = {
@@ -396,7 +396,7 @@ function Utils.launchApp(cmd)
         local file, err = io.open(request, "w")
 
         if not file then
-            print("[SparkOS] Launch request failed: " ..
+            print("[SunQuestOS] Launch request failed: " ..
                 tostring(err))
             love.event.quit()
             return
@@ -407,7 +407,7 @@ function Utils.launchApp(cmd)
 
         if not written or not closed then
             os.remove(request)
-            print("[SparkOS] Launch request failed: " ..
+            print("[SunQuestOS] Launch request failed: " ..
                 tostring(writeError or closeError))
             love.event.quit()
             return
@@ -415,7 +415,7 @@ function Utils.launchApp(cmd)
 
         launchedApp = app
 
-        print("[SparkOS] Requested application: " .. app)
+        print("[SunQuestOS] Requested application: " .. app)
 
         -- Save progress through the normal quit handler.
         love.event.quit()
@@ -471,7 +471,7 @@ end
 
 -- Get pi overscan. Should return zeros on non-pi
 function Utils.getOverscan()
-    if SparkProfile then
+    if SunQuestProfile then
         -- The modern desktop manages display scaling.
         return {bottom = 0, top = 0, left = 0, right = 0}
     end
@@ -495,7 +495,7 @@ local isInternet = nil
 
 function Utils.isInternet()
     -- This API is used for legacy Kano cloud features, not network detection.
-    if SparkProfile then return false end
+    if SunQuestProfile then return false end
     if isInternet ~= nil then
         return isInternet
     end
@@ -513,8 +513,8 @@ end
 local isUpdatesAvailable = nil
 
 function Utils.isUpdatesAvailable()
-    -- The legacy Kano updater is not used by SparkOS.
-    if SparkProfile then return false end
+    -- The legacy Kano updater is not used by SunQuestOS.
+    if SunQuestProfile then return false end
     if isUpdatesAvailable ~= nil then
         return isUpdatesAvailable
     end

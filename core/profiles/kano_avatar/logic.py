@@ -489,7 +489,7 @@ class AvatarCreator(AvatarConfParser):
             items_no_env.pop(self.env_label, None)
             # When saving a new character in the profile, ensure that
             # the right version is used to sync with the API
-            from sparkos_core.profiles import ProfileStore
+            from sunquestos_core.profiles import ProfileStore
 
             store = ProfileStore()
             store.initialize()

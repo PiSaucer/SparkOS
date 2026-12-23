@@ -46,7 +46,7 @@ class ChallengeController:
     @staticmethod
     def __save_challenge(new_challenge, challenge):
         if new_challenge > challenge or not new_challenge:
-            level = load_app_state_variable("linux-story", "level")
+            level = load_app_state_variable("linux-story", "level") or 0
             if challenge > level:
                 save_app_state_variable_with_dialog("linux-story", "level", challenge)
 

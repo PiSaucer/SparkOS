@@ -3,7 +3,7 @@
 # Copyright (C) 2015 Kano Computing Ltd.
 # License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
 #
-# Modernized for SparkOS (Wayland, NetworkManager/nmcli, offline-first).
+# Modernized for SunQuestOS (Wayland, NetworkManager/nmcli, offline-first).
 #
 
 import shutil
@@ -151,7 +151,7 @@ class Wifi(Stage):
             ]
         else:
             copy = [
-                'Wi-Fi is optional in SparkOS.',
+                'Wi-Fi is optional in SunQuestOS.',
                 '',
                 'Click the console to connect,',
                 'or press NEXT to stay offline.'
@@ -243,7 +243,7 @@ class Wifi(Stage):
 
         copy = [
             'No problem staying offline!',
-            'Everything in SparkOS works',
+            'Everything in SunQuestOS works',
             'without an internet connection.',
         ]
         scene.add_widget(
@@ -556,7 +556,7 @@ class AreYouSure(Gtk.Box):
         add_class(heading, 'console-screen-heading')
 
         desc = Gtk.Label(
-            "Core SparkOS apps, games, and\n"
+            "Core SunQuestOS apps, games, and\n"
             "profiles work completely offline.\n"
             "You can connect to Wi-Fi later."
         )

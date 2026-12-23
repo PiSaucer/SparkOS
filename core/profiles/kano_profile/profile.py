@@ -255,12 +255,12 @@ def set_environment(environment, sync=False):
 
 
 def sync_profile():
-    """SparkOS profiles are local; cloud sync is disabled."""
+    """SunQuestOS profiles are local; cloud sync is disabled."""
     return None
 
 
 def block_and_sync():
-    """SparkOS profiles are local; cloud sync is disabled."""
+    """SunQuestOS profiles are local; cloud sync is disabled."""
     return None
 
 

@@ -7,24 +7,30 @@
 #
 
 import os
+from pathlib import Path
 
 from kano.logging import logger
-from kano.utils import get_user_unsudoed, get_home_by_username
+from kano.utils import get_user_unsudoed
 
 linux_user = get_user_unsudoed()
-home_directory = get_home_by_username(linux_user)
+home_directory = str(Path.home())
 
 # setting up directories
 dir_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+repo_root = os.path.abspath(os.path.join(dir_path, '..', '..'))
 
 # rules path
 rules_local = os.path.join(dir_path, 'rules')
+rules_repo = os.path.join(repo_root, 'core', 'profiles', 'rules')
 rules_usr = '/usr/share/kano-profile/rules/'
 if os.path.exists(rules_local):
     rules_dir = rules_local
+elif os.path.exists(rules_repo):
+    rules_dir = rules_repo
 elif os.path.exists(rules_usr):
     rules_dir = rules_usr
 else:
+    rules_dir = rules_local
     logger.warn("Neither local nor usr rules found!")
     logger.warn(str(dir_path))
 

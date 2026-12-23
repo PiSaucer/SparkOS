@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sparkos_core.profiles import ProfileStore
+from sunquestos_core.profiles import ProfileStore
 
 
 class AvatarTests(unittest.TestCase):
