@@ -8,12 +8,22 @@
 
 import json
 import os
+import sys
+from pathlib import Path
 
 from kano.utils import read_json, write_json, get_date_now, ensure_dir, \
     chown_path, run_print_output_error, run_bg, run_cmd
 from kano.logging import logger
 from kano_profile.paths import apps_dir, xp_file, kanoprofile_dir, \
     app_profiles_file
+
+
+def _get_profile_store():
+    sunquestos_src = Path(__file__).resolve().parents[3] / "src"
+    if sunquestos_src.is_dir() and str(sunquestos_src) not in sys.path:
+        sys.path.insert(0, str(sunquestos_src))
+    from sunquestos_core.profiles import ProfileStore
+    return ProfileStore(root=kanoprofile_dir)
 
 
 def get_app_dir(app_name):
@@ -34,11 +44,7 @@ def get_app_state_file(app_name):
 
 
 def load_app_state(app_name):
-    app_state_file = get_app_state_file(app_name)
-    app_state = read_json(app_state_file)
-    if not app_state:
-        app_state = dict()
-    return app_state
+    return _get_profile_store().read_app(app_name)
 
 
 def load_app_state_encode(app_name):
@@ -81,15 +87,15 @@ def save_app_state(app_name, data):
 
     logger.debug("save_app_state {}".format(app_name))
 
-    app_state_file = get_app_state_file(app_name)
-    data['save_date'] = get_date_now()
-    ensure_dir(get_app_dir(app_name))
-    write_json(app_state_file, data)
+    store = _get_profile_store()
+    payload = dict(data)
+    payload['save_date'] = get_date_now()
+    store.set_app_state(app_name, payload)
     if 'SUDO_USER' in os.environ:
         chown_path(kanoprofile_dir)
         chown_path(apps_dir)
         chown_path(get_app_dir(app_name))
-        chown_path(app_state_file)
+        chown_path(get_app_state_file(app_name))
 
 
 def save_app_state_decode(app_name, data):
@@ -123,10 +129,18 @@ def save_app_state_variable(app_name, variable, value):
     msg = "save_app_state_variable {} {} {}".format(app_name, variable, value)
     logger.debug(msg)
 
-    data = load_app_state(app_name)
-    data[variable] = value
+    store = _get_profile_store()
 
-    save_app_state(app_name, data)
+    def change(state):
+        state[variable] = value
+        state['save_date'] = get_date_now()
+
+    store.update_app(app_name, change)
+    if 'SUDO_USER' in os.environ:
+        chown_path(kanoprofile_dir)
+        chown_path(apps_dir)
+        chown_path(get_app_dir(app_name))
+        chown_path(get_app_state_file(app_name))
 
 
 def save_app_state_variable_decode(app_name, variable, value):
@@ -163,11 +177,15 @@ def update_upwards(app_name, variable, value):
     """
     msg = "update_increasingly {} {} {}".format(app_name, variable, value)
     logger.debug(msg)
-    data = load_app_state(app_name)
-    if data.get(variable, 0) < value:
-        data[variable] = value
+    store = _get_profile_store()
 
-        save_app_state(app_name, data)
+    def change(state):
+        current = state.get(variable, 0)
+        if current is None or current < value:
+            state[variable] = value
+            state['save_date'] = get_date_now()
+
+    store.update_app(app_name, change)
 
 
 def increment_app_state_variable(app_name, variable, value):
@@ -175,12 +193,16 @@ def increment_app_state_variable(app_name, variable, value):
         "increment_app_state_variable {} {} {}".format(
             app_name, variable, value))
 
-    data = load_app_state(app_name)
-    if variable not in data:
-        data[variable] = 0
-    data[variable] += value
+    store = _get_profile_store()
 
-    save_app_state(app_name, data)
+    def change(state):
+        current = state.get(variable, 0)
+        if current is None:
+            current = 0
+        state[variable] = current + value
+        state['save_date'] = get_date_now()
+
+    store.update_app(app_name, change)
 
 
 def get_app_list():
@@ -198,7 +220,7 @@ def get_gamestate_variables(app_name):
 
     groups = allrules[app_name]
 
-    for group, rules in groups.iteritems():
+    for group, rules in groups.items():
         if group == 'multipliers':
             return [str(key) for key in rules.keys()]
 
@@ -304,9 +326,12 @@ def get_app_xp_for_challenge(app, challenge_no):
     xp_file_json = read_json(xp_file)
 
     try:
-        return xp_file_json[app]['level'][challenge_no]
-    except KeyError:
-        return 0
+        return xp_file_json[app]['level'][str(challenge_no)]
+    except (KeyError, TypeError):
+        try:
+            return xp_file_json[app]['level'][challenge_no]
+        except (KeyError, TypeError):
+            return 0
 
 
 def get_all_users():

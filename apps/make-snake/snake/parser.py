@@ -39,10 +39,10 @@ class SnakeArgumentParser(ArgumentParser):
     def error(self, message):
         self.print_usage()
         coloured_error, _, _ = run_cmd('colour_echo "{{8 x }} {{7 error: }}"')
-        print "\n    " + coloured_error.strip('\n') + message + '\n'
+        print("\n    " + coloured_error.strip('\n') + message + '\n')
 
         run_bg('echo "    `colour_echo "' + _('Press {{1 ENTER }} to try again.') + '"`"')
-        raw_input()
+        input()
         self.exit(2)
 
 
