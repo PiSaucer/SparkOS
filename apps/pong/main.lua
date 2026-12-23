@@ -59,15 +59,15 @@ function love.run()
     end
     local acc = 0
 
-    -- Main loop time
-    while true do
+    -- LÖVE 11.x frame callback
+    return function()
         -- Process events.
         if love.event then
             love.event.pump()
             for e, i, b, c, d in love.event.poll() do
                 if e == "quit" then
                     love.quit()
-                    return
+                    return type(i) == "number" and i or 0
                 end
                 love.handlers[e](i, b, c, d)
             end
