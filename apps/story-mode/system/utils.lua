@@ -374,6 +374,46 @@ end
 -- System -------------------------------------------------------------------------------
 
 function Utils.launchApp(cmd)
+    -- SparkOS local application supervisor.
+    local request = os.getenv("SPARKOS_LAUNCH_REQUEST")
+
+    if request then
+        local applications = {
+            ["/usr/bin/make-pong"] = "make-pong",
+            ["/usr/bin/pong"] = "pong"
+        }
+
+        local app = applications[cmd] or "unsupported"
+
+        local file, err = io.open(request, "w")
+
+        if not file then
+            print("[SparkOS] Launch request failed: " ..
+                tostring(err))
+            love.event.quit()
+            return
+        end
+
+        local written, writeError = file:write(app)
+        local closed, closeError = file:close()
+
+        if not written or not closed then
+            os.remove(request)
+            print("[SparkOS] Launch request failed: " ..
+                tostring(writeError or closeError))
+            love.event.quit()
+            return
+        end
+
+        launchedApp = app
+
+        print("[SparkOS] Requested application: " .. app)
+
+        -- Save progress through the normal quit handler.
+        love.event.quit()
+        return
+    end
+
     if love.system.getOS() ~= 'Linux' then
 --[[
         print(  -- DEBUG_TAG_START

@@ -1,0 +1,25 @@
+--- a/make-pong/pong/src/code.js
++++ b/make-pong/pong/src/code.js
+@@ -40,6 +40,13 @@
+ 
+     // Launch the game
+     backend.call('launch', function(rv) {
++      Code.enableButton('runButton');
++      // SparkOS: Do not advance after a failed game.
++      if (Number(rv) !== 1) {
++        console.log('[SparkOS] Game execution failed');
++        return;
++      }
++
+       // If the current project isn't the playground, try and level up
+       var project = BlocklyStorage.getCurrentLevel();
+       if (project != 'playground') {
+@@ -48,7 +55,7 @@
+     });
+ 
+     document.getElementById('makingGame').style.display = 'none';
+-    Code.enableButton('runButton');
++    
+   }, hintFadeTime);
+ 
+ };

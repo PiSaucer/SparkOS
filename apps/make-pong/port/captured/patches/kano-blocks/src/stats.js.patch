@@ -1,0 +1,24 @@
+--- a/kano-blocks/src/stats.js
++++ b/kano-blocks/src/stats.js
+@@ -39,8 +39,19 @@
+     };
+ 
+     // Save to profile.
+-    backend.call('update_stats', getBlocksAdded(),
+-                 getMakes(), getCodeLinesAddCount(code));
++    // SparkOS: Wait for the asynchronous statistics response.
++    var blocksAdded = getBlocksAdded();
++    var makes = getMakes();
++
++    if (!code) {
++        backend.call('update_stats', blocksAdded, makes, 0);
++    } else {
++        backend.call('count_new_lines_of_code', code,
++            function(newLineCount) {
++                backend.call('update_stats',
++                    blocksAdded, makes, Number(newLineCount) || 0);
++            });
++    }
+ };
+ 
+ })();

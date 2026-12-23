@@ -1,0 +1,12 @@
+--- a/make-pong/pong/index.html
++++ b/make-pong/pong/index.html
+@@ -30,7 +30,8 @@
+   <link rel="stylesheet" type="text/css" href="../../kano-blocks/styles/tutorial.css">
+   <link rel="stylesheet" type="text/css" href="../../kano-blocks/styles/prettify.css">
+   <link rel="stylesheet" type="text/css" href="../../kano-blocks/styles/help-screen.css">
+-  <script type="text/javascript" src="../../kano-toolset/js/backend-api.js"></script>
++  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
++<script type="text/javascript" src="../../kano-toolset/js/backend-api.js"></script>
+   <script type="text/javascript" src="../../kano-blocks/src/libs/jquery.min.js"></script>
+   <script type="text/javascript" src="../../kano-blocks/src/libs/prettify.js"></script>
+   <script type="text/javascript" src="src/loader.js"></script>

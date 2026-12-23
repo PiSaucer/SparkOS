@@ -1,0 +1,41 @@
+--- a/kano-blocks/src/tooltip.js
++++ b/kano-blocks/src/tooltip.js
+@@ -24,9 +24,35 @@
+ 
+     if (xmlFile.indexOf('.xml') !== -1) {
+         // This is a filepath.
+-        backend.call('readFile', xmlFile, function(xmlString) {
+-            data = xmlString;
+-        });
++        // SparkOS: Load bundled tutorial XML synchronously.
++        var request = new XMLHttpRequest();
++        var resource = new URL(
++            '../../' + xmlFile,
++            document.baseURI
++        );
++
++        request.open('GET', resource.href, false);
++        request.send(null);
++
++        if (request.status !== 0 && request.status !== 200) {
++            throw new Error(
++                'Failed to load tutorial: ' + resource.href
++            );
++        }
++
++        data = request.responseText;
++
++        if (!data) {
++            throw new Error(
++                'Empty tutorial XML: ' + resource.href
++            );
++        }
++
++        console.log(
++            '[SparkOS] Tutorial loaded:',
++            resource.href,
++            data.length
++        );
+     } else {
+         // This is pure XML.
+         data = xmlFile;

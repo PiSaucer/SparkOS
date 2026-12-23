@@ -115,6 +115,14 @@ function Profile:load()
     level, shares = getAppInfo(homedir, "make-pong")
     self.profileLevels[self.MAKE_PONG] = level
     self.profileShares[self.MAKE_PONG] = shares
+
+    if os.getenv("SPARKOS_LAUNCH_REQUEST") then
+        print(string.format(
+            "[SparkOS] Make Pong profile: level=%s, saved=%s",
+            tostring(level),
+            tostring(self.savedLevels[self.MAKE_PONG])
+        ))
+    end
     -- 5-9 self.MAKE_ART_*
     level = getMakeArtLevel(homedir, MAKE_ART_GROUPS[1])
     self.profileLevels[self.MAKE_ART_BASIC] = level

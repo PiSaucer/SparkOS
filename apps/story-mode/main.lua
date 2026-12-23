@@ -139,15 +139,15 @@ function love.run()
     -- We don't want the first frame's dt to include time taken by love.load.
     love.timer.step()
 
-    -- Main loop time
-    while true do
+    -- LÖVE 11.x frame callback
+    return function()
         -- Process events
         if love.event then
             love.event.pump()
             for name, a, b, c, d, e, f in love.event.poll() do
                 if name == "quit" then
                     love.quit(a)
-                    return
+                    return type(a) == "number" and a or 0
                 end
                 love.handlers[name](a, b, c, d, e, f)
             end
