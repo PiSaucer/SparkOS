@@ -13,6 +13,8 @@ local f = love.filesystem
 
 
 local Utils = {}
+local compatRoot = os.getenv("SPARKOS_COMPAT_ROOT")
+local SparkProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
 
 -- upvalues
  -- local debugMode = false  -- DEBUG_TAG
@@ -333,14 +335,17 @@ function Utils.saveEvents()
 end
 
 function Utils.trackSessionStart()
+    if SparkProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl session start "kano-overworld" $PPID &')
 end
 
 function Utils.trackSessionEnd()
+    if SparkProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl session end "kano-overworld" $PPID &')
 end
 
 function Utils.trackData(name, key, value)
+    if SparkProfile then return end -- no legacy telemetry
     if type(value) == 'number' then
         Utils.launchCmd(
             "kano-tracker-ctl data " .. name .. " '{\"" .. key .. "\": " .. value ..
@@ -362,12 +367,14 @@ function Utils.trackData(name, key, value)
 end
 
 function Utils.trackDataJSON(name, key, value)
+    if SparkProfile then return end -- no legacy telemetry
     Utils.launchCmd(
         "kano-tracker-ctl data " .. name .. " '{\"" .. key .. "\": " .. value .. "}' &"
     )
 end
 
 function Utils.trackAction(name)
+    if SparkProfile then return end -- no legacy telemetry
     Utils.launchCmd('kano-tracker-ctl action "' .. name .. '" &')
 end
 
@@ -380,7 +387,8 @@ function Utils.launchApp(cmd)
     if request then
         local applications = {
             ["/usr/bin/make-pong"] = "make-pong",
-            ["/usr/bin/pong"] = "pong"
+            ["/usr/bin/pong"] = "pong",
+            ["/usr/bin/flappy-judoka"] = "flappy-judoka"
         }
 
         local app = applications[cmd] or "unsupported"
@@ -463,6 +471,10 @@ end
 
 -- Get pi overscan. Should return zeros on non-pi
 function Utils.getOverscan()
+    if SparkProfile then
+        -- The modern desktop manages display scaling.
+        return {bottom = 0, top = 0, left = 0, right = 0}
+    end
     local output = Utils.launchCmd("/usr/bin/overscan")
     local res = {bottom = 0, top = 0, left = 0, right = 0}
     if not output then
@@ -482,6 +494,8 @@ end
 local isInternet = nil
 
 function Utils.isInternet()
+    -- This API is used for legacy Kano cloud features, not network detection.
+    if SparkProfile then return false end
     if isInternet ~= nil then
         return isInternet
     end
@@ -499,6 +513,8 @@ end
 local isUpdatesAvailable = nil
 
 function Utils.isUpdatesAvailable()
+    -- The legacy Kano updater is not used by SparkOS.
+    if SparkProfile then return false end
     if isUpdatesAvailable ~= nil then
         return isUpdatesAvailable
     end

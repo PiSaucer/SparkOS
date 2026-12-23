@@ -12,6 +12,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from sparkos_core.environment import app_environment
+
 CAPTURED = ROOT / "apps/make-pong/port/captured"
 RUNTIME = ROOT / ".local/make-pong-runtime"
 GLUE = ("preview.py", "spark_backend.py", "spark_transport.py")
@@ -206,7 +209,7 @@ def run():
         compile(data, name, "exec")
         (RUNTIME / name).write_bytes(data)
 
-    env = os.environ.copy()
+    env = app_environment(ROOT)
     if not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
         runtime_dir = Path(env.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
         if (runtime_dir / "wayland-0").is_socket():

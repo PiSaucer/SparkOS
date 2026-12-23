@@ -13,6 +13,8 @@ local Locale = require 'system.locale'
 local f = love.filesystem
 
 local Profile = {}
+local compatRoot = os.getenv("SPARKOS_COMPAT_ROOT")
+local SparkProfile = compatRoot and dofile(compatRoot .. "/lua/profile.lua")
 Profile.__index = Profile
 
 -- local function forward declaration
@@ -86,6 +88,10 @@ function Profile:load()
     self.savedLevels[self.MAKE_ART_PIXEL] = g_resMngr:getSaveData().appLevels.make_art_pixel
     -- 10 self.PONG Goals scored stored as {goalsfor = X, goalsagainst = Y}
     self.savedLevels[self.PONG] = getLastPongScore()
+    if SparkProfile then
+        local score = self.savedLevels[self.PONG]
+        print(string.format("[SparkOS] Pong profile: %d,%d", score.goalsfor, score.goalsagainst))
+    end
     -- 11 self.FLAPPY_JUDOKA
     self.savedLevels[self.FLAPPY_JUDOKA] = g_resMngr:getSaveData().appLevels.flappy_judoka
 
@@ -263,6 +269,9 @@ end
 
 -- Returns username and if logged in to Kano World or not
 function loadUsername(homedir)
+    if SparkProfile then
+        return SparkProfile.username() or Locale.text("you"), false
+    end
     local username = Locale.text("you")
     local path = homedir .. '/.kanoprofile/profile/profile.json'
 
@@ -296,6 +305,9 @@ function loadUsername(homedir)
 end
 
 function getAppInfo(homedir, app)
+    if SparkProfile then
+        return SparkProfile.levels(app)
+    end
     -- Retrieve the level and shares per given app
     local path = homedir .. '/.kanoprofile/apps/' .. app .. '/state.json'
     -- If file doesn't exist it means that the level is 0
@@ -347,6 +359,9 @@ function getHackMinecraftLevel(homedir, group)
 end
 
 function getFlappyBestScore(homedir)
+    if SparkProfile then
+        return tonumber(SparkProfile.get("love-minigames", "flappy_judoka_best_score")) or 0
+    end
     local bestScore = Utils.launchCmd(
         'jq .flappy_judoka_best_score ' ..
         homedir .. '/.kanoprofile/apps/love-minigames/state.json'
@@ -355,9 +370,14 @@ function getFlappyBestScore(homedir)
 end
 
 function getLastPongScore()
-    local pong_result = Utils.launchCmd(
-        "/usr/bin/kano-profile-cli load_app_state_variable love-minigames pong_result"
-    )
+    local pong_result
+    if SparkProfile then
+        pong_result = SparkProfile.get("love-minigames", "pong_result")
+    else
+        pong_result = Utils.launchCmd(
+            "/usr/bin/kano-profile-cli load_app_state_variable love-minigames pong_result"
+        )
+    end
     local goalsfor, goalsagainst
     if pong_result then
         goalsfor, goalsagainst = pong_result:match("([^,]+),([^,]+)")

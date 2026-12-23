@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: GPL-2.0-only
+"""Local profile storage compatible with the existing Kano JSON layout."""
+
+import fcntl
+import getpass
+import json
+import os
+import re
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path
+
+
+MAKE_PONG_DEFAULTS = {
+    "level": 0, "shared": 0, "blocks_created": 0,
+    "clicked_make": 0, "lines_of_code": 0,
+}
+IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}\Z")
+
+
+def integer(value, name):
+    if type(value) is int:
+        result = value
+    elif isinstance(value, str) and re.fullmatch(r"[0-9]+", value):
+        result = int(value)
+    else:
+        raise ValueError(f"{name} must be a nonnegative integer")
+    if result < 0:
+        raise ValueError(f"{name} must be a nonnegative integer")
+    return result
+
+
+class ProfileStore:
+    """All cooperating writers use a per-file lock and atomic replacement."""
+
+    def __init__(self, root=None):
+        self.root = Path(root) if root is not None else Path.home() / ".kanoprofile"
+
+    def _app_path(self, app):
+        if not isinstance(app, str) or not IDENTIFIER.fullmatch(app):
+            raise ValueError("Invalid app identifier")
+        return self.root / "apps" / app / "state.json"
+
+    @staticmethod
+    def _read(path):
+        try:
+            with path.open(encoding="utf-8") as stream:
+                data = json.load(stream)
+        except FileNotFoundError:
+            return {}
+        if not isinstance(data, dict):
+            raise ValueError(f"Profile is not a JSON object: {path}")
+        return data
+
+    @staticmethod
+    @contextmanager
+    def _lock(path):
+        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        fd = os.open(str(path) + ".lock", os.O_CREAT | os.O_RDWR, 0o600)
+        with os.fdopen(fd, "r+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    @staticmethod
+    def _replace(path, data):
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent,
+                prefix=".sparkos-profile-", delete=False,
+            ) as stream:
+                temporary = Path(stream.name)
+                json.dump(data, stream, indent=4, ensure_ascii=False, allow_nan=False)
+                stream.write("\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+
+    def _update(self, path, change):
+        with self._lock(path):
+            state = self._read(path)
+            result = change(state)
+            self._replace(path, state)
+            return result
+
+    def initialize(self, username=None):
+        """Create missing local identity fields; preserve every existing field."""
+        path = self.root / "profile" / "profile.json"
+        username = username or getpass.getuser()
+
+        def initialize_fields(state):
+            state.setdefault("username_linux", username)
+            state.setdefault("kanoworld_username", None)
+            return dict(state)
+
+        return self._update(path, initialize_fields)
+
+    def local_username(self):
+        value = self._read(self.root / "profile" / "profile.json").get("username_linux")
+        if isinstance(value, str) and value.strip() and "\n" not in value and "\r" not in value:
+            return value
+        return getpass.getuser()
+
+    def read_app(self, app):
+        defaults = MAKE_PONG_DEFAULTS.copy() if app == "make-pong" else {}
+        defaults.update(self._read(self._app_path(app)))
+        return defaults
+
+    def get(self, app, key):
+        if not isinstance(key, str) or not IDENTIFIER.fullmatch(key):
+            raise ValueError("Invalid state variable")
+        return self.read_app(app).get(key)
+
+    def levels(self, app):
+        data = self.read_app(app)
+        return integer(data.get("level", 0), "level"), integer(data.get("shared", 0), "shared")
+
+    def update_make_pong_stats(self, blocks, makes, lines):
+        increments = {
+            "blocks_created": integer(blocks, "blocks_created"),
+            "clicked_make": integer(makes, "clicked_make"),
+            "lines_of_code": integer(lines, "lines_of_code"),
+        }
+
+        def change(state):
+            for key, value in MAKE_PONG_DEFAULTS.items():
+                state.setdefault(key, value)
+            for key, delta in increments.items():
+                state[key] = integer(state[key], key) + delta
+            return dict(state)
+
+        return self._update(self._app_path("make-pong"), change)
+
+    def advance_make_pong(self, completed):
+        completed = integer(completed, "completed")
+        if completed > 16:
+            raise ValueError("Make Pong has only 16 challenges")
+
+        def change(state):
+            for key, value in MAKE_PONG_DEFAULTS.items():
+                state.setdefault(key, value)
+            old = integer(state["level"], "level")
+            state["level"] = max(old, completed)
+            return old, state["level"]
+
+        return self._update(self._app_path("make-pong"), change)
+
+    def save_minigame(self, key, value):
+        if key == "pong_result":
+            if not isinstance(value, str) or not re.fullmatch(r"[0-3],[0-3]", value):
+                raise ValueError("Pong result must contain two goals separated by a comma")
+            player, opponent = map(int, value.split(","))
+            if (player == 3) == (opponent == 3):
+                raise ValueError("A finished Pong match needs exactly one winner")
+        elif key == "flappy_judoka_best_score":
+            value = integer(value, key)
+        else:
+            raise ValueError("Unsupported minigame variable")
+
+        def change(state):
+            if key == "flappy_judoka_best_score":
+                state[key] = max(integer(state.get(key, 0), key), value)
+            else:
+                state[key] = value
+            return state[key]
+
+        return self._update(self._app_path("love-minigames"), change)

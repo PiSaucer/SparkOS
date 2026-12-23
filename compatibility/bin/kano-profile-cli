@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Small local subset of the legacy profile CLI. No cloud access."""
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from sparkos_core.profiles import ProfileStore
+
+
+def main(args):
+    store = ProfileStore()
+    try:
+        match args:
+            case ["init"]:
+                store.initialize()
+            case ["local_username"]:
+                print(store.local_username())
+            case ["is_registered"]:
+                print(0)
+            case ["levels", app]:
+                level, shared = store.levels(app)
+                print(f"{level},{shared}")
+            case ["load_app_state_variable", app, key]:
+                value = store.get(app, key)
+                if value is None:
+                    print("VARIABLE_NOT_FOUND")
+                elif isinstance(value, str):
+                    print(value)
+                else:
+                    print(json.dumps(value, ensure_ascii=False))
+            case ["save_app_state_variable", "love-minigames", key, value]:
+                store.save_minigame(key, value)
+            case ["show", app]:
+                print(json.dumps(store.read_app(app), indent=4, ensure_ascii=False))
+            case _:
+                raise ValueError("Unsupported command; use init, local_username, "
+                                 "is_registered, levels, load_app_state_variable, "
+                                 "save_app_state_variable love-minigames, or show")
+        return 0
+    except (OSError, ValueError, TypeError) as error:
+        print(f"SparkOS profile: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
