@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SunQuestOS Dashboard
+Comment=Launch the restored Kano OS Dashboard
+Exec=/usr/bin/python3 /opt/sunquestos/scripts/run-dashboard.py
+Icon=applications-education
+Terminal=false
+Categories=Education;
+StartupNotify=false
