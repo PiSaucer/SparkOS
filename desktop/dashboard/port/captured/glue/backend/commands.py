@@ -2,7 +2,7 @@ import shutil
 import shlex
 from pathlib import Path
 
-SPARKOS = Path(__import__("os").environ.get("SPARKOS_ROOT", str(Path.home() / "Projects/SparkOS")))
+SUNQUESTOS = Path(__import__("os").environ.get("SUNQUESTOS_ROOT", str(Path.home() / "Projects/SunQuestOS")))
 
 ALIASES = {
     "kanoOverworld": "story-mode",
@@ -62,18 +62,13 @@ WEB_APPS = {
 }
 
 PENDING = {
-    "make-apps": "Kano Code",
-    "kano-draw": "Make Art",
-    "make-minecraft": "Hack Minecraft",
-    "make-snake": "Make Snake",
+    "make-apps": "Kano Code (cloud-hosted in OG Kano OS; offline port pending)",
+    "make-minecraft": "Hack Minecraft (requires ARM64 replacement for 32-bit minecraft-pi)",
     "pixel-kit": "Pixel Kit",
     "motion-kit": "Motion Kit",
     "powerup": "Make Light",
     "kano-world": "Offline community gallery",
-    "updater": "SparkOS updater",
-    "adventure": "Adventure",
-    "credits": "SparkOS credits",
-    "feedback": "Feedback",
+    "updater": "SunQuestOS updater",
     "vnc": "VNC settings",
 }
 
@@ -129,38 +124,78 @@ def resolve(program, args):
     if name == "kano-profile":
         return [
             "/usr/bin/python3",
-            str(SPARKOS / "scripts/run-profile.py"),
+            str(SUNQUESTOS / "scripts/run-profile.py"),
             "--profile",
-        ], SPARKOS
+        ], SUNQUESTOS
 
     if name == "story-mode":
         return [
             "/usr/bin/python3",
-            str(SPARKOS / "scripts/run-story-mode.py"),
-        ], SPARKOS
+            str(SUNQUESTOS / "scripts/run-story-mode.py"),
+        ], SUNQUESTOS
 
     if name == "make-pong":
         return [
             "/usr/bin/python3",
-            str(SPARKOS / "scripts/import-make-pong.py"),
+            str(SUNQUESTOS / "scripts/import-make-pong.py"),
             "run",
-        ], SPARKOS
+        ], SUNQUESTOS
 
     if name in {"pong", "flappy-judoka"}:
         return [
             "/usr/bin/love", "."
-        ], SPARKOS / "apps" / name
+        ], SUNQUESTOS / "apps" / name
 
     if name == "terminal-quest":
-        directory = SPARKOS / "apps/terminal-quest"
+        directory = SUNQUESTOS / "apps/terminal-quest"
 
         return [
             str(directory / ".venv/bin/python"),
             str(directory / "bin/linux-story-gui"),
         ], directory
 
+    if name == "kano-draw":
+        return [
+            "/usr/bin/python3",
+            str(SUNQUESTOS / "scripts/run-make-art.py"),
+        ], SUNQUESTOS
+
+    if name == "make-snake":
+        return [
+            "/usr/bin/python3",
+            str(SUNQUESTOS / "scripts/run-make-snake.py"),
+            "--terminal",
+        ], SUNQUESTOS
+
+    if name == "credits":
+        return [
+            "/usr/bin/python3",
+            str(SUNQUESTOS / "scripts/run-credits.py"),
+            "--terminal",
+        ], SUNQUESTOS
+
+    if name == "adventure":
+        adventure_bin = shutil.which("adventure")
+        if not adventure_bin:
+            return None
+        for term in ("lxterminal", "xfce4-terminal", "xterm"):
+            executable = shutil.which(term)
+            if executable:
+                command = [executable]
+                if Path(executable).name == "lxterminal":
+                    command.append("--no-remote")
+                command.extend(["-e", adventure_bin])
+                return command, Path.home()
+        return None
+
     if name == "desktop":
         return ["/usr/bin/true"], Path.home()
+
+    if name == "adventure":
+        return (
+            "Adventure requires the Debian 'bsdgames' package "
+            "to be installed."
+        )
 
     if name in NATIVE_APPS:
         for candidate in NATIVE_APPS[name]:
@@ -206,13 +241,19 @@ def unavailable_message(name):
     if name in PENDING:
         return (
             f"{PENDING[name]} has not been "
-            "fully restored in SparkOS yet."
+            "fully restored in SunQuestOS yet."
         )
 
     if name in POWER_ACTIONS:
         return (
             "Power management is not enabled "
             "in the development preview."
+        )
+
+    if name == "adventure":
+        return (
+            "Adventure requires the Debian 'bsdgames' package "
+            "to be installed."
         )
 
     if name in NATIVE_APPS:

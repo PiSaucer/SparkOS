@@ -55,6 +55,7 @@ def find_icon(name):
 TEMPORARILY_DISABLED_APPS = {
     "pixel-kit",
     "motion-kit",
+    "feedback",
 }
 
 

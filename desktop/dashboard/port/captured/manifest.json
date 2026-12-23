@@ -4,7 +4,7 @@
   "glue": [
     {
       "path": "preview.py",
-      "sha256": "42ba5aaaa5d97480d4c10b1c56b7192fa33f9eabb9d89e5212a8bc700736a140"
+      "sha256": "3bde287ebf1885bf57f3e70ce4fd5db820ca5cf35e1820d81c4d3812aecd7471"
     },
     {
       "path": "run.sh",
@@ -16,15 +16,15 @@
     },
     {
       "path": "backend/apps.py",
-      "sha256": "3c4f1fb4b25001493ca9248e744c5b239a997e7dea58d70d7c0e8377a3dd1dc4"
+      "sha256": "a18d03d4776bdbc7bb4689f3ed9ce50180603866804702c5441188e94444d50a"
     },
     {
       "path": "backend/commands.py",
-      "sha256": "3518a71812822a5083bc52b5695a61c13e12f62437aa71bea1d9201f84817524"
+      "sha256": "918b67faf63bbb4483c236f79dff2b0f1ce15c0e936c128ba66ec4890c64c477"
     },
     {
       "path": "backend/context.py",
-      "sha256": "2658b901f9912813bf536daca1f2639f0ac8b91103eb5ceebd4128e79c568f96"
+      "sha256": "e50d19c298c7b46ba56a1c95d399ae64c3c640a38a00a9222df266daf49a702f"
     },
     {
       "path": "backend/networking.py",
@@ -36,15 +36,15 @@
     },
     {
       "path": "backend/power.py",
-      "sha256": "c72f43ea9988773cb16ca24e877e065c8b4b694d6e4b0a01efd2886a95d37f8e"
+      "sha256": "56f349871a657dc1a505685c99c9a244cea624c0272cb1b527cfa0bc53cbf2af"
     },
     {
       "path": "backend/process.py",
-      "sha256": "5959f070f761fc5a84ac06f7f2f21f05f7e7a9c36ed85c9e7cbf172e90e0fb28"
+      "sha256": "9dde6b060406f7ca55f9fc0b66c7110c381a3ca7c0e397b59e3f177b13793309"
     },
     {
       "path": "backend/registry.py",
-      "sha256": "9af593ba1a789574b5f94a635c2ab6b3422a4d8e93f017a9acafd40e94342786"
+      "sha256": "a8dc3713c04c7f5ba3c875633da78e424b1b52a92a1c029a2754ad4531609eb6"
     },
     {
       "path": "backend/shares.py",
@@ -106,21 +106,21 @@
       "baseline": "usr/share/kano-dashboard/KanoDashboard/Views/Home/content.qml",
       "patch": "patches/share/kano-dashboard/KanoDashboard/Views/Home/content.qml.patch",
       "original_sha256": "2ca0a8a2bb31bf617c9da9618d4ad62b0b95f1afc3481f7d139190085815ef52",
-      "ported_sha256": "22d2a2ee2047df7e397101f98d62ee16d49877588414fc86c9fd45685948c9d1"
+      "ported_sha256": "3cc8dd91eae1cb632d786c9a841255c5bd3e62273ae7f4e33382a18bf77aad8d"
     },
     {
       "path": "share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml",
       "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml",
       "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml.patch",
       "original_sha256": "df0f3c64b9ece6a2ff46eb13e6048c740dccf15ac0bc81959db41a87676f28e1",
-      "ported_sha256": "2f334dfb5f25bf3fb27b083702de88d5a944f84ca4ad3107ee636e4d44dd35c8"
+      "ported_sha256": "1cfe401dfc4dab232bb6824dff78038d10257a0741aba8c21eb3f1ba50ffebe4"
     },
     {
       "path": "share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml",
       "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml",
       "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml.patch",
       "original_sha256": "38779a0a014adbf70e8c7d0afcbefd4e7240902d031849578cb45f554d4b166d",
-      "ported_sha256": "b2b4cda8444178060d2c44ee30590fceb8416381434c10965c60ee002a8eb50f"
+      "ported_sha256": "57bffde1bad6a9ed6ad7878eb11199ac83acb58b408160e0fe910a2bb8b59ba2"
     },
     {
       "path": "share/kano-dashboard/KanoDashboard/Widgets/Templates/raw_process.qml",
