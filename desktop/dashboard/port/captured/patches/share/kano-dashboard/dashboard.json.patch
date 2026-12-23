@@ -1,0 +1,9 @@
+--- a/share/kano-dashboard/dashboard.json
++++ b/share/kano-dashboard/dashboard.json
+@@ -1,4 +1,4 @@
+ {
+-    "background_updates_enabled": true,
+-    "update_command": "sudo kano-updater install --gui --no-confirm"
++    "background_updates_enabled": false,
++    "update_command": ""
+ }

@@ -1,0 +1,13 @@
+--- a/share/kano-dashboard/KanoDashboard/Views/Home/content.qml
++++ b/share/kano-dashboard/KanoDashboard/Views/Home/content.qml
+@@ -43,6 +43,10 @@
+ 
+     LatestView.Notifications {
+         id: shares
++
++        // SparkOS: Disable legacy Kano World account prompts.
++        // Preserve the original offline connectivity warning.
++        visible: !kano_networking.internet_available
+         anchors.top: parent.top
+         anchors.left: apps.right
+ 

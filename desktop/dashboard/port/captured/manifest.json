@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "baseline": "Recovered Kano OS Jessie rootfs",
+  "glue": [
+    {
+      "path": "preview.py",
+      "sha256": "42ba5aaaa5d97480d4c10b1c56b7192fa33f9eabb9d89e5212a8bc700736a140"
+    },
+    {
+      "path": "run.sh",
+      "sha256": "6000c4374a4b43284c6560438d4b53e76a7f07e01e3d6cc93fe5c3761d3db070"
+    },
+    {
+      "path": "backend/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/apps.py",
+      "sha256": "3c4f1fb4b25001493ca9248e744c5b239a997e7dea58d70d7c0e8377a3dd1dc4"
+    },
+    {
+      "path": "backend/commands.py",
+      "sha256": "3518a71812822a5083bc52b5695a61c13e12f62437aa71bea1d9201f84817524"
+    },
+    {
+      "path": "backend/context.py",
+      "sha256": "2658b901f9912813bf536daca1f2639f0ac8b91103eb5ceebd4128e79c568f96"
+    },
+    {
+      "path": "backend/networking.py",
+      "sha256": "30e1854a44298c583872c095c762fb6564e1963dc842f383a5ba80f65eebca16"
+    },
+    {
+      "path": "backend/notifications.py",
+      "sha256": "acaece8b5023cfe071ad4bc52132f891723adb29573e36504894449797ad27be"
+    },
+    {
+      "path": "backend/power.py",
+      "sha256": "c72f43ea9988773cb16ca24e877e065c8b4b694d6e4b0a01efd2886a95d37f8e"
+    },
+    {
+      "path": "backend/process.py",
+      "sha256": "5959f070f761fc5a84ac06f7f2f21f05f7e7a9c36ed85c9e7cbf172e90e0fb28"
+    },
+    {
+      "path": "backend/registry.py",
+      "sha256": "9af593ba1a789574b5f94a635c2ab6b3422a4d8e93f017a9acafd40e94342786"
+    },
+    {
+      "path": "backend/shares.py",
+      "sha256": "476206a1040859f8fca787d61278158d40dec9833a299ab472f79f3a32d9cda2"
+    },
+    {
+      "path": "backend/updates.py",
+      "sha256": "74764821a04a3093f558813ab5ed718297c974e492d439e7fb938bbd373180e0"
+    },
+    {
+      "path": "test-apps.py",
+      "sha256": "16ad3a66623704a1449e52692f432a8025f900ebddda0a73acf18515c7fa1168"
+    },
+    {
+      "path": "test-backend.py",
+      "sha256": "4909a6d83d340d2ab29e392965712657d927e7fcd11c6eb864aae784401ec0dc"
+    },
+    {
+      "path": "test-commands.py",
+      "sha256": "c053bb619bd28df22ff6b694cac088dac40c706fa35518665e16ec77d026de9e"
+    },
+    {
+      "path": "test-context.py",
+      "sha256": "f537e88970b1d57d0bda83cb85a4cae3a4e41e5d3436f2b6139b040f8ca8cff2"
+    },
+    {
+      "path": "test-process.py",
+      "sha256": "5c399e4950b60e39467342ae288b08a287bd5cd928d2a8bee7e4a858caf9b899"
+    },
+    {
+      "path": "test-shares.py",
+      "sha256": "31ce7e6cf5387a0366af9ad027cb49170981a5d8ee9126b9180150a3fbd75533"
+    }
+  ],
+  "patches": [
+    {
+      "path": "share/kano-dashboard/dashboard.json",
+      "baseline": "usr/share/kano-dashboard/dashboard.json",
+      "patch": "patches/share/kano-dashboard/dashboard.json.patch",
+      "original_sha256": "e8721cb14bbf7ee30b1d59a083c434f7daf370c95d7d2f8bd0ecd57cc58d2787",
+      "ported_sha256": "b04745940537a09f9f60789b6776f520dfb2a5bc49847ecb330c47b43196cd0f"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/dashboard.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/dashboard.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/dashboard.qml.patch",
+      "original_sha256": "f286a85e5a08fd44087812bd06c633426c01ee571d6adda686099703261468fb",
+      "ported_sha256": "3b47610c1a3b71b032c5ca1767ae7cb8bad481e80bd0bfb9459c83a5824d7f6a"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/wallpaper.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/wallpaper.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/wallpaper.qml.patch",
+      "original_sha256": "44ad3ac9e06e9cac08692410535af2b66e7e2d0f84f6f55001fa04d38139b84a",
+      "ported_sha256": "64f2255ee231186a0a75a762389e2bc3798283687d0584546a4a8bc79f32ed1a"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Views/Home/content.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Views/Home/content.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Views/Home/content.qml.patch",
+      "original_sha256": "2ca0a8a2bb31bf617c9da9618d4ad62b0b95f1afc3481f7d139190085815ef52",
+      "ported_sha256": "22d2a2ee2047df7e397101f98d62ee16d49877588414fc86c9fd45685948c9d1"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml.patch",
+      "original_sha256": "df0f3c64b9ece6a2ff46eb13e6048c740dccf15ac0bc81959db41a87676f28e1",
+      "ported_sha256": "2f334dfb5f25bf3fb27b083702de88d5a944f84ca4ad3107ee636e4d44dd35c8"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml.patch",
+      "original_sha256": "38779a0a014adbf70e8c7d0afcbefd4e7240902d031849578cb45f554d4b166d",
+      "ported_sha256": "b2b4cda8444178060d2c44ee30590fceb8416381434c10965c60ee002a8eb50f"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/Templates/raw_process.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/Templates/raw_process.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/Templates/raw_process.qml.patch",
+      "original_sha256": "1431b8ae2e7867ff2040a1e88cda1b3a87499be194a04197886d1253fe9d4e25",
+      "ported_sha256": "8be190a53b0fad8eddfbb0483b4c5dd1cb95fbd82133acd85b7266c913522074"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/Templates/switch_mode_process.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/Templates/switch_mode_process.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/Templates/switch_mode_process.qml.patch",
+      "original_sha256": "3ede117d52c5ee8d96a79046e04d2331b148341b326b5b58af68fb9403d12daa",
+      "ported_sha256": "96b45259073f874ad0f0cb6a0a1753f9df22adc3a750fe6aef2a710daf5b1c61"
+    },
+    {
+      "path": "share/kano-qt-sdk/Kano/Apps/qmldir",
+      "baseline": "usr/share/kano-qt-sdk/Kano/Apps/qmldir",
+      "patch": "patches/share/kano-qt-sdk/Kano/Apps/qmldir.patch",
+      "original_sha256": "10e3cfd01ff66072aad16e63a2591d5fc59825fa40414cac2be3d89ca828ed8c",
+      "ported_sha256": "098f5a29525fb11b5037d9bf8b5eb56a51c7dc78d2a5c69b2991c265259fc346"
+    },
+    {
+      "path": "share/kano-qt-sdk/Kano/Process/qmldir",
+      "baseline": "usr/share/kano-qt-sdk/Kano/Process/qmldir",
+      "patch": "patches/share/kano-qt-sdk/Kano/Process/qmldir.patch",
+      "original_sha256": "79484aba61e79e05f52fd343cac9f15faa5982070990d7b974ffc4d47003dbbc",
+      "ported_sha256": "492478da4770b91b9bd260ff73bd127fe48be3fcf336d343177e80a4d0bfbea3"
+    },
+    {
+      "path": "share/kano-qt-sdk/Kano/Share/qmldir",
+      "baseline": "usr/share/kano-qt-sdk/Kano/Share/qmldir",
+      "patch": "patches/share/kano-qt-sdk/Kano/Share/qmldir.patch",
+      "original_sha256": "8c50a00d11d186eba66d20420b589adb1aa18d94fedc8127cef8d00de18a5ebd",
+      "ported_sha256": "6f4968f7e028b7edb1da7ec57596ade1f1ab5b326044dcf4c0898fc35e9b38a3"
+    }
+  ],
+  "review_local_only": [
+    {
+      "path": "share/kano-app-catalog/chromium.app",
+      "sha256": "feb2bc06f78471042ef4debe8f970bdef3f2ae4a06871571c2f04af727c96c9b"
+    },
+    {
+      "path": "share/kano-app-catalog/feedback.app",
+      "sha256": "554759b61c55cd628277d11d9d37184e3d16cf8b539a564e4b388911544da7f5"
+    },
+    {
+      "path": "share/kano-app-catalog/kano-credits.app",
+      "sha256": "2bb1a6db1b331ba6e3937b45e4b1414feedabf12a79b620f5146afdd78770dbc"
+    },
+    {
+      "path": "share/kano-app-catalog/kano-draw.app",
+      "sha256": "a9655d0c128fd4d950b50e0c9ccd0b03dee73bd9e9b99a4c661f59f91c701b68"
+    },
+    {
+      "path": "share/kano-app-catalog/kano-profile.app",
+      "sha256": "f3c780e7c7a7257dd9b9b8c7b283b1c6ec9866cbda12e38772bf4a2ef7d53d3d"
+    },
+    {
+      "path": "share/kano-app-catalog/kano-video.app",
+      "sha256": "7ff624649d453ecfa260ecc3450433a87a3493b335e001ca1caeda1fa65f2a5b"
+    },
+    {
+      "path": "share/kano-app-catalog/kano-world.app",
+      "sha256": "bb33763b8b97cbd617871cb1dbe74dacab1a47cdd458e1a06bac2db76c8cff59"
+    },
+    {
+      "path": "share/kano-app-catalog/make-apps.app",
+      "sha256": "038ead2666561770332ef6fc112794d62fc5cc467cd64161de382e8b81dafbd7"
+    },
+    {
+      "path": "share/kano-app-catalog/make-minecraft.app",
+      "sha256": "14b9855eeb673795b304c8995c38d34ca858f39e42533ac198da65d8c0aac0dc"
+    },
+    {
+      "path": "share/kano-app-catalog/make-music.app",
+      "sha256": "54c3db614966b51915594fc2f1e6c61012de2fe156daaa4c3747af698a138ed1"
+    },
+    {
+      "path": "share/kano-app-catalog/make-pong.app",
+      "sha256": "15fb3b4995ad3626f14359d0aea326619c1afad0eca1cd7888a39e1098d9c36b"
+    },
+    {
+      "path": "share/kano-app-catalog/make-snake.app",
+      "sha256": "7a45a365ee816fe185e98cfd3d5d9257da8a7a7c23a6040c423ce8b96c42d254"
+    },
+    {
+      "path": "share/kano-app-catalog/motion-kit.app",
+      "sha256": "e94c67d07ee4001bec3c0bf963238c510aa953beb18fb9256b9a8c5dcf4e666d"
+    },
+    {
+      "path": "share/kano-app-catalog/pixel-kit.app",
+      "sha256": "1f66531f7f93381cdffe4a660e279e1f1da4e1777d2196326a46d27c71ff3c84"
+    },
+    {
+      "path": "share/kano-app-catalog/scratch.app",
+      "sha256": "a1857bfdb7341eb58fa0062acfcb2ab2ba5c604a3b26213df5bd1a2456ce3075"
+    },
+    {
+      "path": "share/kano-app-catalog/terminal.app",
+      "sha256": "00e4d9c613863b8b1ec3a2e5dc90963d07a4bc9626bac53df0b9f023ffcad6e0"
+    }
+  ],
+  "removed_source_files": [],
+  "hardcoded_path_review": [
+    "share/kano-dashboard/KanoDashboard/dashboard.qml"
+  ]
+}

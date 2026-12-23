@@ -1,0 +1,5 @@
+--- a/share/kano-qt-sdk/Kano/Process/qmldir
++++ b/share/kano-qt-sdk/Kano/Process/qmldir
+@@ -1,2 +1 @@
+ module Kano.Process
+-plugin process_plugin

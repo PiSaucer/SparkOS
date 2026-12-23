@@ -1,0 +1,7 @@
+--- a/share/kano-qt-sdk/Kano/Apps/qmldir
++++ b/share/kano-qt-sdk/Kano/Apps/qmldir
+@@ -3,4 +3,3 @@
+ AppGridControl 1.0 app_grid_control.qml
+ AppGridLayout 1.0 app_grid_layout.qml
+ AppTile 1.0 app_tile.qml
+-plugin apps_plugin

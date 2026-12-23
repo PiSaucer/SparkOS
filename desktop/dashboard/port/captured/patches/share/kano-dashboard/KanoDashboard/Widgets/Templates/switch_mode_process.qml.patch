@@ -1,0 +1,12 @@
+--- a/share/kano-dashboard/KanoDashboard/Widgets/Templates/switch_mode_process.qml
++++ b/share/kano-dashboard/KanoDashboard/Widgets/Templates/switch_mode_process.qml
+@@ -13,7 +13,7 @@
+         );
+     }
+     onFinished: {
+-        app_state.fade_out();
+-        Qt.quit();
++        
++        app_state.fade_in();
+     }
+ }

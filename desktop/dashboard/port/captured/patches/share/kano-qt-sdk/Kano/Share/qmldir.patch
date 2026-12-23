@@ -1,0 +1,7 @@
+--- a/share/kano-qt-sdk/Kano/Share/qmldir
++++ b/share/kano-qt-sdk/Kano/Share/qmldir
+@@ -4,4 +4,3 @@
+ ShareLabel 1.0 share_label.qml
+ ShareList 1.0 share_list.qml
+ ShareTile 1.0 share_tile.qml
+-plugin share_plugin
