@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 from PyQt6.QtCore import QObject, QUrl, QTimer
+from sparkos_core.profiles import ProfileStore
 
 
 class SparkBackend(QObject):
@@ -23,10 +24,7 @@ class SparkBackend(QObject):
 
         self.game_process = None
 
-        self.profile_path = (
-            Path.home() / ".kanoprofile" /
-            "apps" / "make-pong" / "state.json"
-        )
+        self.profiles = ProfileStore()
 
         self.methods = {
             "save_level_and_calculate_xp_diff":
@@ -269,18 +267,9 @@ class SparkBackend(QObject):
         )
 
     def update_stats(self, blocks_add, makes, code_lines_add):
-        state = self.read_profile()
-
-        increments = {
-            "blocks_created": blocks_add,
-            "clicked_make": makes,
-            "lines_of_code": code_lines_add,
-        }
-
-        for key, value in increments.items():
-            state[key] = int(state.get(key, 0)) + int(value)
-
-        self.write_profile(state)
+        state = self.profiles.update_make_pong_stats(
+            blocks_add, makes, code_lines_add
+        )
 
         print("[STATS]", state, flush=True)
         return 1
@@ -381,34 +370,7 @@ class SparkBackend(QObject):
 
 
     def read_profile(self):
-        state = {
-            "level": 0,
-            "shared": 0,
-            "blocks_created": 0,
-            "clicked_make": 0,
-            "lines_of_code": 0,
-        }
-
-        if self.profile_path.is_file():
-            state.update(json.loads(
-                self.profile_path.read_text(encoding="utf-8")
-            ))
-
-        return state
-
-    def write_profile(self, state):
-        self.profile_path.parent.mkdir(
-            parents=True, exist_ok=True
-        )
-
-        temporary = self.profile_path.with_suffix(".tmp")
-
-        temporary.write_text(
-            json.dumps(state, indent=4),
-            encoding="utf-8"
-        )
-
-        temporary.replace(self.profile_path)
+        return self.profiles.read_app("make-pong")
 
     def save_level_and_calculate_xp_diff(self, new_level):
         new_level = int(new_level)
@@ -416,21 +378,16 @@ class SparkBackend(QObject):
         if not 1 <= new_level <= 17:
             raise ValueError("Invalid challenge level")
 
-        state = self.read_profile()
-        old_level = int(state.get("level", 0))
-
-        state["level"] = max(old_level, new_level - 1)
-
-        self.write_profile(state)
+        old_level, completed_level = self.profiles.advance_make_pong(new_level - 1)
 
         print(
             "[PROFILE] Challenge progress:",
-            old_level, "->", state["level"],
+            old_level, "->", completed_level,
             flush=True
         )
 
         xp_diff = (
-            self.calculate_make_pong_xp(state["level"])
+            self.calculate_make_pong_xp(completed_level)
             - self.calculate_make_pong_xp(old_level)
         )
 

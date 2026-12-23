@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 
-import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from sparkos_core.environment import app_environment
+from sparkos_core.profiles import ProfileStore
+
 STORY = ROOT / "apps" / "story-mode"
 
 APPS = {
@@ -22,11 +26,20 @@ APPS = {
         ["love", "."],
         ROOT / "apps/pong",
     ),
+    "flappy-judoka": (
+        ["love", "."],
+        ROOT / "apps/flappy-judoka",
+    ),
 }
 
 
 def main():
-    env = os.environ.copy()
+    env = app_environment(ROOT)
+    try:
+        ProfileStore().initialize()
+    except (OSError, ValueError, TypeError) as error:
+        print(f"[SparkOS] Cannot initialize local profile: {error}", file=sys.stderr)
+        return 1
 
     with tempfile.TemporaryDirectory(
         prefix="sparkos-story-"
