@@ -1,0 +1,2 @@
+module KanoDashboard.FeedbackWidget
+ViewLoader 1.0 feedback_widget.qml

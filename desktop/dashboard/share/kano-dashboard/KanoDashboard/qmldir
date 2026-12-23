@@ -1,0 +1,3 @@
+module KanoDashboard
+Dashboard 1.0 dashboard.qml
+singleton Wallpaper 1.0 wallpaper.qml

@@ -1,0 +1,2 @@
+module KanoDashboard.Popups
+PopupTemplate 1.0 popup_template.qml

@@ -1,0 +1,3 @@
+module KanoDashboard.BootWarning
+ViewLoader 1.0 boot_warning.qml
+ViewLoader 1.0 boot_warning_ckc.qml

@@ -1,0 +1,11 @@
+# qmldir
+#
+# Copyright (C) 2017 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# A module which gives access to peripherals in QML. The submodules offered here
+# can be found in plugins/peripherals_plugin/src/PeripheralsPlugin.cpp
+
+
+module Kano.Peripherals
+plugin peripherals_plugin

@@ -1,0 +1,5 @@
+module KanoDashboard.Widgets.Onboarding
+Triangle 1.0 triangle.qml
+HoleMask 1.0 hole_mask.qml
+Highlight 1.0 highlight.qml
+Pointer 1.0 pointer.qml

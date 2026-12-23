@@ -1,0 +1,9 @@
+module Kano.Styles
+BaseButtonStyle 1.0 base_button_style.qml
+ImageButtonStyle 1.0 image_button_style.qml
+KanoButtonStyle 1.0 kano_button_style.qml
+ScrollStyle 1.0 scroll_style.qml
+SliderStyle 1.0 slider_style.qml
+ScrollHandle 1.0 scroll_handle.qml
+ScrollGroove 1.0 scroll_groove.qml
+singleton Resolution 1.0 resolution.qml

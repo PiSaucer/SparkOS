@@ -1,0 +1,7 @@
+module Kano.Components
+BaseButton 1.0 base_button.qml
+KanoButton 1.0 kano_button.qml
+ImageButton 1.0 image_button.qml
+BaseImage 1.0 base_image.qml
+Tile 1.0 tile.qml
+BackgroundShade 1.0 background_shade.qml

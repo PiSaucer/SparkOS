@@ -1,0 +1,2 @@
+module Kano.Layouts
+TileGridLayout 1.0 tile_grid_layout.qml

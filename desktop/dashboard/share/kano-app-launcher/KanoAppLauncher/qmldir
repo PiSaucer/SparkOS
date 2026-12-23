@@ -1,0 +1,10 @@
+module KanoAppLauncher
+singleton AppData 1.0 app_data.qml
+AppOptions 1.0 app_options.qml
+Launcher 1.0 launcher.qml
+MakeButton 1.0 make_button.qml
+PlayButton 1.0 play_button.qml
+LaunchButton 1.0 launch_button.qml
+LaunchSelection 1.0 launch_selection.qml
+LaunchSplash 1.0 launch_splash.qml
+RestrictedLaunchSelection 1.0 restricted_launch_selection.qml

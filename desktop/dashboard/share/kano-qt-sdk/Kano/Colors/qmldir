@@ -1,0 +1,3 @@
+module Kano.Colors
+singleton KanoPalette 1.0 kano_palette.qml
+singleton Palette 1.0 dashboard_palette.qml

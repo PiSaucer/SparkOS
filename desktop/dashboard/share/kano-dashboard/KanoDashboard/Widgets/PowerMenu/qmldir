@@ -1,0 +1,4 @@
+module KanoDashboard.Widgets.PowerMenu
+PowerButton 1.0 power_button.qml
+PowerMenu 1.0 power_menu.qml
+PowerMenuItem 1.0 power_menu_item.qml

@@ -1,0 +1,3 @@
+module KanoDashboard.Widgets.UserProgress
+UserProgress 1.0 user_progress.qml
+Avatar 1.0 avatar.qml

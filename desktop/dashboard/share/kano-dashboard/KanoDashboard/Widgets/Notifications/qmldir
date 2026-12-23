@@ -1,0 +1,6 @@
+module KanoDashboard.Widgets.Notifications
+Notification 1.0 notification.qml
+NotificationList 1.0 notification_list.qml
+NotificationsIndicator 1.0 notifications_indicator.qml
+NotificationBadge 1.0 notification_badge.qml
+singleton NotificationWatcher 1.0 notification_watcher.qml

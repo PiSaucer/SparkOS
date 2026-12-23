@@ -1,0 +1,2 @@
+module KanoDashboard.BackgroundUpdates
+ViewLoader 1.0 background_updates.qml

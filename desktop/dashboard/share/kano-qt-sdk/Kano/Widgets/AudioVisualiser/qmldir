@@ -1,0 +1,10 @@
+# qmldir
+#
+# Copyright (C) 2017 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# A widget that draws a visualisation of an audio source.
+
+
+module Kano.Widgets.AudioVisualiser
+AudioVisualiser 1.0 AudioVisualiser.qml

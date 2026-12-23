@@ -1,0 +1,10 @@
+# qmldir
+#
+# Copyright (C) 2017 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+# Kano OS QML modules for an application top bar.
+
+
+module Kano.Widgets.TopBar
+TopBar 1.0 TopBar.qml

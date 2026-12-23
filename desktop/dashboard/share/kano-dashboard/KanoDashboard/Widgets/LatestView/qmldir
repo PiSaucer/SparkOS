@@ -1,0 +1,13 @@
+module KanoDashboard.Widgets.LatestView
+AlertView 1.0 alert_view.qml
+AlertCard 1.0 alert_card.qml
+MajorUpdateNotification 1.0 major_update_notification.qml
+UpdateNotifications 1.0 update_notifications.qml
+UpdateNotification 1.0 update_notification.qml
+Shares 1.0 shares.qml
+Share 1.0 share.qml
+MessageCard 1.0 message_card.qml
+Notifications 1.0 notifications.qml
+NoInternet 1.0 no_internet.qml
+NoProfile 1.0 no_profile.qml
+PeriodicAction 1.0 periodic_action.qml

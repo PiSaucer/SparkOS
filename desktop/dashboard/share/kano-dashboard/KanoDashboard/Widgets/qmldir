@@ -1,0 +1,2 @@
+module KanoDashboard.Widgets
+HomeButton 1.0 home_button.qml

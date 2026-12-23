@@ -1,0 +1,2 @@
+module KanoDashboard.Widgets.Colours
+singleton Palette 1.0 palette.qml

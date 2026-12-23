@@ -1,0 +1,9 @@
+module KanoDashboard.Widgets.Apps
+CreativeMode 1.0 creative_mode.qml
+AppTile 1.0 app_tile.qml
+AppGrid 1.0 app_grid.qml
+Settings 1.0 settings.qml
+Profile 1.0 profile.qml
+ComputerMode 1.0 computer_mode.qml
+YouTube 1.0 youtube.qml
+Internet 1.0 internet.qml

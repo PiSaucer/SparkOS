@@ -1,0 +1,6 @@
+module KanoDashboard.Widgets.Status
+AudioStatus 1.0 audio_status.qml
+AudioMenu 1.0 audio_menu.qml
+Time 1.0 time.qml
+WiFiStatus 1.0 wifi_status.qml
+WiFiDetails 1.0 wifi_details.qml

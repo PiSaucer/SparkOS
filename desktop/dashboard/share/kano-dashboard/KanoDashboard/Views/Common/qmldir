@@ -1,0 +1,5 @@
+module KanoDashboard.Views.Common
+View 1.0 view.qml
+Header 1.0 header.qml
+Footer 1.0 footer.qml
+WidgetGroup 1.0 widget_group.qml

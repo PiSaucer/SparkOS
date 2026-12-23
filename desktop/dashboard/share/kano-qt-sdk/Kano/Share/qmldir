@@ -1,0 +1,7 @@
+module Kano.Share
+ShareCard 1.0 share_card.qml
+ShareGrid 1.0 share_grid.qml
+ShareLabel 1.0 share_label.qml
+ShareList 1.0 share_list.qml
+ShareTile 1.0 share_tile.qml
+plugin share_plugin

@@ -1,0 +1,4 @@
+{
+    "background_updates_enabled": true,
+    "update_command": "sudo kano-updater install --gui --no-confirm"
+}

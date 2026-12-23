@@ -1,0 +1,6 @@
+module KanoDashboard.Widgets.Styles
+ScrollStyle 1.0 scroll_style.qml
+SliderStyle 1.0 slider_style.qml
+ScrollHandle 1.0 scroll_handle.qml
+ScrollGroove 1.0 scroll_groove.qml
+singleton Resolution 1.0 resolution.qml

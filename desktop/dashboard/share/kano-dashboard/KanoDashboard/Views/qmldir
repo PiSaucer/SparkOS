@@ -1,0 +1,2 @@
+module KanoDashboard.Views
+ViewLoader 1.0 view_loader.qml

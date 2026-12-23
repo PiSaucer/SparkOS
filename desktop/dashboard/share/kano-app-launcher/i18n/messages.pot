@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Language: en_US\n"
+"X-Qt-Contexts: true\n"
+
+#: ../KanoAppLauncher/app_data.qml:8
+msgctxt "app_data|"
+msgid "Make Pong"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:9
+msgctxt "app_data|"
+msgid "Don’t just play pong, make your own version for others to play"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:10
+msgctxt "app_data|"
+msgid "Challenges where you learn to change the ball, paddle and rules of Pong"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:11
+msgctxt "app_data|"
+msgid "Use code to play, break and hack your own crazy versions of Pong"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:19
+msgctxt "app_data|"
+msgid "Make Art"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:20
+msgctxt "app_data|"
+msgid "Create your own masterpieces with the power of code"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:21
+msgctxt "app_data|"
+msgid "Challenges that teach you to code and control shapes to make art"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:22
+msgctxt "app_data|"
+msgid "Start with a blank canvas and let your creativity go wild"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:30
+msgctxt "app_data|"
+msgid "Hack Minecraft"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:31
+msgctxt "app_data|"
+msgid "Code your own super powers and unleash them on the world"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:32
+msgctxt "app_data|"
+msgid ""
+"Step-by-step challenges that teach you to control the world of Minecraft"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:33
+msgctxt "app_data|"
+msgid ""
+"Freedom to invent your own Minecraft powers and use them to create chaos"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:41
+msgctxt "app_data|"
+msgid "Some App"
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:42
+msgctxt "app_data|"
+msgid "Code some stuff to see changes in the app."
+msgstr ""
+
+#: ../KanoAppLauncher/app_data.qml:43
+msgctxt "app_data|"
+msgid ""
+msgstr ""
+
+#: ../KanoAppLauncher/launch_button.qml:11
+msgctxt "launch_button|"
+msgid "Lorem ipsum"
+msgstr ""
+
+#: ../KanoAppLauncher/launch_button.qml:12
+msgctxt "launch_button|"
+msgid "Unlocks at challenge 3"
+msgstr ""
+
+#: ../KanoAppLauncher/launch_selection.qml:60
+msgctxt "launch_selection|"
+msgid "Staff Picks"
+msgstr ""
+
+#: ../KanoAppLauncher/launch_splash.qml:36
+msgctxt "launch_splash|"
+msgid "Loading..."
+msgstr ""
+
+#: ../KanoAppLauncher/make_button.qml:5
+msgctxt "make_button|"
+msgid "Make"
+msgstr ""
+
+#: ../KanoAppLauncher/play_button.qml:7
+msgctxt "play_button|"
+msgid "Playground"
+msgstr ""

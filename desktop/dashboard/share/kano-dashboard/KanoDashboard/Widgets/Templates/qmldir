@@ -1,0 +1,18 @@
+module KanoDashboard.Widgets.Templates
+ButtonWidget 1.0 button_widget.qml
+ContentWidget 1.0 content_widget.qml
+ImageWidget 1.0 image_widget.qml
+ItemTemplate 1.0 item_template.qml
+FooterWidget 1.0 footer_widget.qml
+LinkButton 1.0 link_button.qml
+MenuWidget 1.0 menu_widget.qml
+OpenViewProcess 1.0 open_view_process.qml
+SwitchModeProcess 1.0 switch_mode_process.qml
+RawProcess 1.0 raw_process.qml
+RoundButton 1.0 round_button.qml
+Pane 1.0 pane.qml
+singleton ProcessLauncher 1.0 process_launcher.qml
+StatusWidget 1.0 status_widget.qml
+SquareButton 1.0 square_button.qml
+WidgetTemplate 1.0 widget_template.qml
+WidgetTitle 1.0 widget_title.qml

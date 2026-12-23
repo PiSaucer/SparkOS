@@ -1,0 +1,7 @@
+module Kano.Fonts
+KanoText 1.0 kano_text.qml
+H1 1.0 h1.qml
+H2 1.0 h2.qml
+H3 1.0 h3.qml
+H4 1.0 h4.qml
+H5 1.0 h5.qml
