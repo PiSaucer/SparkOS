@@ -5,6 +5,7 @@
 #
 #
 
+import shutil
 import time
 from gi.repository import GdkPixbuf, Gtk, GLib
 
@@ -85,6 +86,9 @@ def scale_gif(widget, scale):
 LEDS_LAST_TRIGGER=0
 def trigger_led_speaker():
     global LEDS_LAST_TRIGGER
+
+    if not shutil.which('kano-speakerleds'):
+        return
 
     now = time.time()
     if now - LEDS_LAST_TRIGGER > 3:

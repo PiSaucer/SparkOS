@@ -3,8 +3,10 @@
 # Copyright (C) 2015 Kano Computing Ltd.
 # License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
 #
+# Modernized for SparkOS (Wayland, NetworkManager/nmcli, offline-first).
+#
 
-import os
+import shutil
 import subprocess
 import threading
 
@@ -12,7 +14,6 @@ from gi.repository import Gtk, GLib
 from kano.gtk3.buttons import KanoButton, OrangeButton
 from kano.gtk3.cursor import attach_cursor_events
 from kano.logging import logger
-from kano_profile.tracker import track_action
 
 from kano_init_flow.stage import Stage
 from kano_init_flow.ui.scene import Scene, Placement, ActiveImage
@@ -21,14 +22,83 @@ from kano_init_flow.paths import common_media_path
 from kano_init_flow.ui.utils import add_class
 from kano_init_flow.ui.css import apply_styling_to_screen
 from kano_init_flow.ui.components import NextButton
-from kano_init_flow.ui.components import ExternalApp
 
-from kano.network import is_internet
+
+def _nmcli_path():
+    return shutil.which('nmcli')
+
+
+def _is_network_connected():
+    """Check local NetworkManager connectivity without contacting external servers."""
+    nmcli = _nmcli_path()
+    if not nmcli:
+        return False
+    try:
+        res = subprocess.run(
+            [nmcli, '-t', '-f', 'STATE', 'general'],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return res.returncode == 0 and res.stdout.strip().startswith('connected')
+    except Exception:
+        return False
+
+
+def _scan_wifi_networks():
+    """Return a list of (ssid, signal, security) tuples from NetworkManager."""
+    nmcli = _nmcli_path()
+    if not nmcli:
+        return []
+    try:
+        res = subprocess.run(
+            [nmcli, '-t', '-f', 'SSID,SIGNAL,SECURITY', 'device', 'wifi', 'list'],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if res.returncode != 0:
+            return []
+        seen = {}
+        for line in res.stdout.splitlines():
+            parts = line.split(':')
+            if len(parts) < 3:
+                continue
+            ssid = parts[0].strip()
+            if not ssid:
+                continue
+            signal = int(parts[1]) if parts[1].isdigit() else 0
+            security = parts[2].strip()
+            if ssid not in seen or signal > seen[ssid][1]:
+                seen[ssid] = (ssid, signal, security)
+        return sorted(seen.values(), key=lambda item: item[1], reverse=True)
+    except Exception:
+        return []
+
+
+def _connect_wifi(ssid, password=None):
+    """Connect to a Wi-Fi network via nmcli without shell interpolation."""
+    nmcli = _nmcli_path()
+    if not nmcli or not ssid:
+        return False, 'NetworkManager is not available.'
+    cmd = [nmcli, 'device', 'wifi', 'connect', ssid]
+    if password:
+        cmd.extend(['password', password])
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+        if res.returncode == 0:
+            return True, ''
+        msg = (res.stderr or res.stdout or 'Could not connect.').strip()
+        return False, msg
+    except subprocess.TimeoutExpired:
+        return False, 'Connection timed out.'
+    except Exception as exc:
+        return False, str(exc)
 
 
 class Wifi(Stage):
     """
-        The internet connection stage
+        The optional internet connection stage.
     """
 
     id = 'wifi'
@@ -36,49 +106,33 @@ class Wifi(Stage):
 
     def __init__(self, ctl):
         super(Wifi, self).__init__(ctl)
-
         self._tries = 0
         apply_styling_to_screen(self.css_path('console.css'))
 
     def first_scene(self):
-        if is_internet():
-            self._ctl.next_stage()
-            return
-
         s1 = self._setup_first_scene()
         self._ctl.main_window.push(s1)
 
     def second_scene(self):
-        # TODO: uncomment before release
-        # Jump directly at the end if we have internet
-        if is_internet():
-            track_action('init-flow-connected-already')
-            self.connected_scene()
-            return
-
         s2 = self._setup_second_scene()
         self._ctl.main_window.push(s2)
 
     def connected_scene(self):
-        track_action('init-flow-connected')
         s3 = self._setup_connected_scene()
         self._ctl.main_window.push(s3)
 
     def disconnected_scene(self):
-        track_action('init-flow-disconnected')
         s4 = self._setup_disconnected_scene()
         self._ctl.main_window.push(s4)
 
     def new_try(self):
         self._tries += 1
-        if self._tries > 1:
-            track_action('init-flow-wifi-retried')
 
     def next_stage(self):
         self._ctl.next_stage()
 
     def _setup_first_scene(self):
-        scene = Scene()
+        scene = Scene(self._ctl.main_window)
         scene.set_background(self.media_path('space-1-bg-4-3.png'),
                              self.media_path('space-1-bg-16-9.png'))
 
@@ -88,12 +142,20 @@ class Wifi(Stage):
             Placement(0.9, 0.9, 0.75)
         )
 
-        copy = [
-            'Let\'s connect to the web!',
-            '',
-            'Get started by clicking',
-            'the WiFi console!'
-        ]
+        if _is_network_connected():
+            copy = [
+                'You are already connected!',
+                '',
+                'Click the console to check',
+                'or press NEXT to continue.'
+            ]
+        else:
+            copy = [
+                'Wi-Fi is optional in SparkOS.',
+                '',
+                'Click the console to connect,',
+                'or press NEXT to stay offline.'
+            ]
         sb = SpeechBubble(text='\n'.join(copy), source=SpeechBubble.BOTTOM,
                           scale=scene.scale_factor)
         scene.add_widget(
@@ -110,28 +172,19 @@ class Wifi(Stage):
             self.second_scene
         )
 
-        # Commeted out hint
-        # scene.schedule(20, self._show_console_hint, scene, sb)
+        scene.add_widget(
+            NextButton(),
+            Placement(0.5, 0.96, 0),
+            Placement(0.5, 0.96, 0),
+            self.next_stage
+        )
 
         return scene
 
-    # Currently unused
-    # def _show_console_hint(self, scene, sb):
-    #    sb.set_text("Click on the console\n" +
-    #                "in the lower part of\n" +
-    #                "the screen to continue.")
-    #    scene.add_arrow(
-    #        'down',
-    #        Placement(0.36, 0.51),
-    #        Placement(0.39, 0.4),
-    #    )
-
     def _setup_second_scene(self):
-        scene = Scene()
+        scene = Scene(self._ctl.main_window)
         scene.set_background(common_media_path('blueprint-bg-4-3.png'),
                              common_media_path('blueprint-bg-16-9.png'))
-
-        # scene.add_profile_icon()
 
         scene.add_widget(
             WifiConsole(self, self.connected_scene, self.next_stage),
@@ -142,7 +195,7 @@ class Wifi(Stage):
         return scene
 
     def _setup_connected_scene(self):
-        scene = Scene()
+        scene = Scene(self._ctl.main_window)
         scene.set_background(self.media_path('space-2-bg-4-3.png'),
                              self.media_path('space-2-bg-16-9.png'))
 
@@ -170,13 +223,6 @@ class Wifi(Stage):
 
         return scene
 
-    def _show_rocket_hint(self, scene):
-        scene.add_arrow(
-            'right',
-            Placement(0.45, 0.51),
-            Placement(0.5, 0.3),
-        )
-
     def _setup_disconnected_scene(self):
         scene = Scene(self._ctl.main_window)
         scene.set_background(self.media_path('space-1-bg-4-3.png'),
@@ -196,8 +242,9 @@ class Wifi(Stage):
         )
 
         copy = [
-            'Oh no, the connection failed!',
-            'But we can still play.',
+            'No problem staying offline!',
+            'Everything in SparkOS works',
+            'without an internet connection.',
         ]
         scene.add_widget(
             SpeechBubble(text='\n'.join(copy), source=SpeechBubble.BOTTOM,
@@ -212,8 +259,6 @@ class Wifi(Stage):
             Placement(0.45, 0.99, 0),
             self.next_stage
         )
-
-        scene.schedule(20, self._show_rocket_hint, scene)
 
         return scene
 
@@ -241,47 +286,18 @@ class WifiConsole(Gtk.Overlay):
 
         self._eb.set_border_width(10)
 
-        self.parental_question_screen()
-
-    def parental_question_screen(self):
-        self._clear()
-        screen = ParentalScreen(self._stage,
-                                self.parental_screen,
-                                self.wifi_screen)
-        self._eb.add(screen)
-        self._eb.show_all()
-
-    def parental_screen(self):
-        self._clear()
-        socket = ParentalControlGUI(self.wifi_screen)
-        screen = ExternalApp(self._stage, socket)
-
-        eb = Gtk.EventBox()
-        eb.add(screen)
-        eb.set_margin_top(20)
-        eb.set_margin_left(10)
-        eb.set_margin_right(10)
-        eb.set_margin_bottom(20)
-
-        self._eb.add(eb)
-        self._eb.show_all()
+        self.wifi_screen()
 
     def wifi_screen(self):
         self._clear()
-        socket = WifiGUI(self._connected_cb, self.troubleshoot_option)
-        screen = ExternalApp(self._stage, socket)
-
         self._stage.new_try()
-
-        eb = Gtk.EventBox()
-        eb.add(screen)
-
-        eb.set_margin_top(40)
-        eb.set_margin_left(10)
-        eb.set_margin_right(10)
-        eb.set_margin_bottom(40)
-
-        self._eb.add(eb)
+        screen = NativeWifiScreen(
+            self._stage,
+            self._connected_cb,
+            self.troubleshoot_option,
+            self._disconnected_cb,
+        )
+        self._eb.add(screen)
         self._eb.show_all()
 
     def troubleshoot_option(self):
@@ -293,8 +309,6 @@ class WifiConsole(Gtk.Overlay):
         )
         self._eb.add(screen)
         self._eb.show_all()
-
-        track_action('init-flow-wifi-troubleshoot-triggered')
 
     def troubleshoot_ethernet(self):
         self._clear()
@@ -313,25 +327,12 @@ class WifiConsole(Gtk.Overlay):
 
     def troubleshoot_router(self):
         self._clear()
-        copy = 'Try moving your Kano closer to the internet wireless router.'
+        copy = 'Try moving your Raspberry Pi closer to the wireless router.'
         screen = SlideScreen(
             self._stage,
             self._stage.media_path('router.png'),
             1.0, 0.25, copy, 330,
             self.troubleshoot_ethernet,
-            self.contact_us
-        )
-        self._eb.add(screen)
-        self._eb.show_all()
-
-    def contact_us(self):
-        self._clear()
-        copy = 'Having trouble connecting? Find us at help.kano.me and we\'ll come to the rescue!'
-        screen = SlideScreen(
-            self._stage,
-            self._stage.media_path('judoka-call-centre.png'),
-            0.5, 0.37, copy, 200,
-            self.troubleshoot_router,
             self.wifi_screen
         )
         self._eb.add(screen)
@@ -351,6 +352,155 @@ class WifiConsole(Gtk.Overlay):
             self._eb.remove(child)
 
 
+class NativeWifiScreen(Gtk.Box):
+    """Wayland-safe NetworkManager panel embedded inside the original console."""
+
+    def __init__(self, stage, connected_cb, fail_cb, skip_cb):
+        super(NativeWifiScreen, self).__init__(
+            orientation=Gtk.Orientation.VERTICAL, spacing=12
+        )
+        self._connected_cb = connected_cb
+        self._fail_cb = fail_cb
+        self._skip_cb = skip_cb
+        self._selected_ssid = None
+        self._selected_secure = False
+
+        self.set_margin_left(30)
+        self.set_margin_right(30)
+        self.set_margin_top(20)
+        self.set_margin_bottom(20)
+
+        heading = Gtk.Label('Wi-Fi Setup (Optional)')
+        add_class(heading, 'console-screen-heading')
+        self.pack_start(heading, False, False, 0)
+
+        self._status = Gtk.Label('')
+        self._status.set_line_wrap(True)
+        self._status.set_justify(Gtk.Justification.CENTER)
+        add_class(self._status, 'console-screen-desc')
+        self.pack_start(self._status, False, False, 0)
+
+        self._list = Gtk.ListBox()
+        self._list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self._list.connect('row-selected', self._on_row_selected)
+
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroller.set_size_request(-1, 220)
+        scroller.add(self._list)
+        self.pack_start(scroller, True, True, 0)
+
+        self._password_entry = Gtk.Entry()
+        self._password_entry.set_visibility(False)
+        self._password_entry.set_placeholder_text('Wi-Fi password (if required)')
+        self._password_entry.connect('activate', lambda _w: self._on_connect())
+        self.pack_start(self._password_entry, False, False, 0)
+
+        buttons = Gtk.HBox(False, 12)
+        buttons.set_halign(Gtk.Align.CENTER)
+
+        self._refresh_btn = KanoButton('REFRESH', color='blue')
+        self._refresh_btn.connect('clicked', lambda _w: self._start_scan())
+
+        self._connect_btn = KanoButton('CONNECT')
+        self._connect_btn.set_sensitive(False)
+        self._connect_btn.connect('clicked', lambda _w: self._on_connect())
+
+        skip_btn = KanoButton('CONTINUE OFFLINE', color='grey')
+        skip_btn.connect('clicked', lambda _w: self._skip_cb())
+
+        buttons.pack_start(self._refresh_btn, False, False, 0)
+        buttons.pack_start(self._connect_btn, False, False, 0)
+        buttons.pack_start(skip_btn, False, False, 0)
+        self.pack_start(buttons, False, False, 6)
+
+        if _is_network_connected():
+            self._status.set_text('You are already connected to the network!')
+            continue_btn = OrangeButton('CONTINUE')
+            continue_btn.connect('clicked', lambda _w: self._connected_cb())
+            buttons.pack_start(continue_btn, False, False, 0)
+        else:
+            self._status.set_text('Choose a network or continue offline.')
+
+        self._start_scan()
+
+    def _clear_list(self):
+        for row in self._list.get_children():
+            self._list.remove(row)
+
+    def _start_scan(self):
+        self._refresh_btn.set_sensitive(False)
+        if not _nmcli_path():
+            self._status.set_text('NetworkManager (nmcli) not available. You can continue offline.')
+            return
+
+        def _worker():
+            networks = _scan_wifi_networks()
+            GLib.idle_add(self._populate_networks, networks)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _populate_networks(self, networks):
+        self._clear_list()
+        self._refresh_btn.set_sensitive(True)
+        if not networks:
+            self._status.set_text('No Wi-Fi networks found. You can continue offline.')
+            return False
+
+        for ssid, signal, security in networks:
+            lock = 'Locked' if security else 'Open'
+            row = Gtk.ListBoxRow()
+            row.ssid = ssid
+            row.secure = bool(security)
+            label = Gtk.Label('{}  ({}% - {})'.format(ssid, signal, lock))
+            label.set_halign(Gtk.Align.START)
+            label.set_margin_left(12)
+            label.set_margin_right(12)
+            label.set_margin_top(6)
+            label.set_margin_bottom(6)
+            row.add(label)
+            self._list.add(row)
+        self._list.show_all()
+        return False
+
+    def _on_row_selected(self, _listbox, row):
+        if row is None:
+            self._selected_ssid = None
+            self._selected_secure = False
+            self._connect_btn.set_sensitive(False)
+            return
+        self._selected_ssid = row.ssid
+        self._selected_secure = row.secure
+        self._password_entry.set_sensitive(row.secure)
+        self._connect_btn.set_sensitive(True)
+
+    def _on_connect(self):
+        if not self._selected_ssid:
+            return
+        ssid = self._selected_ssid
+        password = self._password_entry.get_text() if self._selected_secure else None
+        self._connect_btn.set_sensitive(False)
+        self._refresh_btn.set_sensitive(False)
+        self._status.set_text('Connecting to {}...'.format(ssid))
+
+        def _worker():
+            ok, err = _connect_wifi(ssid, password)
+            GLib.idle_add(self._on_connect_done, ok, err)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _on_connect_done(self, ok, err):
+        self._password_entry.set_text('')
+        self._refresh_btn.set_sensitive(True)
+        self._connect_btn.set_sensitive(bool(self._selected_ssid))
+        if ok:
+            self._connected_cb()
+        else:
+            logger.warn('Wi-Fi connection failed: {}'.format(err))
+            self._fail_cb()
+        return False
+
+
 class TroubleshootOrDisconnect(Gtk.Box):
     def __init__(self, stage, troubleshoot_cb, skip_cb):
         super(TroubleshootOrDisconnect, self).__init__(
@@ -364,7 +514,7 @@ class TroubleshootOrDisconnect(Gtk.Box):
         self.set_margin_left(40)
         self.set_margin_right(40)
 
-        desc = Gtk.Label('Oops there was a problem connecting to internet.')
+        desc = Gtk.Label('Oops there was a problem connecting to Wi-Fi.')
         desc.set_line_wrap(True)
         add_class(desc, 'console-screen-desc')
 
@@ -401,14 +551,14 @@ class AreYouSure(Gtk.Box):
         self.set_margin_left(40)
         self.set_margin_right(40)
 
-        heading = Gtk.Label('Are You Sure?')
+        heading = Gtk.Label('Stay Offline?')
         heading.set_margin_top(20)
         add_class(heading, 'console-screen-heading')
 
         desc = Gtk.Label(
-            "Kano uses WiFi to stay up to date" +
-            "\nwith all new software updates, apps" +
-            "\nand features."
+            "Core SparkOS apps, games, and\n"
+            "profiles work completely offline.\n"
+            "You can connect to Wi-Fi later."
         )
         desc.set_justify(Gtk.Justification.CENTER)
         desc.set_line_wrap(True)
@@ -417,9 +567,8 @@ class AreYouSure(Gtk.Box):
         try_again = KanoButton('TRY AGAIN')
         try_again.connect('clicked', self._cb_wrapper, try_again_cb)
 
-        skip = KanoButton('YES I WANT TO SKIP', color="grey")
-        skip.connect('clicked', self._cb_wrapper, skip_cb,
-                     'init-flow-wifi-skipped')
+        skip = KanoButton('CONTINUE OFFLINE', color="grey")
+        skip.connect('clicked', self._cb_wrapper, skip_cb)
 
         buttons = Gtk.HBox(False, 0)
         buttons.pack_start(try_again, True, True, 20)
@@ -429,56 +578,7 @@ class AreYouSure(Gtk.Box):
         self.pack_start(desc, False, False, 40)
         self.pack_start(buttons, False, False, 40)
 
-    def _cb_wrapper(self, widget, cb, tracking_event=None):
-        if tracking_event:
-            track_action(tracking_event)
-        cb()
-        return True
-
-
-class ParentalScreen(Gtk.VBox):
-    def __init__(self, stage, now_cb, later_cb):
-        super(ParentalScreen, self).__init__(False, 0)
-
-        self.set_hexpand(False)
-        self.set_vexpand(False)
-        self.set_margin_left(40)
-        self.set_margin_right(40)
-
-        heading = Gtk.Label('For parents...')
-        add_class(heading, 'console-screen-heading')
-
-        copy = 'You can put a safety filter on Kano\'s internet. ' + \
-               'You can set it now or later.'
-        desc = Gtk.Label(copy)
-        desc.set_line_wrap(True)
-        add_class(desc, 'console-screen-desc')
-
-        padlock = Gtk.Image.new_from_file(stage.media_path('padlock.png'))
-
-        later = KanoButton('GOT IT')
-        later.connect('clicked', self._cb_wrapper, later_cb, 'init-flow-parental-skipped')
-        later.set_size_request(200, 50)
-
-        now = OrangeButton('SET NOW')
-        now.connect('clicked', self._cb_wrapper, now_cb, 'init-flow-parental-set')
-
-        emptylabel = Gtk.Label("       ")
-
-        buttons = Gtk.ButtonBox()
-        buttons.set_layout(Gtk.ButtonBoxStyle.SPREAD)
-        buttons.pack_start(emptylabel, True, True, 0)
-        buttons.pack_start(later, True, True, 20)
-        buttons.pack_start(now, True, True, 20)
-
-        self.pack_start(heading, False, False, 30)
-        self.pack_start(desc, False, False, 20)
-        self.pack_start(padlock, False, False, 10)
-        self.pack_start(buttons, True, True, 30)
-
-    def _cb_wrapper(self, widget, cb, tracking_event=None):
-        if tracking_event:
-            track_action(tracking_event)
+    def _cb_wrapper(self, widget, cb):
         cb()
         return True
 
@@ -533,104 +633,3 @@ class SlideScreen(Gtk.Overlay):
     def _cb_wrapper(self, widget, cb):
         cb()
         return True
-
-
-class ConsoleContainer(Gtk.Fixed):
-    width = 690
-    height = 543
-
-    def __init__(self):
-        super(ConsoleContainer, self).__init__()
-
-        self.socket = Gtk.Socket()
-        self.socket.connect("map-event", self.launch_plug_process)
-        self.get_style_context().add_class("console_socket")
-        self.put(self.socket, 0, 0)
-        self._unplug_called = False
-        self.socket.connect("plug-added", self.resize_image)
-
-    def resize_image(self, widget):
-        self.socket.set_size_request(self.width, self.height)
-
-    def launch_plug_process(self, widget, event):
-        thread = threading.Thread(target=self._do_launch_plug_process)
-        thread.daemon = True
-        thread.start()
-
-    def _do_launch_plug_process(self):
-        pass
-
-    def _emit_plug_removed(self):
-        self.socket.emit('plug-removed')
-
-
-class ParentalControlGUI(ConsoleContainer):
-    height = 500
-
-    # For now, make the kano-settings path local while it's not installed
-    # by default on the system
-    def __init__(self, wifi_cb):
-        super(ParentalControlGUI, self).__init__()
-        self.socket.connect("plug-removed", self._cb_wrapper, wifi_cb)
-
-    def _cb_wrapper(self, widget, wifi_cb):
-        if not self._unplug_called:
-            self._unplug_called = True
-            wifi_cb()
-
-    def _do_launch_plug_process(self):
-        try:
-            script_path = os.path.join("/usr/bin/kano-settings")
-            socket_id = self.socket.get_id()
-            cmd = "sudo {} --plug={} --onescreen --label=set-parental-password".format(
-                script_path, socket_id
-            )
-
-            p = subprocess.Popen(cmd, shell=True)
-            p.wait()
-        except Exception:
-            # We need to make sure this doesn't kill the init flow
-            logger.warn('kano-settings failed during the init flow')
-
-        GLib.idle_add(self._emit_plug_removed)
-
-
-class WifiGUI(ConsoleContainer):
-
-    # There are two callbacks passed.
-    # The first is the space landscape shown when the user successfully
-    # connects to the internet.
-    # The second is the space landscape where you are prompted to connect
-    # to the internet again.
-    def __init__(self, connected_cb, fail_cb):
-        super(WifiGUI, self).__init__()
-        self.socket.connect(
-            "plug-removed",
-            self._cb_wrapper,
-            connected_cb,
-            fail_cb
-        )
-
-    def _cb_wrapper(self, widget, connected_cb, fail_cb):
-        # if there is internet, then the user suceeded with connecting
-        if is_internet():
-            connected_cb()
-        else:
-            fail_cb()
-
-    def _do_launch_plug_process(self):
-        try:
-            script_path = os.path.join("/usr/bin/kano-wifi-gui")
-            socket_id = self.socket.get_id()
-            cmd = "sudo {} --plug={}".format(script_path, socket_id)
-
-            p = subprocess.Popen(cmd, shell=True)
-            p.wait()
-            # To get the returncode (which is 100 if the user clicks SKIP, use
-            # p.returncode
-
-        except Exception:
-            # We need to make sure this doesn't kill the init flow
-            logger.warn('kano-wifi-gui failed during the init flow')
-
-        GLib.idle_add(self._emit_plug_removed)

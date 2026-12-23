@@ -25,6 +25,16 @@ local function read(...)
     return value
 end
 
+function Profile.game()
+    local game = love.filesystem.getIdentity()
+    local value = read("game_profile", game) or ""
+    local level, xp, ready = value:match("^(%d+),(%d+),([01])$")
+    if not level then return nil end
+    local stats = string.format("Level %s  /  %s XP", level, xp)
+    print("[SparkOS] " .. game .. " " .. stats .. " sprite=" .. ready)
+    return stats, ready == "1"
+end
+
 function Profile.username()
     return read("local_username")
 end
@@ -37,6 +47,13 @@ end
 
 function Profile.get(app, key)
     return read("load_app_state_variable", app, key)
+end
+
+function Profile.saveStoryProgress(percentage)
+    local result = os.execute(command("save_story_progress", percentage))
+    if result ~= 0 and result ~= true then
+        print("[SparkOS] Could not update Story Mode discovery")
+    end
 end
 
 function Profile.saveMinigame(key, value)

@@ -56,10 +56,6 @@ function GameStates:load()
     collectgarbage('collect')
 end
 
-function GameStates:save()
-    self.gameManager:save()
-end
-
 function GameStates:update(dt)
     if self.current_state == self.STATE_INGAME then
 	   self.gameManager:update(dt, self)
@@ -78,17 +74,22 @@ function GameStates:changeState(state)
 
     if state == self.STATE_START then
         self.gameManager:init(self)
+        self.savedMatch = false
+    elseif state == self.STATE_WIN or state == self.STATE_LOSE then
+        self:save()
     end
     self.ui:activate()
 end
 
 function GameStates:save()
-    local goalsFor, goalsAgainst = self.gameManager:getScore()
+    if self.savedMatch then return end
+    -- Player two is the learner on the right. Story expects learner goals first.
+    local goalsAgainst, goalsFor = self.gameManager:getScore()
     -- Save the score if we have finished the match
     if goalsFor == 3 or goalsAgainst == 3 then
         local result = tostring(goalsFor)..','..tostring(goalsAgainst)
         local key = "pong_result"
-        Utils.profileSaveAppStateVariable(key, result)
+        self.savedMatch = Utils.profileSaveAppStateVariable(key, result)
     end
 end
 

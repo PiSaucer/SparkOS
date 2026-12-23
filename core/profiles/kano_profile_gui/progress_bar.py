@@ -9,7 +9,7 @@
 
 import os
 from gi.repository import Gtk
-from kano_profile.badges import calculate_min_current_max_xp
+from kano_profile.badges import progression
 from kano.gtk3.apply_styles import apply_styling_to_screen
 from kano_profile_gui.paths import media_dir
 
@@ -61,12 +61,10 @@ class ProgressBar(Gtk.Fixed):
 
     def set_progress(self):
 
-        # Calculate xp_start, xp_progress, xp_end here
-        xp_start, xp_progress, xp_end = calculate_min_current_max_xp()
-
-        self.fraction = (xp_progress - xp_start + 0.0) / (xp_end - xp_start)
-        progress_width = (self.total_width - self.label_width) * self.fraction
-        rest_of_bar_width = (self.total_width - self.label_width) * (1 - self.fraction)
+        _, self.fraction, xp_progress, _, xp_end = progression()
+        available = self.total_width - self.label_width
+        progress_width = round(available * self.fraction)
+        rest_of_bar_width = available - progress_width
 
         self.progress.set_size_request(progress_width, self.height)
         self.rest_of_bar.set_size_request(rest_of_bar_width, self.height)
@@ -75,7 +73,7 @@ class ProgressBar(Gtk.Fixed):
             self.remove(child)
 
         self.progress_label.set_text(str(xp_progress))
-        self.endpoint_label.set_text(str(xp_end))
+        self.endpoint_label.set_text("MAX" if xp_end == float("inf") else str(xp_end))
 
         self.put(self.progress, 0, self.height)
         self.put(self.rest_of_bar, progress_width + self.label_width, self.height)

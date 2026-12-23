@@ -164,6 +164,10 @@ end
 
 -- Profile ------------------------------------------------------------------------------
 
+function Utils.gameProfile()
+    if SparkProfile then return SparkProfile.game() end
+end
+
 function Utils.profileSaveAppStateVariable(key, value)
     if SparkProfile then
         return SparkProfile.saveMinigame(key, value)

@@ -174,13 +174,22 @@ class CharacterCreator(Gtk.EventBox):
         # change the character as it's being saved.
         self.disable_buttons()
 
-        self._menu.saved_selected_list = \
-            self.avatar_cr.selected_items_per_cat()
-        self._menu.saved_selected_list[self.avatar_cr.char_label] = \
-            self.avatar_cr.selected_char()
-        saved_path = self.get_avatar_save_path()
-        self.avatar_cr.save_final_assets(saved_path)
-        logger.debug("Saving generated avatar image to {}".format(saved_path))
-
-        # Enable the buttons again so the user can change the character again.
-        self.enable_buttons()
+        try:
+            if not self.avatar_cr.save_final_assets(self.get_avatar_save_path()):
+                raise OSError("Could not render the character.")
+            saved = self.avatar_cr.selected_items_per_cat()
+            saved[self.avatar_cr.char_label] = self.avatar_cr.selected_char()
+            self._menu.saved_selected_list = saved
+            return True
+        except (OSError, ValueError) as error:
+            dialog = Gtk.MessageDialog(
+                transient_for=self.get_toplevel(), modal=True,
+                message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.CLOSE,
+                text="Could not save your character",
+            )
+            dialog.format_secondary_text(str(error))
+            dialog.run()
+            dialog.destroy()
+            return False
+        finally:
+            self.enable_buttons()

@@ -16,6 +16,25 @@ def main(args):
         match args:
             case ["init"]:
                 store.initialize()
+            case ["save_story_progress", percentage]:
+                store.save_story_progress(percentage)
+            case ["game_profile", game]:
+                root = Path(__file__).resolve().parents[2]
+                sys.path[:0] = [str(root / name) for name in (
+                    "compatibility/learner", "core/profiles", "core/toolset"
+                )]
+                from kano_i18n.init import install
+                install("kano-profile")
+                from kano_profile.badges import calculate_kano_level
+                from kano_profile.game_profile import prepare_sprite
+                level, _, xp = calculate_kano_level()
+                try:
+                    prepare_sprite(game)
+                except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                    print(f"Using default character: {error}", file=sys.stderr)
+                    print(f"{level},{xp},0")
+                else:
+                    print(f"{level},{xp},1")
             case ["local_username"]:
                 print(store.local_username())
             case ["is_registered"]:
@@ -36,7 +55,7 @@ def main(args):
             case ["show", app]:
                 print(json.dumps(store.read_app(app), indent=4, ensure_ascii=False))
             case _:
-                raise ValueError("Unsupported command; use init, local_username, "
+                raise ValueError("Unsupported command; use init, game_profile, local_username, "
                                  "is_registered, levels, load_app_state_variable, "
                                  "save_app_state_variable love-minigames, or show")
         return 0

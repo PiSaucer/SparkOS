@@ -173,7 +173,7 @@ class Menu(Gtk.Fixed):
         {category: {name: item_name}}
         '''
 
-        for category, item_dict in selected_items.iteritems():
+        for category, item_dict in selected_items.items():
             pop_up = self.menus[category]['pop_up']
             identifier = selected_items[category]
             pop_up.only_style_selected(identifier)
@@ -193,7 +193,7 @@ class Menu(Gtk.Fixed):
         self.menus[category]['pop_up'].show()
 
     def hide_pop_ups(self):
-        for category, menu_dict in self.menus.iteritems():
+        for category, menu_dict in self.menus.items():
 
             if 'pop_up' in self.menus[category]:
                 self.menus[category]['pop_up'].hide()

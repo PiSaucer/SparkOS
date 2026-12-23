@@ -274,11 +274,11 @@ class IWList():
         if debug:
             import pprint
             pp = pprint.PrettyPrinter(indent=4, depth=6)
-            print 'Debug on: Dumping parsed wireless info:'
+            print('Debug on: Dumping parsed wireless info:')
             pp.pprint(self.data)
 
         iwnets = []
-        for number, ww in self.data.iteritems():
+        for number, ww in self.data.items():
 
             # Basic signal information, excluding hidden SSIDs
             if 'ESSID' in ww:
@@ -566,7 +566,7 @@ def do_wait_for_dhcp(connection_timeout=60):
     def is_internet_up(monitor_file=INTERNET_UP_FILE):
         return os.path.isfile(monitor_file)
 
-    for dummy_attempt in xrange(0, connection_timeout):
+    for dummy_attempt in range(0, connection_timeout):
         time.sleep(1)
         if is_internet_up():
             return True
@@ -591,7 +591,7 @@ def do_connect(iface, wpa_file, connection_timeout, debug=False):
 
     def debug_msg(message):
         if debug:
-            print '[[[ {} ]]]'.format(message)
+            print('[[[ {} ]]]'.format(message))
 
     def close_wpa_cli(proc):
         '''

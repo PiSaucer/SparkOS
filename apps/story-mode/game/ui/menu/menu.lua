@@ -35,6 +35,13 @@ function Menu.create(worldId, gameStates, uiManager)
 
     local self = setmetatable({}, Menu)
     self.uiManager = uiManager
+    local profile = gameStates:getProfile()
+    self.progressText = profile.progressText
+    local match = profile:getStoredLevel(profile.PONG)
+    if self.progressText and match and (match.goalsfor == 3 or match.goalsagainst == 3) then
+        self.progressText = self.progressText .. string.format("    Pong  %d : %d",
+            match.goalsfor, match.goalsagainst)
+    end
 
     -- status
     self.STATE_INACTIVE = 0
@@ -157,6 +164,10 @@ function Menu:draw()
     -- top-left back icon
     g.draw(self.uiElements, self.quadClose, self.posClose.x, self.posClose.y)
     g.draw(self.closeText.text, self.closeText.x, self.closeText.y)
+    if self.progressText then
+        Colour.reset()
+        g.print(self.progressText, g_resMngr.fonts[g_resMngr.DEFAULT_FONT_16], 30, 8)
+    end
     -- draw mouse pointer
     local x, y = m.getPosition()
     g.draw(self.uiElements, self.mouseQuad, x / sw, y / sh, 0, 0.5, 0.5)
@@ -304,7 +315,7 @@ function Menu:checkForActivation(isReleased, key, touchX, touchY, gameStates, ui
     -- If correct key then activate the appropiate menu
     if state then
         -- take screenshot before showing the map
-        Utils.takeScreenshot(gameStates:getPlayerPos())
+        gameStates.capturePosition = true
         -- activate the map
         self:activate(gameStates, uiManager, state)
         -- deactivate any dialogues

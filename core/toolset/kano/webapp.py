@@ -20,7 +20,7 @@ import os
 import urllib
 import warnings
 
-import thread
+import _thread as thread
 import atexit
 
 from kano.window import gdk_window_settings
@@ -29,8 +29,9 @@ from kano.window import gdk_window_settings
 
 def asynchronous_gtk_message(fun):
 
-    def worker((function, args, kwargs)):
-        apply(function, args, kwargs)
+    def worker(payload):
+        function, args, kwargs = payload
+        function(*args, **kwargs)
 
     def fun2(*args, **kwargs):
         gobject.idle_add(worker, (fun, args, kwargs))

@@ -25,7 +25,7 @@ def completed_at_least_one_challenge(app_name):
     level = 0
     if prof_var:
         try:
-            for group in prof_var.itervalues():
+            for group in prof_var.values():
                 try:
                     level = max(level, group.get('challengeNo', 0))
                 except (KeyError, AttributeError, TypeError):

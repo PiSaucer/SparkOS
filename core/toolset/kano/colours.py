@@ -152,7 +152,7 @@ def decorate_string(string, fg_colour=None, bg_colour=None, bold=False):
             decorate_string(s, "red", "light-gray")
     """
 
-    extended_re = "^extended\(([0-9]+)\)$"  # noqa
+    extended_re = r"^extended\(([0-9]+)\)$"  # noqa
 
     # parameters for the colouring functions (fg_num, bg_num)
     # the bold flag is handled separately

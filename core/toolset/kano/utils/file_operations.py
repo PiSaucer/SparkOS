@@ -229,55 +229,57 @@ def touch(path, times=None):
     return True
 
 
-class open_locked(file):
-    """ A version of open with an exclusive lock to be used within
-        controlled execution statements.
+def open_locked(*args, **kwargs):
+    """Open a file with an exclusive advisory lock.
+
+    Supports the original Kano nonblock and timeout arguments.
+    Closing the returned file releases its lock.
     """
-    def __init__(self, *args, **kwargs):
-        """
-        pass optional nonblock=True for nonblocking behavior
-        pass optional timeout=seconds for timeout blocking.
-         If timeout is exhausted, we raise an exception
-        """
+    nonblock = kwargs.pop("nonblock", False)
+    timeout = kwargs.pop("timeout", None)
 
-        # we need to process 'nonblock' before calling
-        # super().__init__ because that does not know about 'nonblock'
-        mode = fcntl.LOCK_EX
-        if kwargs.get('nonblock') is not None:
-            mode = mode | fcntl.LOCK_NB
-            del kwargs['nonblock']
+    if timeout is not None and timeout < 0:
+        raise ValueError("timeout must be non-negative")
 
-        timeout = kwargs.get('timeout')
-        if timeout is not None:
-            mode = mode | fcntl.LOCK_NB
-            del kwargs['timeout']
+    handle = open(*args, **kwargs)
 
-        super(open_locked, self).__init__(*args, **kwargs)
+    try:
+        if timeout is None:
+            mode = fcntl.LOCK_EX
 
-        def flock_try(self, mode):
-            # Try locking a file
-            # return True on success, "wait" if it is locked
+            if nonblock:
+                mode |= fcntl.LOCK_NB
 
+            fcntl.flock(handle, mode)
+            return handle
+
+        deadline = time.monotonic() + timeout
+
+        while True:
             try:
-                fcntl.flock(self, mode)
-            except IOError as e:
-                if e.errno == errno.EAGAIN:
-                    return "wait"
-                raise e
-            return True
+                fcntl.flock(
+                    handle,
+                    fcntl.LOCK_EX | fcntl.LOCK_NB,
+                )
+                return handle
 
-        if timeout:
-            # Lock, or retry until timeout is exhausted
-            now = time.clock()
-            res = False
-            while (time.clock() - now) < timeout:
-                res = flock_try(self, mode)
-                if res is True:
-                    break
-            if res is not True:
-                raise TimeoutException()
-        else:
-            fcntl.flock(self, mode)
+            except OSError as error:
+                if error.errno not in (
+                    errno.EAGAIN,
+                    errno.EACCES,
+                ):
+                    raise
+
+                remaining = deadline - time.monotonic()
+
+                if remaining <= 0:
+                    raise TimeoutException()
+
+                time.sleep(min(0.01, remaining))
+
+    except BaseException:
+        handle.close()
+        raise
 
 
 def sed(pattern, replacement, file_path, use_regexp=True):

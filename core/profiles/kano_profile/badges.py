@@ -10,6 +10,7 @@ from __future__ import division
 import os
 import json
 import itertools
+import math
 from copy import deepcopy
 
 from kano.logging import logger
@@ -20,6 +21,14 @@ from .apps import load_app_state, get_app_list, save_app_state
 from .quests import Quests
 
 
+def _counter(value):
+    try:
+        number = float(value)
+    except (ValueError, TypeError, OverflowError):
+        return 0
+    return number if math.isfinite(number) and number >= 0 else 0
+
+
 def calculate_xp():
     allrules = read_json(xp_file)
     if not allrules:
@@ -27,17 +36,17 @@ def calculate_xp():
 
     points = 0
 
-    for app, groups in allrules.iteritems():
+    for app, groups in allrules.items():
         appstate = load_app_state(app)
-        if not appstate:
+        if not isinstance(appstate, dict) or not appstate:
             continue
 
-        for group, rules in groups.iteritems():
+        for group, rules in groups.items():
             # calculating points based on level
             if group == 'level' and 'level' in appstate:
-                maxlevel = int(appstate['level'])
+                maxlevel = int(_counter(appstate['level']))
 
-                for level, value in rules.iteritems():
+                for level, value in rules.items():
                     level = int(level)
                     value = int(value)
 
@@ -46,19 +55,21 @@ def calculate_xp():
 
             # calculating points based on multipliers
             if group == 'multipliers':
-                for thing, value in rules.iteritems():
+                for thing, value in rules.items():
                     value = float(value)
                     if thing in appstate:
-                        points += value * appstate[thing]
+                        points += value * _counter(appstate[thing])
 
             if group == 'groups':
                 # Iterate over the groups of the local profile
-                groups_item_iter = appstate.get('groups', {}).iteritems
-                for grp_name, grp_obj in groups_item_iter():
-                    level_achieved = int(
-                        appstate['groups'][grp_name]['challengeNo']
-                    )
-                    for level, value in rules.get(grp_name, {}).iteritems():
+                progress = appstate.get("groups")
+                if not isinstance(progress, dict):
+                    continue
+                for grp_name, grp_obj in progress.items():
+                    if not isinstance(grp_obj, dict):
+                        continue
+                    level_achieved = int(_counter(grp_obj.get("challengeNo")))
+                    for level, value in rules.get(grp_name, {}).items():
                         level = int(level)
                         value = int(value)
 
@@ -92,54 +103,26 @@ def calculate_app_progress(app_name):
     return progress
 
 
+def progression():
+    """Return level, fraction, XP, floor and exclusive ceiling in one pass."""
+    rules = read_json(levels_file)
+    xp = calculate_xp()
+    if not rules or xp < 0:
+        return -1, 0.0, 0, 0, 1
+    level = max(int(key) for key, threshold in rules.items() if threshold <= xp)
+    floor = rules[str(level)]
+    ceiling = rules.get(str(level + 1), float("inf"))
+    fraction = 1.0 if ceiling == float("inf") else (xp - floor) / (ceiling - floor)
+    return level, fraction, xp, floor, ceiling
+
+
 def calculate_kano_level():
-    '''
-    Calculates the current level of the user
-    Returns: level, percentage and current xp
-    '''
-    level_rules = read_json(levels_file)
-    if not level_rules:
-        return -1, 0, 0
-
-    max_level = max([int(n) for n in level_rules.keys()])
-    xp_now = calculate_xp()
-
-    for level in xrange(1, max_level + 1):
-        level_min = level_rules[str(level)]
-
-        if level != max_level:
-            level_max = level_rules[str(level + 1)] - 1
-        else:
-            level_max = float('inf')
-
-        if level_min <= xp_now <= level_max:
-            reached_level = level
-            reached_percentage = (xp_now - level_min) / (level_max + 1 - level_min)
-
-            return int(reached_level), reached_percentage, xp_now
+    return progression()[:3]
 
 
 def calculate_min_current_max_xp():
-    level_rules = read_json(levels_file)
-    if not level_rules:
-        return -1, 0
-
-    max_level = max([int(n) for n in level_rules.keys()])
-    xp_now = calculate_xp()
-
-    level_min = 0
-    level_max = 0
-
-    for level in xrange(1, max_level + 1):
-        level_min = level_rules[str(level)]
-
-        if level != max_level:
-            level_max = level_rules[str(level + 1)]
-        else:
-            level_max = float('inf')
-
-        if level_min <= xp_now <= level_max:
-            return level_min, xp_now, level_max
+    _, _, xp, floor, ceiling = progression()
+    return floor, xp, ceiling
 
 
 class BadgeCalc(object):
@@ -193,7 +176,7 @@ class BadgeCalc(object):
             if attr_list[-1] == 'level' and threshold_value == -1:
                 threshold_value = self._app_profiles[app]['max_level']
 
-            if local_value < threshold_value:
+            if _counter(local_value) < threshold_value:
                 return False
 
         return True
@@ -208,7 +191,7 @@ class BadgeCalc(object):
             local_value = self._get_variable(app, attr_list)
 
             if local_value:
-                total += float(local_value)
+                total += _counter(local_value)
 
         return total >= threshold_value
 
@@ -264,14 +247,14 @@ class BadgeCalc(object):
                                            badges
         :type calculate_only_pushed_back: Boolean
         """
-        for category, subcats in self._all_rules.iteritems():
-            for subcat, items in subcats.iteritems():
+        for category, subcats in self._all_rules.items():
+            for subcat, items in subcats.items():
                 if calculate_only_pushed_back:
-                    filter_fn = itertools.ifilter
+                    filter_fn = filter
                 else:
-                    filter_fn = itertools.ifilterfalse
+                    filter_fn = itertools.filterfalse
 
-                it = filter_fn(self.is_push_back, items.iteritems())
+                it = filter_fn(self.is_push_back, items.items())
 
                 for item, rules in it:
                     achieved = self._evaluate_rules(rules)
@@ -289,16 +272,16 @@ class BadgeCalc(object):
     def count_offline_badges(self):
         count = 0
         # Only iterate over badges
-        iter_badges = itertools.ifilter(lambda k: k[0] == 'badges',
-                                        self._calculated_badges.iteritems())
+        iter_badges = filter(lambda k: k[0] == 'badges',
+                                        self._calculated_badges.items())
         for category, subcats in iter_badges:
             # Only get the online badges
-            iter_subcats = itertools.ifilter(lambda k: k[0] != 'online',
-                                             subcats.iteritems())
+            iter_subcats = filter(lambda k: k[0] != 'online',
+                                             subcats.items())
             for subcat, items in iter_subcats:
                 # Count achieved
-                achieved_iter = itertools.ifilter(lambda k: k['achieved'],
-                                                  items.itervalues())
+                achieved_iter = filter(lambda k: k['achieved'],
+                                                  items.values())
                 count += sum(1 for b in achieved_iter)
         return count
 
@@ -340,9 +323,9 @@ def compare_badges_dict(old, new):
         return []
     changes = dict()
 
-    for category, subcats in new.iteritems():
-        for subcat, items in subcats.iteritems():
-            for item, rules in items.iteritems():
+    for category, subcats in new.items():
+        for subcat, items in subcats.items():
+            for item, rules in items.items():
                 try:
                     if old[category][subcat][item]['achieved'] is False and \
                        new[category][subcat][item]['achieved'] is True:
@@ -414,9 +397,9 @@ def save_app_state_with_dialog(app_name, data):
     new_items_str = ''
     badge_changes = compare_badges_dict(old_badges, new_badges)
     if badge_changes:
-        for category, subcats in badge_changes.iteritems():
-            for subcat, items in subcats.iteritems():
-                for item, rules in items.iteritems():
+        for category, subcats in badge_changes.items():
+            for subcat, items in subcats.items():
+                for item, rules in items.items():
                     new_items_str += ' {}:{}:{}'.format(category, subcat, item)
 
     # Check if XP has changed, if so play sound in the backgrond
@@ -438,8 +421,7 @@ def save_app_state_with_dialog(app_name, data):
         write_notifications(f1, notifications)
         write_notifications(f2, notifications)
 
-    cmd = '{bin_dir}/kano-sync --sync -s'.format(bin_dir=bin_dir)
-    run_bg(cmd)
+    # SparkOS progression is stored locally.
 
 
 def save_app_state_variable_with_dialog(app_name, variable, value):
@@ -539,7 +521,7 @@ def count_completed_challenges():
 
     completed_challenges = 0
 
-    for app, groups in allrules.iteritems():
+    for app, groups in allrules.items():
         appstate = load_app_state(app)
         try:
             completed_challenges += int(appstate['level'])
@@ -562,9 +544,9 @@ def count_badges():
         'environments': 0,
     }
 
-    for category, subcats in all_badges.iteritems():
-        for subcat, items in subcats.iteritems():
-            for item, rules in items.iteritems():
+    for category, subcats in all_badges.items():
+        for subcat, items in subcats.items():
+            for item, rules in items.items():
                 if rules['achieved']:
                     unlocked[category] += 1
                 else:
@@ -580,7 +562,7 @@ def count_stat(key):
 
     count = 0
 
-    for app, _ in allrules.iteritems():
+    for app, _ in allrules.items():
         appstate = load_app_state(app)
         try:
             count += int(appstate[key])

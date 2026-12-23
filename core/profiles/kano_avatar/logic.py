@@ -9,8 +9,7 @@ import random
 
 from kano_avatar.paths import (AVATAR_CONF_FILE,
                                AVATAR_SCRATCH, AVATAR_DEFAULT_LOC,
-                               AVATAR_DEFAULT_NAME, AVATAR_SELECTED_ITEMS,
-                               AVATAR_OVERWORLD, AVATAR_PONG)
+                               AVATAR_DEFAULT_NAME, AVATAR_SELECTED_ITEMS)
 from kano.logging import logger
 
 from kano_profile.profile import (set_avatar, set_environment,
@@ -322,7 +321,7 @@ class AvatarCreator(AvatarConfParser):
         :returns: A list of the selected items
         :rtype: list of strings
         """
-        ret = self._sel_obj.keys()
+        ret = list(self._sel_obj.keys())
         # if there is an env selected, append it to the list to be returned
         if self._sel_env:
             ret.append(self._sel_env.get_id())
@@ -335,7 +334,7 @@ class AvatarCreator(AvatarConfParser):
         :rtype: dict
         """
         ret = {cat: item.get_id()
-               for cat, item in self._sel_obj_per_cat.iteritems()}
+               for cat, item in self._sel_obj_per_cat.items()}
         ret[self.env_label] = self._sel_env.get_id()
         return ret
 
@@ -373,15 +372,8 @@ class AvatarCreator(AvatarConfParser):
             if not os.path.isdir(os.path.dirname(fname_actual)):
                 os.makedirs(os.path.dirname(fname_actual))
 
-        # save overworld avatar
-        if not os.path.isdir(os.path.dirname(AVATAR_OVERWORLD)):
-            os.makedirs(os.path.dirname(AVATAR_OVERWORLD))
-        self._sel_char.save_image_overworld(AVATAR_OVERWORLD)
-        # save pong avatar
-        if not os.path.isdir(os.path.dirname(AVATAR_PONG)):
-            os.makedirs(os.path.dirname(AVATAR_PONG))
-        self._sel_char.save_image_overworld(AVATAR_PONG)
-
+        # Previews must never change the saved game character. LÖVE launchers
+        # regenerate their sprite from the committed learner profile.
         if not self._sel_env:
             logger.error("Haven't selected environment, can't save character")
             return None
@@ -475,8 +467,6 @@ class AvatarCreator(AvatarConfParser):
             os.makedirs(direc)
 
         if not self._compare_existing_to_new(AVATAR_SELECTED_ITEMS):
-            self._write_char_log_file(AVATAR_SELECTED_ITEMS)
-
             rc = self.create_avatar(dn)
             if not rc:
                 logger.error(
@@ -489,6 +479,7 @@ class AvatarCreator(AvatarConfParser):
             if not rc:
                 logger.error("Encountered issue while creating aux assets")
                 return False
+            self._write_char_log_file(AVATAR_SELECTED_ITEMS)
         else:
             logger.info(
                 "Assets for avatar already exist, will skip creating them")
@@ -498,10 +489,15 @@ class AvatarCreator(AvatarConfParser):
             items_no_env.pop(self.env_label, None)
             # When saving a new character in the profile, ensure that
             # the right version is used to sync with the API
-            save_profile_variable('version', 2, skip_kdesk_refresh=True)
-            set_avatar(self._sel_char.get_id(), items_no_env, sync=False)
-            set_environment(self._sel_env.get_id(), sync=False)
-            sync_profile()
+            from sparkos_core.profiles import ProfileStore
+
+            store = ProfileStore()
+            store.initialize()
+            store.set_avatar(
+                self._sel_char.get_id(),
+                items_no_env,
+                self._sel_env.get_id(),
+            )
 
         return True
 
@@ -568,7 +564,7 @@ class AvatarCreator(AvatarConfParser):
                     if len(items_now) == len(items_ex):
                         aligned_count = 0
                         # Check if all category -> selection pairs match
-                        for key_ex, value_ex in items_ex.iteritems():
+                        for key_ex, value_ex in items_ex.items():
                             if items_now[key_ex] != value_ex:
                                 break
                             else:
@@ -670,7 +666,8 @@ def append_suffix_to_fname(filename, suffix):
     return fname + suffix + exten
 
 
-def get_avatar_conf(aux_files=[]):
+def get_avatar_conf(aux_files=None):
+    aux_files = list(aux_files) if aux_files is not None else []
     conf = None
 
     cm = ContentManager.from_local()
@@ -762,7 +759,7 @@ def is_valid_configuration(conf_struct):
          'categories',
          'characters')
     )
-    if set(conf_struct.iterkeys()).issubset(allowed_conf):
+    if set(conf_struct.keys()).issubset(allowed_conf):
         pass
     else:
         logger.error("Conf structure contains invalid objects")
@@ -777,7 +774,7 @@ def merge_conf_files(conf_base, conf_added):
             not is_valid_configuration(conf_added):
         return None
     else:
-        for cat in conf_added.iterkeys():
+        for cat in conf_added.keys():
             if cat in conf_base:
                 if type(conf_base[cat]) != type(conf_added[cat]):
                     logger.error(

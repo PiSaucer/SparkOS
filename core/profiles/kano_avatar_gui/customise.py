@@ -39,7 +39,8 @@ class CharacterWindow(Gtk.Window):
         self.show_all()
 
     def close_window(self, dummy_widget):
-        self.char_edit.save()
+        if not self.char_edit.save():
+            return
         self.destroy()
         GLib.idle_add(self.close_cb)
 

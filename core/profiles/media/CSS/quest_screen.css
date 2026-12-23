@@ -48,7 +48,8 @@
 }
 
 .quest_item_title {
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 19px;
     color: #111111;
 }
@@ -68,13 +69,15 @@
 }
 
 .quest_step_label {
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 15px;
     color: #ffffff;
 }
 
 .quest_info_title {
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 18px;
     color: #ffffff;
 }
@@ -101,7 +104,8 @@
 /******************************************/
 
 .reward_title {
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 18px;
     color: #111111;
 }
@@ -119,13 +123,15 @@
 
 .reward_hover_label {
     color: #ffffff;
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 15px;
 }
 
 /*******************************************/
 .section_title {
-    font-family: Bariol Bold;
+    font-family: Bariol;
+    font-weight: bold;
     font-size: 20px;
 }
 

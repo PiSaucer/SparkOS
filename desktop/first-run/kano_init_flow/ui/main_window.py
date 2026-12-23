@@ -11,7 +11,6 @@ from gi.repository import Gtk, GLib, GObject, Gdk
 from kano.gtk3.apply_styles import apply_common_to_screen
 from kano.logging import logger
 
-from kano_init_flow.controller import Controller
 from kano_init_flow.ui.css import apply_styling_to_screen
 from kano_init_flow.ui.scene import Scene
 from kano_init_flow.paths import common_css_path
@@ -24,7 +23,7 @@ class MainWindow(Gtk.Window):
 
     EMERGENCY_EXIT_CLICKS = 5
 
-    def __init__(self, start_from=None):
+    def __init__(self, start_from=None, controller=None):
         """
             :param start_from: Overrides the status and makes the init flow
                                start from this stage.
@@ -32,7 +31,10 @@ class MainWindow(Gtk.Window):
         """
 
         super(MainWindow, self).__init__()
-        self._ctl = Controller(self, start_from)
+        if controller is None:
+            from kano_init_flow.controller import Controller
+            controller = Controller
+        self._ctl = controller(self, start_from)
         self.connect("delete-event", Gtk.main_quit)
         self._child = None
 
@@ -132,8 +134,9 @@ class MainWindow(Gtk.Window):
                     del self._timeouts[idx]
                 return False
             GLib.idle_add(__wrapper2)
+            return False
 
-        GLib.timeout_add_seconds(event['delay'], __wrapper1)
+        GLib.timeout_add(max(0, int(event['delay'] * 1000)), __wrapper1)
         self._timeouts.append(t_id)
 
     def set_key_events_handlers(self, press=None, release=None):
@@ -154,13 +157,7 @@ class MainWindow(Gtk.Window):
 
     def _do_push(self, child):
         # Cleans up any pending scheduled events
-        for i, src in enumerate(self._timeouts):
-            del self._timeouts[i]
-            #print GLib.source_remove_by_funcs_user_data(src.source_funcs,
-            #                                            src.callback_data)
-            #src.destroy()
-            #if not src.is_destroyed():
-            #    GLib.source_remove(src.get_id())
+        self._timeouts.clear()
 
         if issubclass(child.__class__, Scene):
             for event in child.scheduled_events:

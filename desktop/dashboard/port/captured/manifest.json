@@ -156,6 +156,20 @@
       "patch": "patches/share/kano-qt-sdk/Kano/Share/qmldir.patch",
       "original_sha256": "8c50a00d11d186eba66d20420b589adb1aa18d94fedc8127cef8d00de18a5ebd",
       "ported_sha256": "6f4968f7e028b7edb1da7ec57596ade1f1ab5b326044dcf4c0898fc35e9b38a3"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/UserProgress/avatar.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/UserProgress/avatar.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/UserProgress/avatar.qml.patch",
+      "original_sha256": "6981117be04380629e48d7b102129b6c8993bdb00d680c3c718304eb00142d6c",
+      "ported_sha256": "e4e5bffde77af7abf09d9ee68553403cded8e4bc597e730aba711db775c28705"
+    },
+    {
+      "path": "share/kano-dashboard/KanoDashboard/Widgets/StoryMode/story_mode.qml",
+      "baseline": "usr/share/kano-dashboard/KanoDashboard/Widgets/StoryMode/story_mode.qml",
+      "patch": "patches/share/kano-dashboard/KanoDashboard/Widgets/StoryMode/story_mode.qml.patch",
+      "original_sha256": "bf37479699f54f13f983fc5096b8bb2a06f1cb5bedfd538920a2ceafe5e3cd7a",
+      "ported_sha256": "bb9067ea0ebbe139c2fc72be412f787cc1eb8dd144fc0b6c1c87d43799062de9"
     }
   ],
   "review_local_only": [

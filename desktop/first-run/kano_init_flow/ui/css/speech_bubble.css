@@ -4,7 +4,7 @@
     margin: 0px;
 }
 
-.speech-bubble GtkLabel {
+.speech-bubble label {
     /*font: Bariol 20px;*/
     font-weight: bold;
     color: #777;

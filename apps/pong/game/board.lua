@@ -52,7 +52,11 @@ function Board:load(tileset)
     -- User portrait
     -- load file from ~/.local/share/love/kanoPong
     local img
-    if love.filesystem.getInfo("res/images/avatar.png") then
+    local progress, ready = Utils.gameProfile()
+    if progress then
+        self.progress = g.newText(Utils.getFont("Thintel64"), progress)
+    end
+    if ready ~= false and love.filesystem.getInfo("res/images/avatar.png") then
         img = g.newImage("res/images/avatar.png")
     end
     local quad
@@ -111,6 +115,11 @@ function Board:draw()
     g.draw(self.user.image, self.user.quad, self.user.x, self.user.y,
            0, self.user.scale, self.user.scale)
     g.draw(self.userName.text, self.userName.x, self.userName.y)
+
+    if self.progress then
+        g.draw(self.progress, self.user.x - 10 - self.progress:getWidth() / 2,
+               self.user.y + 46, 0, 0.5, 0.5)
+    end
 
     -- score
     g.draw(self.score, self.scoreX, self.scoreY)

@@ -20,13 +20,14 @@ Options:
 
 import os
 import sys
-import docopt
+
 
 from gi import require_version
 require_version('Gtk', '3.0')
 
 from gi.repository import Gtk
 
+LOCALE_PATH = None
 if __name__ == '__main__' and __package__ is None:
     DIR_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
     if DIR_PATH != '/usr':
@@ -41,8 +42,9 @@ kano_i18n.init.install('kano-profile', LOCALE_PATH)
 from kano_profile_gui.character_screens import CharacterDisplay
 from kano_profile_gui.badge_screen import BadgeScreen
 from kano_profile_gui.QuestList import QuestList
+from kano_profile_gui.account import AccountScreen
 from kano_profile_gui.paths import media_dir
-# from kano_profile_gui import projects
+from kano_profile_gui import projects
 
 from kano.gtk3.apply_styles import (
     apply_colours_to_screen, apply_styling_to_screen
@@ -69,7 +71,7 @@ class MainWindow(ApplicationWindow):
         self.connect('delete-event', Gtk.main_quit)
 
         # Initialise the character creator
-        self.char_creator = CharacterCreator(randomise=True)
+        self.char_creator = CharacterCreator(randomise=True, no_sync=True)
         self._vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.set_main_widget(self._vbox)
 
@@ -93,8 +95,7 @@ class MainWindow(ApplicationWindow):
         self._vbox.pack_start(self._menu_bar, False, False, 0)
         self._vbox.pack_start(self._main_content, False, False, 0)
 
-        # we are ready to display the gui, hence kill the splash
-        os.system('/usr/bin/kano-stop-splash')
+        self._menu_bar.set_selected(start_screen or MenuBar.CHARACTER_STR)
 
         # init home screen
         self.go_to_category(self._menu_bar.home_button, start_screen)
@@ -133,6 +134,8 @@ class MainWindow(ApplicationWindow):
 
         refs = {
             MenuBar.CHARACTER_STR: CharacterDisplay,
+            MenuBar.ACCOUNT_STR: AccountScreen,
+            MenuBar.PROJECTS_STR: projects.activate,
             MenuBar.BADGES_STR: BadgeScreen,
             MenuBar.QUESTS_STR: QuestList,
         }
@@ -149,17 +152,12 @@ class MainWindow(ApplicationWindow):
         self.empty_main_content()
         self.empty_bottom_bar()
 
-        if page == MenuBar.QUESTS_STR:
+        if page in (MenuBar.QUESTS_STR, MenuBar.ACCOUNT_STR, MenuBar.PROJECTS_STR):
             self.remove_bottom_bar()
         else:
             self.add_bottom_bar()
 
         module(self)
-        # This is because of old code.
-        # if page == "SAVES":
-        #    module.activate(self)
-        # else:
-        #    module(self)
 
     @property
     def menu_bar(self):
@@ -167,6 +165,7 @@ class MainWindow(ApplicationWindow):
 
 if __name__ == '__main__':
 
+    import docopt
     args = docopt.docopt(__doc__)
 
     try:

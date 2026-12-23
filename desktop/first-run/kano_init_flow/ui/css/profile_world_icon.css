@@ -1,10 +1,10 @@
 
 .heading_desktop_label {
-    font: Bariol bold 14px;
+    font: bold 14px Bariol;
     color: #111111;
 }
 
 .subheading_desktop_label {
-    font: Bariol bold 11px;
+    font: bold 11px Bariol;
     color: #555555;
 }

@@ -24,12 +24,18 @@ from backend.commands import (
 
 
 class Process(QObject):
+    profile_changed = pyqtSignal()
     finished = pyqtSignal()
     started = pyqtSignal()
     runningChanged = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
+
+        self._active_app = None
+
+        from backend.context import refresh_learner_profile
+        self.profile_changed.connect(refresh_learner_profile)
 
         self._process = QProcess(self)
 
@@ -55,6 +61,11 @@ class Process(QObject):
 
     def _finished(self, code, status):
         print(f"[Process] Exit code: {code}", flush=True)
+        if self._active_app and code == 0:
+            print("[Process] Refreshing learner profile", flush=True)
+            self.profile_changed.emit()
+
+        self._active_app = None
         self.finished.emit()
 
     def _error(self, error):
@@ -95,6 +106,7 @@ class Process(QObject):
 
         args = args or []
         name = normalize(program, args)
+        self._active_app = name
 
         if name in POWER_ACTIONS:
             execute_power_action(name)
@@ -141,6 +153,9 @@ class Process(QObject):
                 env.value("PYTHONPATH"),
             ])),
         )
+
+        if name == "kano-profile":
+            env.insert("GDK_BACKEND", "wayland")
 
         self._process.setProcessEnvironment(env)
 

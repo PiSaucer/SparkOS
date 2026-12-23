@@ -69,7 +69,6 @@ PENDING = {
     "pixel-kit": "Pixel Kit",
     "motion-kit": "Motion Kit",
     "powerup": "Make Light",
-    "kano-profile": "Profile editor",
     "kano-world": "Offline community gallery",
     "updater": "SparkOS updater",
     "adventure": "Adventure",
@@ -126,6 +125,13 @@ def normalize(program, args):
 
 def resolve(program, args):
     name = normalize(program, args)
+
+    if name == "kano-profile":
+        return [
+            "/usr/bin/python3",
+            str(SPARKOS / "scripts/run-profile.py"),
+            "--profile",
+        ], SPARKOS
 
     if name == "story-mode":
         return [

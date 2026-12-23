@@ -45,7 +45,7 @@ class BadgeItem(Gtk.Button):
         self.get_style_context().add_class('badge_item')
         self.background_color = unicodedata.normalize(
             'NFKD', '#' + background_color
-        ).encode('ascii', 'ignore')
+        )
 
         self.locked_background_color = '#e7e7e7'
 
@@ -142,7 +142,7 @@ class BadgeItem(Gtk.Button):
 
         style_provider = Gtk.CssProvider()
         css = ".badge_background {background: %s}" % background_color
-        style_provider.load_from_data(css)
+        style_provider.load_from_data(css.encode())
 
         style_context = self.get_style_context()
         style_context.add_class('badge_background')

@@ -6,7 +6,14 @@ from PyQt5.QtCore import (
 )
 
 SPARKOS = Path(__import__("os").environ.get("SPARKOS_ROOT", str(Path.home() / "Projects/SparkOS")))
-sys.path.insert(0, str(SPARKOS / "src"))
+sys.path[:0] = [str(SPARKOS / path) for path in (
+    "compatibility/learner", "src", "core/profiles", "core/toolset"
+)]
+
+from kano_i18n.init import install
+install("kano-profile")
+from kano_profile import badges
+from sparkos_core.accounts import identity
 
 from sparkos_core.profiles import ProfileStore
 
@@ -106,30 +113,57 @@ class KanoProfile(QObject):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.store = ProfileStore()
-        self.store.initialize()
+        self.store.set_identity(*identity())
 
     @pyqtSlot(result=int)
     def calculate_xp(self):
-        return 0
+        return badges.calculate_xp()
 
     @pyqtSlot(result=int)
     def calculate_kano_level(self):
-        return 1
+        return badges.calculate_kano_level()[0]
 
-    @pyqtSlot(result=int)
+    @pyqtSlot(result=float)
     def get_progress_to_next_level(self):
-        return 0
+        return badges.calculate_kano_level()[1]
 
     @pyqtSlot(result=int)
     def get_xp_to_next_level(self):
-        return 100
+        _, current, target = badges.calculate_min_current_max_xp()
+        return 0 if target == float("inf") else target - current
 
     @pyqtSlot(result=int)
     def get_story_progress(self):
-        return 0
+        try:
+            value = self.store.get("kano-overworld", "discovered")
+        except (OSError, ValueError):
+            return 0
+        return value if type(value) is int and 0 <= value <= 100 else 0
+
+    @pyqtSlot(result=str)
+    def story_preview(self):
+        import os
+        data = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
+        path = Path(data) / "love/kanoOverworld/lastPosition.png"
+        try:
+            return f"{path.as_uri()}?v={path.stat().st_mtime_ns}"
+        except (OSError, ValueError):
+            return ""
 
     @pyqtSlot(result=str)
     def get_avatar_circ_image_path(self):
+        from pathlib import Path
+
+        avatar = (
+            Path.home()
+            / ".character-content"
+            / "character_circ_ring.png"
+        )
+
+        if avatar.is_file():
+            revision = avatar.stat().st_mtime_ns
+            return f"{avatar.as_uri()}?v={revision}"
+
         return ""
 
     @pyqtSlot(str)
@@ -149,7 +183,7 @@ class KanoWorld(QObject):
 
     @pyqtSlot(result=str)
     def get_username(self):
-        return self.profile.store.local_username()
+        return identity()[1]
 
     @pyqtSlot(result=bool)
     def is_registered(self):
@@ -184,7 +218,17 @@ class KanoAudio(QObject):
 from backend.networking import KanoNetworking
 
 
+_dashboard_app_state = None
+
+
+def refresh_learner_profile():
+    if _dashboard_app_state is not None:
+        print("[Context] Refreshing dashboard profile", flush=True)
+        _dashboard_app_state.refresh.emit()
+
+
 def install_context(engine):
+    global _dashboard_app_state
     context = engine.rootContext()
 
     profile = KanoProfile(engine)
@@ -196,6 +240,8 @@ def install_context(engine):
         "kano_audio": KanoAudio(engine),
         "kano_networking": KanoNetworking(engine),
     }
+
+    _dashboard_app_state = objects["app_state"]
 
     for name, obj in objects.items():
         context.setContextProperty(name, obj)

@@ -42,11 +42,11 @@ def requests_get_json(url, params=None):
 
 
 def debug_requests():
-    import httplib
+    import http.client as httplib
 
     old_send = httplib.HTTPConnection.send
 
     def new_send(self, data):
-        print data
+        print(data)
         return old_send(self, data)
     httplib.HTTPConnection.send = new_send

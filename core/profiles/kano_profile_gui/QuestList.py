@@ -38,8 +38,37 @@ class QuestList(Gtk.EventBox):
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.add(vbox)
 
+        active_quests = self.win.quests.list_active_quests()
+        if not active_quests:
+            empty_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            empty_box.set_valign(Gtk.Align.CENTER)
+            empty_box.set_halign(Gtk.Align.CENTER)
+            empty_box.set_margin_top(60)
+            empty_box.set_margin_bottom(60)
+
+            scroll_path = os.path.join(image_dir, "quests/scroll.svg")
+            if os.path.exists(scroll_path):
+                pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(scroll_path, 220, -1)
+                empty_box.pack_start(Gtk.Image.new_from_pixbuf(pixbuf), False, False, 0)
+
+            heading = Gtk.Label(label="No active quests right now")
+            heading.get_style_context().add_class('quest_item_title')
+            empty_box.pack_start(heading, False, False, 0)
+
+            desc = Gtk.Label(
+                label="Complete challenges in Story Mode, Make Pong, and other offline apps\n"
+                      "to earn XP and unlock badges."
+            )
+            desc.set_justify(Gtk.Justification.CENTER)
+            desc.get_style_context().add_class('quest_item_rewards')
+            empty_box.pack_start(desc, False, False, 0)
+
+            vbox.pack_start(empty_box, True, True, 0)
+            self.show_all()
+            return
+
         # Calculate the quests that are available.
-        for quest in self.win.quests.list_active_quests():
+        for quest in active_quests:
             quest_item = QuestListItem(win=self.win, quest_info=quest)
             vbox.pack_start(quest_item, False, False, 10)
             quest_item.connect('reward_claimed', self.repack_quests)

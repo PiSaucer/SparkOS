@@ -327,7 +327,7 @@ class Scene(object):
 
     def _handle_key_event(self, event, cb_seq):
         if hasattr(event, 'keyval'):
-            for key, cbs in self._keys.iteritems():
+            for key, cbs in self._keys.items():
                 if event.keyval == key:
                     # call all the callbacks in the sequence
                     for n in cb_seq:

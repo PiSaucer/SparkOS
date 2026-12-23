@@ -74,7 +74,7 @@ def normalise_level(level):
         return "none"
 
     level = level.lower()
-    for l in LEVELS.iterkeys():
+    for l in LEVELS.keys():
         if level == l[0:len(level)]:
             return l
 
@@ -178,7 +178,7 @@ class Logger:
                     # argv is likely not accessible, use default value
                     self.set_app_name('unknown-app')
 
-            lines = msg.encode('utf8') if type(msg) == unicode else msg
+            lines = msg.decode('utf8', errors='replace') if isinstance(msg, bytes) else str(msg)
             lines = lines.strip().split("\n")
 
             log = {}
@@ -191,7 +191,7 @@ class Logger:
             if 'exception' in kwargs:
                 import traceback
                 tbk = traceback.format_exc()
-                log['exception'] = unicode(kwargs['exception']).encode('utf8')
+                log['exception'] = str(kwargs['exception'])
                 log['traceback'] = tbk
 
             for line in lines:
@@ -292,7 +292,7 @@ def _set_conf_var(var, value):
     if conf is None:
         conf = {}
 
-    conf[var] = normalise_level(unicode(value))
+    conf[var] = normalise_level(str(value))
 
     with open(CONF_FILE, "w") as f:
         f.write(yaml.dump(conf, default_flow_style=False))
@@ -315,7 +315,7 @@ def read_logs(app=None):
     for d in _get_log_dirs():
         if os.path.isdir(d):
             for log in os.listdir(d):
-                if app is None or re.match("^{}\.log".format(app), log):  # noqa
+                if app is None or re.match(r"^{}\.log".format(app), log):  # noqa
                     log_path = os.path.join(d, log)
                     with open(log_path, "r") as f:
                         data[log_path] = []
@@ -337,7 +337,7 @@ def cleanup(app=None, line_limit=TAIL_LENGTH):
     for d in dirs:
         if os.path.isdir(d):
             for log in os.listdir(d):
-                if app is None or re.match("^{}\.log".format(app), log):  # noqa
+                if app is None or re.match(r"^{}\.log".format(app), log):  # noqa
                     log_path = os.path.join(d, log)
                     try:
                         __tail_log_file(log_path, line_limit)
