@@ -1,0 +1,11 @@
+--- a/kano-blocks/src/project-base.js
++++ b/kano-blocks/src/project-base.js
+@@ -296,6 +296,8 @@
+  * Caching of blocks means this must be different to Minecraft
+  */
+ ProjectBase.prototype.changeLastUnlocked = function(newLevel) {
++    console.log("[SparkOS] Unlocking challenge:", newLevel);
++
+     var self = this;
+     this.level = newLevel;
+ 

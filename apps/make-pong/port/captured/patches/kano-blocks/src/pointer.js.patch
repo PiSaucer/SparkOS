@@ -1,0 +1,14 @@
+--- a/kano-blocks/src/pointer.js
++++ b/kano-blocks/src/pointer.js
+@@ -502,6 +502,11 @@
+             selected = Utilities.getBlockFromId(self.getStep().selected_id.last()),
+             conns;
+ 
++        // SparkOS: The tutorial target may not exist yet.
++        if (!selected) {
++            return -1;
++        }
++
+         switch (str) {
+         case '':
+             var size = selected.svg_.svgGroup_.getBBox(),

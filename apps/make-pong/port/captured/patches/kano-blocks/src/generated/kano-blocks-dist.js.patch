@@ -1,0 +1,84 @@
+--- a/kano-blocks/src/generated/kano-blocks-dist.js
++++ b/kano-blocks/src/generated/kano-blocks-dist.js
+@@ -3555,8 +3555,19 @@
+     };
+ 
+     // Save to profile.
+-    backend.call('update_stats', getBlocksAdded(),
+-                 getMakes(), getCodeLinesAddCount(code));
++    // SparkOS: Wait for the asynchronous statistics response.
++    var blocksAdded = getBlocksAdded();
++    var makes = getMakes();
++
++    if (!code) {
++        backend.call('update_stats', blocksAdded, makes, 0);
++    } else {
++        backend.call('count_new_lines_of_code', code,
++            function(newLineCount) {
++                backend.call('update_stats',
++                    blocksAdded, makes, Number(newLineCount) || 0);
++            });
++    }
+ };
+ 
+ })();
+@@ -5031,6 +5042,11 @@
+             selected = Utilities.getBlockFromId(self.getStep().selected_id.last()),
+             conns;
+ 
++        // SparkOS: The tutorial target may not exist yet.
++        if (!selected) {
++            return -1;
++        }
++
+         switch (str) {
+         case '':
+             var size = selected.svg_.svgGroup_.getBBox(),
+@@ -5369,9 +5385,35 @@
+ 
+     if (xmlFile.indexOf('.xml') !== -1) {
+         // This is a filepath.
+-        backend.call('readFile', xmlFile, function(xmlString) {
+-            data = xmlString;
+-        });
++        // SparkOS: Load bundled tutorial XML synchronously.
++        var request = new XMLHttpRequest();
++        var resource = new URL(
++            '../../' + xmlFile,
++            document.baseURI
++        );
++
++        request.open('GET', resource.href, false);
++        request.send(null);
++
++        if (request.status !== 0 && request.status !== 200) {
++            throw new Error(
++                'Failed to load tutorial: ' + resource.href
++            );
++        }
++
++        data = request.responseText;
++
++        if (!data) {
++            throw new Error(
++                'Empty tutorial XML: ' + resource.href
++            );
++        }
++
++        console.log(
++            '[SparkOS] Tutorial loaded:',
++            resource.href,
++            data.length
++        );
+     } else {
+         // This is pure XML.
+         data = xmlFile;
+@@ -6646,6 +6688,8 @@
+  * Caching of blocks means this must be different to Minecraft
+  */
+ ProjectBase.prototype.changeLastUnlocked = function(newLevel) {
++    console.log("[SparkOS] Unlocking challenge:", newLevel);
++
+     var self = this;
+     this.level = newLevel;
+ 

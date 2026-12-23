@@ -1,0 +1,60 @@
+{
+  "source": "Existing developer Make Pong port on Raspberry Pi OS",
+  "baseline": "Locally extracted Kano OS Jessie filesystem",
+  "glue": [
+    "preview.py",
+    "spark_backend.py",
+    "spark_transport.py"
+  ],
+  "patches": [
+    {
+      "path": "kano-blocks/src/generated/kano-blocks-dist.js",
+      "patch": "patches/kano-blocks/src/generated/kano-blocks-dist.js.patch",
+      "original_sha256": "5e05d8423af302ebe9c9d5a19c5ca96ec9362aa0bc52d455078b39a46a964beb",
+      "ported_sha256": "6816fb0f9ae20664d13589d21e1e3ce01288cca908b3ac4e0436719517918c12"
+    },
+    {
+      "path": "kano-blocks/src/pointer.js",
+      "patch": "patches/kano-blocks/src/pointer.js.patch",
+      "original_sha256": "22d828e2fde8f4d73d4d84b283962538c16ccc3c2e4bed376158601c6fe0488a",
+      "ported_sha256": "2a10ec0b44d439c51a0b7b0c1af81ff074d426bafe7d3745e405b2941702eda4"
+    },
+    {
+      "path": "kano-blocks/src/project-base.js",
+      "patch": "patches/kano-blocks/src/project-base.js.patch",
+      "original_sha256": "6c5227ee36ac716a740243ba753d6c5b9d5027b1b6241f45512435550507326e",
+      "ported_sha256": "378f60fdba7c5c5701ad6496e723065df964ef6be3863cb7c3f80cee66419305"
+    },
+    {
+      "path": "kano-blocks/src/stats.js",
+      "patch": "patches/kano-blocks/src/stats.js.patch",
+      "original_sha256": "6798721a9be836ef32f7ba9fac9e6e5348e6b1a9777bc7707e5e92fd05c4549e",
+      "ported_sha256": "8bdbd1d54e079f4ea4ac719d0a8c7d8ac5c71bb5b4685008ef3dc1e12167ee9f"
+    },
+    {
+      "path": "kano-blocks/src/tooltip.js",
+      "patch": "patches/kano-blocks/src/tooltip.js.patch",
+      "original_sha256": "63cc168199e9ad72338a909d8ad639a02efcac1939e989cf45f60d55763bb65b",
+      "ported_sha256": "cbe7823fd5a8874327be33d7226fc80542dee2197180ec287c9b54cd873959c9"
+    },
+    {
+      "path": "kano-toolset/js/backend-api.js",
+      "patch": "patches/kano-toolset/js/backend-api.js.patch",
+      "original_sha256": "6bd0e8e22297a2b447f5724ea45c80fe4091fcffa96e31210b1bb114a9d08513",
+      "ported_sha256": "5f827b702f4c9b95b0d994365e7cd608795edc7e4c1c7f56943670500c0a4cd2"
+    },
+    {
+      "path": "make-pong/pong/index.html",
+      "patch": "patches/make-pong/pong/index.html.patch",
+      "original_sha256": "6bff6a650afc36df29f14fb93db5bf2c8b0b296187589da11aae76e35d0f7eeb",
+      "ported_sha256": "5b5e89b14937649729cc5c3dfd0e7d21c96dea6e150ed0f06107e2ffb33887b0"
+    },
+    {
+      "path": "make-pong/pong/src/code.js",
+      "patch": "patches/make-pong/pong/src/code.js.patch",
+      "original_sha256": "ab4d5fd48dd2be60e864fb262f326d934a9318e1ba5ad443e7e41a4a4f83d9d0",
+      "ported_sha256": "07b6145637c344ac8ac4f873be6b58f37e2f5ae672663a3f965d1d95b409c445"
+    }
+  ],
+  "local_only_modified_files": []
+}
