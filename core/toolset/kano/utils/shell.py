@@ -93,9 +93,9 @@ def run_term_on_error(cmd, localised=False):
 def run_print_output_error(cmd, localised=False):
     o, e, rc = run_cmd(cmd, localised)
     if o or e:
-        print '\ncommand: {}'.format(cmd)
+        print('\ncommand: {}'.format(cmd))
     if o:
-        print 'output:\n{}'.format(o.strip())
+        print('output:\n{}'.format(o.strip()))
     if e:
-        print '\nerror:\n{}'.format(e.strip())
+        print('\nerror:\n{}'.format(e.strip()))
     return o, e, rc

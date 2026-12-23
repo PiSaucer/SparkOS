@@ -1,0 +1,30 @@
+--- share/kano-dashboard/KanoDashboard/Widgets/StoryMode/story_mode.qml
++++ share/kano-dashboard/KanoDashboard/Widgets/StoryMode/story_mode.qml
+@@ -17,7 +17,7 @@
+ 
+ Templates.ContentWidget {
+     color: 'transparent'
+-    title.text: qsTr('Story Mode')
++    title.text: qsTr('Story Mode') + (progress ? '  ' + progress + '%' : '')
+     title.z: 1
+     description: qsTr('Let\'s go back to Story Mode,<br>click here.')
+     anchors.margins: 0
+@@ -25,10 +25,17 @@
+ 
+     property int progress: kano_profile.get_story_progress()
+     property int total_progress: 100
++    function refreshStory() {
++        progress = kano_profile.get_story_progress()
++        screenshot.source = kano_profile.story_preview() || screenshot.default_source
++    }
++    Component.onCompleted: {
++        app_state.refresh.connect(refreshStory)
++        refreshStory()
++    }
+ 
+     Templates.ImageWidget {
+         id: screenshot
+-        source: home_dir + '/.local/share/love/kanoOverworld/lastPosition.png'
+         default_source: '../StoryMode/story.png'
+ 
+         anchors.top: parent.title.bottom

@@ -12,7 +12,7 @@
 import os
 from gi.repository import Gtk, GObject
 from kano.gtk3.cursor import attach_cursor_events
-from kano_world.functions import get_mixed_username
+from sparkos_core.accounts import identity
 from kano_profile.badges import calculate_kano_level
 from kano_profile_gui.components.icons import get_ui_icon
 
@@ -25,6 +25,8 @@ class MenuBar(Gtk.EventBox):
         'menu-button-clicked': (GObject.SIGNAL_RUN_FIRST, None, (str,))
     }
 
+    ACCOUNT_STR = "ACCOUNT"
+    PROJECTS_STR = "PROJECTS"
     BADGES_STR = N_("BADGES")
     CHARACTER_STR = N_("CHARACTER")
     QUESTS_STR = N_("QUESTS")
@@ -49,7 +51,7 @@ class MenuBar(Gtk.EventBox):
         # Home button
         self.home_button = HomeButton()
         self.home_button.connect('clicked', self.emit_home_signal)
-        self.home_button.connect('clicked', self.set_selected_wrapper, _("CHARACTER"))
+        self.home_button.connect('clicked', self.set_selected_wrapper, MenuBar.CHARACTER_STR)
         hbox.pack_start(self.home_button, False, False, 0)
 
         close_button = self._create_cross_button()
@@ -57,9 +59,12 @@ class MenuBar(Gtk.EventBox):
         close_button.connect('clicked', self.close_window)
 
         name_array = [
+            MenuBar.ACCOUNT_STR,
+            MenuBar.PROJECTS_STR,
+            MenuBar.QUESTS_STR,
             MenuBar.BADGES_STR,
             MenuBar.CHARACTER_STR
-        ] # TODO: add MenuBar.QUESTS_STR to enable
+        ]
         for name in name_array:
             button = MenuButton(_(name), self._quests)
             button.connect('clicked', self.emit_menu_signal, name)
@@ -106,7 +111,7 @@ class MenuBar(Gtk.EventBox):
         self.emit('menu-button-clicked', name)
 
     def emit_home_signal(self, widget):
-        self.emit('home-button-clicked', _("CHARACTER"))
+        self.emit('home-button-clicked', MenuBar.CHARACTER_STR)
 
     def get_selected_button(self):
         return self.selected
@@ -117,7 +122,7 @@ class MenuBar(Gtk.EventBox):
     def set_selected(self, name):
         self.selected = name
 
-        for button_id, id_dict in self.buttons.iteritems():
+        for button_id, id_dict in self.buttons.items():
             button = self.buttons[button_id]['button']
             button.selected = False
             button.remove_selected_style()
@@ -148,7 +153,7 @@ class MenuBar(Gtk.EventBox):
         """ Keep all the buttons whose sensitivity we want to control here
         """
         self.home_button.set_sensitive(sensitivity_value)
-        for button in self.buttons.itervalues():
+        for button in self.buttons.values():
             button['button'].set_sensitive(sensitivity_value)
 
 
@@ -159,14 +164,12 @@ class HomeButton(Gtk.Button):
         attach_cursor_events(self)
         self.get_style_context().add_class('home_button')
 
-        # Get the username or kano world name
-        # Get username here
-        username = get_mixed_username()
+        username = identity()[1]
         if len(username) > 12:
             username = username[:12] + u'\N{HORIZONTAL ELLIPSIS}'
 
         # Info about the different settings
-        title_label = Gtk.Label(username, xalign=0)
+        self.title_label = title_label = Gtk.Label(username, xalign=0)
         title_label.get_style_context().add_class('home_button_name')
 
         level, dummy, dummy = calculate_kano_level()
@@ -265,7 +268,10 @@ class MenuButton(Gtk.Button):
                 self.kdesk_num_path,
                 "{}.png".format(num)
             )
-            self.notification_img.set_from_file(num_path)
+            if os.path.exists(num_path):
+                self.notification_img.set_from_file(num_path)
+            else:
+                self.notification_img.clear()
             return True
         else:
             self.notification_img.clear()

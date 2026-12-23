@@ -23,8 +23,6 @@ from kano.gtk3.buttons import KanoButton
 from kano.gtk3.cursor import attach_cursor_events
 from kano.logging import logger
 from kano.gtk3.apply_styles import apply_styling_to_screen
-from kano_world.functions import is_registered
-from kano_settings.system.wallpaper import get_current_wallpapers
 
 
 class Desktop(Stage):
@@ -48,7 +46,11 @@ class Desktop(Stage):
         self._char_window_launched = False
         self._login_launched = False
 
-        self._wallpapers = get_current_wallpapers()
+        self._wallpapers = {
+            '4-3': self.media_path(os.path.join('wallpapers', 'clouds-4-3.png')),
+            '16-9': self.media_path(os.path.join('wallpapers', 'clouds-16-9.png')),
+        }
+        self._toolbar_icons = {}
 
     def first_scene(self):
         s = self._setup_first_scene()
@@ -122,7 +124,11 @@ class Desktop(Stage):
             # This doesn't have to be in separate thread since this window
             # doesn't change size, so it doesn't matter whether the GUI behind it
             # updates
-            CharacterWindow(self.second_scene, self.css_path("style.css"))
+            CharacterWindow(
+                self.third_scene,
+                self.css_path("style.css"),
+                save_on_close=not getattr(self._ctl, 'read_only', False),
+            )
             self._ctl.main_window.get_window().set_cursor(None)
 
     def _setup_second_scene(self):
@@ -130,14 +136,13 @@ class Desktop(Stage):
         scene.set_background(self._wallpapers['4-3'], self._wallpapers['16-9'])
 
         self._add_profile_icon(self._second_scene)
-        self._add_world_icon(scene, self._launch_login,
-                             offline=(not is_registered()))
+        self._add_world_icon(scene, self._launch_login, offline=True)
 
         scene.add_widget(
             SpeechBubble(
-                text="This is Kano World, where\n"
-                     "you can code with cool people,\n"
-                     "and get new apps.\n"
+                text="This was Kano World.\n"
+                     "In SparkOS everything works\n"
+                     "offline on your Raspberry Pi.\n"
                      "Click to continue.",
                 source=SpeechBubble.TOP,
                 source_align=1.0
@@ -172,12 +177,6 @@ class Desktop(Stage):
                 "position": [19, 100],
                 "source_align": 0.5
             },
-            "profile": {
-                "text": "Here's where you can\n" +
-                        "sync your online Profile.",
-                "position": [38, 100],
-                "source_align": 0.5
-            },
             "wifi": {
                 "text": "You can change Internet\n" +
                         "settings here.",
@@ -210,7 +209,6 @@ class Desktop(Stage):
         scene.set_background(self._wallpapers['4-3'], self._wallpapers['16-9'])
 
         self._add_profile_icon(scene)
-        self._add_world_icon(scene, offline=(not is_registered()))
 
         # Pack the speechbubble into a fixed so it the same distance from
         # toolbar for all resolutions
@@ -246,7 +244,6 @@ class Desktop(Stage):
 
         # Pass the callback of what we want to launch in the profile icon
         self._add_profile_icon(scene)
-        self._add_world_icon(scene, offline=(not is_registered()))
         self._add_taskbar(scene)
 
         # Go through all the desktop icons and add them to the desktop
@@ -255,26 +252,24 @@ class Desktop(Stage):
 
         # All icons are in /usr/share/icons/Kano/88x88/apps
         # or /usr/share/kano-desktop/icons
-        parent_dir = "/usr/share/kano-desktop/icons"
-        parent_dir_2 = "/usr/share/icons/Kano/88x88/apps"
+        apps_dir = os.path.join(os.path.dirname(__file__), "media", "apps")
 
         self._apps_next_button_shown = False
 
         # Order the icons needed
         icon_info = [
-            ("snake", os.path.join(parent_dir, "snake.png")),
-            ("pong", os.path.join(parent_dir, "pong.png")),
-            ("minecraft", os.path.join(parent_dir, "make-minecraft.png")),
-            ("music", os.path.join(parent_dir, "sonicpi.png")),
-            ("internet", os.path.join(parent_dir, "internet-desktop.png")),
-            ("apps", os.path.join(parent_dir, "apps.png")),
-            ("home", os.path.join(parent_dir, "kano-homefolder.png")),
-            ("art", os.path.join(parent_dir_2, "kano-draw.png")),
-            ("terminal-quest", os.path.join(parent_dir_2, "linux-story.png")),
-            ("make-light", os.path.join(parent_dir, "make-light.png")),
-            ("scratch", os.path.join(parent_dir, "scratch.png")),
-            ("video", os.path.join(parent_dir_2, "video.png"))
-            #("plus", os.path.join(parent_dir, "plus-icon.png"))
+            ("snake", os.path.join(apps_dir, "snake.png")),
+            ("pong", os.path.join(apps_dir, "pong.png")),
+            ("minecraft", os.path.join(apps_dir, "make-minecraft.png")),
+            ("music", os.path.join(apps_dir, "sonicpi.png")),
+            ("internet", os.path.join(apps_dir, "internet-desktop.png")),
+            ("apps", os.path.join(apps_dir, "apps.png")),
+            ("home", os.path.join(apps_dir, "kano-homefolder.png")),
+            ("art", os.path.join(apps_dir, "kano-draw.png")),
+            ("terminal-quest", os.path.join(apps_dir, "linux-story.png")),
+            ("make-light", os.path.join(apps_dir, "make-light.png")),
+            ("scratch", os.path.join(apps_dir, "scratch.png")),
+            ("video", os.path.join(apps_dir, "video.png"))
         ]
 
         self._desktop_icons = {
@@ -398,8 +393,7 @@ class Desktop(Stage):
             SpeechBubble(
                 text='These are your Apps!\n' +
                      'You can make games, songs,\n' +
-                     'artworks and more,\n' +
-                     'then share them to World.',
+                     'artworks and more!',
                 source=SpeechBubble.BOTTOM
             ),
             300, 100
@@ -452,8 +446,8 @@ class Desktop(Stage):
                 name="app_speechbubble",
             )
 
-        for icon in self._desktop_icons.itervalues():
-            if not icon.has_key('opened') or not icon['opened']:
+        for icon in self._desktop_icons.values():
+            if not icon.get('opened'):
                 return True
 
         if not self._apps_next_button_shown:
@@ -541,16 +535,16 @@ class Desktop(Stage):
             Placement(1, 1, 0)
         )
 
-        start_menu = Gtk.Image.new_from_file("/usr/share/kano-desktop/images/startmenu.png")
+        taskbar_dir = os.path.join(os.path.dirname(__file__), "media", "taskbar")
+        start_menu = Gtk.Image.new_from_file(os.path.join(taskbar_dir, "startmenu.png"))
 
         icon_info = [
-            ("audio", "/usr/share/icons/Kano/44x44/status/audio-volume-high.png"),
-            ("settings", "/usr/share/kano-settings/settings-widget.png"),
-            ("updater", "/usr/share/kano-updater/images/widget-no-updates.png"),
-            ("wifi", "/usr/share/kano-settings/icon/widget-wifi.png"),
-            ("profile", "/usr/share/kano-profile/icon/profile-login-widget.png"),
-            ("help", "/usr/share/kano-feedback/media/icons/feedback-widget.png"),
-            ("home", "/usr/share/kano-widgets/icons/home-widget.png")
+            ("audio", os.path.join(taskbar_dir, "audio-volume-high.png")),
+            ("settings", os.path.join(taskbar_dir, "settings-widget.png")),
+            ("updater", os.path.join(taskbar_dir, "widget-no-updates.png")),
+            ("wifi", os.path.join(taskbar_dir, "widget-wifi.png")),
+            ("help", os.path.join(taskbar_dir, "feedback-widget.png")),
+            ("home", os.path.join(taskbar_dir, "home-widget.png"))
         ]
 
         # Black box to show "how hard" the processor is working
@@ -571,13 +565,17 @@ class Desktop(Stage):
         for info in icon_info:
             (name, f) = info
             button = Gtk.Button()
-            self._toolbar_icons[name]['icon'] = Gtk.Image.new_from_file(f)
+            icon_widget = Gtk.Image.new_from_file(f)
+            if name in self._toolbar_icons:
+                self._toolbar_icons[name]['icon'] = icon_widget
             # Don't desaturate without callbacks
             if attach_callbacks:
-                self._toolbar_icons[name]['bwicon'] = desaturate_image(Gtk.Image.new_from_file(f))
-                button.set_image(self._toolbar_icons[name]['bwicon'])
+                bw_icon = desaturate_image(Gtk.Image.new_from_file(f))
+                if name in self._toolbar_icons:
+                    self._toolbar_icons[name]['bwicon'] = bw_icon
+                button.set_image(bw_icon)
             else:
-                button.set_image(self._toolbar_icons[name]['icon'])
+                button.set_image(icon_widget)
             button.get_style_context().add_class("taskbar_button")
 
             # Only attach the callbacks for certain scene
@@ -595,22 +593,11 @@ class Desktop(Stage):
         return taskbar
 
     def _launch_login(self):
-
-        # Only launch this once
+        # Only advance once; Kano World login is discontinued in offline SparkOS.
         if not self._login_launched:
             self._login_launched = True
-
             self._second_scene.remove_widget("world_icon_speechbubble")
-
-            # Add watch cursor
-            watch_cursor = Gdk.Cursor(Gdk.CursorType.WATCH)
-            self._ctl.main_window.get_window().set_cursor(watch_cursor)
-            self._second_scene.show_all()
-
-            while Gtk.events_pending():
-                Gtk.main_iteration()
-
-            self._launch_login_process_thread()
+            GLib.idle_add(self.third_scene)
 
     def _launch_login_process_thread(self):
         t = threading.Thread(target=self._launch_login_process)
@@ -642,13 +629,14 @@ class Desktop(Stage):
 
 
 class CharacterWindow(Gtk.Window):
-    def __init__(self, cb, css_path):
+    def __init__(self, cb, css_path, save_on_close=True):
         super(CharacterWindow, self).__init__()
 
         apply_styling_to_screen(css_path)
         self.get_style_context().add_class("character_window")
         self.set_decorated(False)
         self.close_cb = cb
+        self._save_on_close = save_on_close
 
         self.char_edit = CharacterCreator(randomise=True, no_sync=True)
         self.char_edit.connect(
@@ -662,9 +650,9 @@ class CharacterWindow(Gtk.Window):
         self._kano_button = KanoButton("OK")
         self._kano_button.connect("clicked", self.close_window)
         self._kano_button.pack_and_align()
-        self._kano_button.set_sensitive(False)
+        self._kano_button.set_sensitive(not save_on_close)
 
-        self.connect("delete-event", Gtk.main_quit)
+        self.connect("delete-event", self._on_delete_event)
         self.set_keep_above(True)
 
         vbox.pack_start(self._kano_button.align, False, False, 10)
@@ -673,10 +661,16 @@ class CharacterWindow(Gtk.Window):
         self.char_edit.show_pop_up_menu_for_category("judoka-faces")
         self.char_edit.select_category_button("judoka-faces")
 
+    def _on_delete_event(self, widget, event):
+        self.destroy()
+        GLib.idle_add(self.close_cb)
+        return True
+
     def _make_button_sensitive(self, widget=None):
         self._kano_button.set_sensitive(True)
 
     def close_window(self, widget):
-        self.char_edit.save()
+        if self._save_on_close:
+            self.char_edit.save()
         self.destroy()
         GLib.idle_add(self.close_cb)

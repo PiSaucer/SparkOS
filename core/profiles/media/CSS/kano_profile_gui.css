@@ -125,8 +125,6 @@
 /* Custom slider CSS */
 switch {
     -GtkSwitch-slider-length: 5px;
-    -GtkRange-slider-width: 5px;
-    -GtkRange-trough-border: 0;
     -GtkScale-slider-length: 5px;
     /*-GtkWidget-focus-line-width: 5;*/ /* Should be 0 */
     /*-GtkSwitch-value-spacing: 7;*/
@@ -242,4 +240,19 @@ switch slider {
 
 .locked_translucent {
     background: alpha(#dddddd, 0.5);
+}
+
+/* Offline account details sit on the white Profile background. */
+.learner_account label {
+    color: @menu_bar_active;
+    font-family: Bariol;
+    font-size: 13pt;
+}
+.learner_account .account_stats,
+.learner_account .account_heading {
+    font-family: Bariol Bold;
+}
+.learner_account .account_stats {
+    color: #d85400;
+    font-size: 15pt;
 }

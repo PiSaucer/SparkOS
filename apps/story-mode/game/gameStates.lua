@@ -97,12 +97,22 @@ function GameStates:draw()
         self.gameManager:draw()
         self.questManager:draw()
     end
-    self.uiManager:draw()
+    -- LÖVE 11 captures at present time. Keep the map off this one frame.
+    if self.capturePosition then
+        self.capturePosition = false
+        Utils.takeScreenshot(self:getPlayerPos())
+    else
+        self.uiManager:draw()
+    end
 end
 
 function GameStates:save(overrideMap)
     self.gameManager:save(overrideMap)
-    self.profileManager:save()
+    local discovered
+    if self.gameManager:getWorldId() == "overworld" then
+        discovered = self.uiManager:getPercentageVisited()
+    end
+    self.profileManager:save(discovered)
     self.questManager:save()
     self.codexManager:save()
 end

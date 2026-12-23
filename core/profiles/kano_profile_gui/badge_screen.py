@@ -173,12 +173,12 @@ class BadgeInfoScreen(Gtk.EventBox):
         if locked:
             bg_color = '#dddddd'
         else:
-            bg_color = self.background_color = unicodedata.normalize('NFKD', '#' + self.item_info['bg_color']).encode('ascii', 'ignore')
+            bg_color = self.background_color = unicodedata.normalize('NFKD', '#' + self.item_info['bg_color'])
 
         style_provider = Gtk.CssProvider()
 
         css = ".badge_screen_background {background: %s}" % bg_color
-        style_provider.load_from_data(css)
+        style_provider.load_from_data(css.encode())
 
         style_context = background.get_style_context()
         style_context.add_class('badge_screen_background')

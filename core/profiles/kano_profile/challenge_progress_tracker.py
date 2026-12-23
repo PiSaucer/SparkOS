@@ -55,7 +55,7 @@ class ChallengeProgressTracker(object):
         self._app_session_id = session_uuid
 
     def set_name(self, app_name):
-        if not isinstance(app_name, basestring):
+        if not isinstance(app_name, str):
             raise TypeError("set_name argument must be of type string")
 
         if app_name:

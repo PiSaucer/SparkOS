@@ -13,7 +13,6 @@ from kano_profile_gui.progress_bar import ProgressBar
 from kano.gtk3.buttons import KanoButton, OrangeButton
 from kano.gtk3.cursor import attach_cursor_events
 from kano_profile_gui.paths import media_dir
-from kano.logging import logger
 
 
 class CharacterDisplay(Gtk.EventBox):
@@ -54,11 +53,9 @@ class CharacterDisplay(Gtk.EventBox):
         path = self._char_creator.get_image_path()
 
         if not os.path.exists(path):
-            # Usually we wouldn't be in this state, but just in case
-            from kano_profile.profile import recreate_char, block_and_sync
-            logger.warn("Character assets not there, will sync and recreate")
-            block_and_sync()
-            recreate_char(block=True)
+            creator = self._char_creator
+            os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+            creator.avatar_cr.create_avatar(creator.get_avatar_save_path())
 
         image = Gtk.Image.new_from_file(path)
 
@@ -114,7 +111,7 @@ class CharacterEdit(Gtk.EventBox):
         self._save_changes_button.connect('clicked', self.save_changes)
         self._save_changes_button.set_sensitive(False)
 
-        self.char_creator.connect(
+        self.change_handler = self.char_creator.connect(
             'character_changed',
             self._make_button_sensitive
         )
@@ -136,10 +133,11 @@ class CharacterEdit(Gtk.EventBox):
         self.char_creator._hide_pop_ups()
 
     def save_changes(self, widget):
-        self.char_creator.save()
-        self._go_back_to_display_screen()
+        if self.char_creator.save():
+            self._go_back_to_display_screen()
 
     def discard(self, widget):
+        self.char_creator.reset_selected_menu_items()
         self.char_creator.update_from_saved_image()
         self._go_back_to_display_screen()
 
@@ -148,6 +146,7 @@ class CharacterEdit(Gtk.EventBox):
         '''
         self._win.empty_main_content()
         self._win.empty_bottom_bar()
+        self.char_creator.disconnect(self.change_handler)
         self._win.menu_bar.enable_buttons()
         CharacterDisplay(self._win)
 

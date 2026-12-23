@@ -103,6 +103,40 @@ class ProfileStore:
 
         return self._update(path, initialize_fields)
 
+    def set_identity(self, username, display_name):
+        def update(state):
+            state.setdefault("kanoworld_username", None)
+            state.update(username_linux=username, display_name=display_name)
+
+        self._update(self.root / "profile" / "profile.json", update)
+
+    def set_avatar(self, character, items, environment):
+        """Persist the learner's avatar configuration locally."""
+        from datetime import datetime
+
+        if not isinstance(character, str) or not character:
+            raise ValueError("Invalid character")
+
+        if not isinstance(environment, str) or not environment:
+            raise ValueError("Invalid environment")
+
+        if not isinstance(items, dict) or not all(
+            isinstance(key, str) and isinstance(value, str)
+            for key, value in items.items()
+        ):
+            raise ValueError("Invalid avatar items")
+
+        path = self.root / "profile" / "profile.json"
+
+        def update(state):
+            state["version"] = 2
+            state["avatar"] = [character, dict(items)]
+            state["environment"] = environment
+            state["save_date"] = datetime.now().isoformat()
+            return dict(state)
+
+        return self._update(path, update)
+
     def local_username(self):
         value = self._read(self.root / "profile" / "profile.json").get("username_linux")
         if isinstance(value, str) and value.strip() and "\n" not in value and "\r" not in value:
@@ -152,6 +186,13 @@ class ProfileStore:
             return old, state["level"]
 
         return self._update(self._app_path("make-pong"), change)
+
+    def save_story_progress(self, percentage):
+        percentage = integer(percentage, "discovered")
+        if percentage > 100:
+            raise ValueError("Story discovery cannot exceed 100%")
+        self._update(self._app_path("kano-overworld"),
+                     lambda state: state.update(discovered=percentage))
 
     def save_minigame(self, key, value):
         if key == "pong_result":

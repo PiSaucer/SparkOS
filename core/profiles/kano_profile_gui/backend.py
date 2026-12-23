@@ -16,8 +16,8 @@ def filter_item_info():
     badge_dictionary = calculate_badges()['badges']
     badge_list = []
 
-    for category, cat_dict in badge_dictionary.iteritems():
-        for filename, item_dict in cat_dict.iteritems():
+    for category, cat_dict in badge_dictionary.items():
+        for filename, item_dict in cat_dict.items():
             if 'order' not in item_dict:
                 item_dict['order'] = 0
             item_dict['category'] = category

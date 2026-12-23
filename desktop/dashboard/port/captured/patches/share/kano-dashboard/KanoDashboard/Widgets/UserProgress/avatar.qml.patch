@@ -1,0 +1,10 @@
+--- share/kano-dashboard/KanoDashboard/Widgets/UserProgress/avatar.qml
++++ share/kano-dashboard/KanoDashboard/Widgets/UserProgress/avatar.qml
+@@ -31,6 +31,7 @@
+         avatar.source = kano_profile.get_avatar_circ_image_path();
+     }
+     onUpdate: refresh()
++    onProgressChanged: canvas.requestPaint()
+ 
+     Canvas {
+         id: canvas

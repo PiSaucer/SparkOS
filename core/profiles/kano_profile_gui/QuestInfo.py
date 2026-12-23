@@ -153,9 +153,9 @@ class RewardItem(Gtk.EventBox):
                 path, self.img_height, self.img_width
             )
 
-            margin_top = (self.height - self.img_height) / 2
+            margin_top = int((self.height - self.img_height) // 2)
             margin_bottom = margin_top
-            margin_left = (self.width - self.img_width) / 2
+            margin_left = int((self.width - self.img_width) // 2)
             margin_right = margin_left
 
             image = Gtk.Image.new_from_pixbuf(pixbuf)

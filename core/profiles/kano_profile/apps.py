@@ -198,7 +198,7 @@ def get_gamestate_variables(app_name):
 
     groups = allrules[app_name]
 
-    for group, rules in groups.iteritems():
+    for group, rules in groups.items():
         if group == 'multipliers':
             return [str(key) for key in rules.keys()]
 

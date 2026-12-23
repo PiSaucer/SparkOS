@@ -6,6 +6,10 @@
 # Path constants for character creation
 
 import os
+
+PROFILE_ROOT = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), '..')
+)
 from kano.utils import get_home, get_user
 from kano_content.extended_paths import content_dir
 
@@ -20,10 +24,10 @@ AVATAR_SELECTED_ITEMS = os.path.join(AVATAR_DEFAULT_LOC, 'character_log.json')
 AVATAR_OVERWORLD = os.path.join(get_home(), '.local/share/love/kanoOverworld/res/images/avatar.png')
 AVATAR_PONG = os.path.join(get_home(), '.local/share/love/kanoPong/res/images/avatar.png')
 
-AVATAR_CONF_FILE = '/usr/share/kano-profile/rules/avatar_generator/conf.json'
-PROFILE_IMAGES_FOLDER = '/usr/share/kano-profile/media/images'
+AVATAR_CONF_FILE = os.path.join(PROFILE_ROOT, 'rules', 'avatar_generator', 'conf.json')
+PROFILE_IMAGES_FOLDER = os.path.join(PROFILE_ROOT, 'media', 'images')
 AVATAR_ASSET_FOLDER = os.path.join(PROFILE_IMAGES_FOLDER, 'avatar_generator')
-CSS_PATH = '/usr/share/kano-profile/media/CSS/avatar_generator.css'
+CSS_PATH = os.path.join(PROFILE_ROOT, 'media', 'CSS', 'avatar_generator.css')
 
 CHARACTER_DIR = os.path.join(AVATAR_ASSET_FOLDER, 'characters')
 CHARACTER_OVERWORLD_DIR = os.path.join(AVATAR_ASSET_FOLDER, 'characters_overworld')

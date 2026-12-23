@@ -214,7 +214,7 @@ class AvatarConfParser(object):
         # TODO conf_data is not used any more in this function, maybe remove it
         envirs = calculate_badges()
 
-        for _, env in envirs[self.env_label]['all'].iteritems():
+        for _, env in envirs[self.env_label]['all'].items():
             env_obj = AvatarEnvironment.from_data(env)
             env_cat.add_item(env_obj)
 
@@ -258,7 +258,7 @@ class AvatarConfParser(object):
         :returns: list of characters (list of strings)
         :rtype: list of stings
         """
-        return [c for c in self._layers.iterkeys()]
+        return [c for c in self._layers.keys()]
 
     def get_avail_objs(self, char, category):
         """ Provides a list of available objects for the category provided

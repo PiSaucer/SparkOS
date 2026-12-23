@@ -54,7 +54,7 @@ def save_profile(data, skip_kdesk_refresh=False):
 
     if not skip_kdesk_refresh \
        and os.path.exists('/usr/bin/kdesk') \
-       and not is_running('kano-sync'):
+       :
 
         logger.info("refreshing kdesk from save_profile")
         run_bg('kdesk -a profile')
@@ -255,20 +255,13 @@ def set_environment(environment, sync=False):
 
 
 def sync_profile():
-    """ Sync the local profile data with kano_world, without blocking
-    """
-    logger.info("sync_profile")
-    cmd = '{bin_dir}/kano-sync --sync -s'.format(bin_dir=bin_dir)
-    run_bg(cmd)
+    """SparkOS profiles are local; cloud sync is disabled."""
+    return None
 
 
 def block_and_sync():
-    """ Sync the local profile data with kano_world and block until finished
-    """
-    logger.info("block and sync profile")
-    cmd = '{bin_dir}/kano-sync --sync -s --skip-kdesk'.format(bin_dir=bin_dir)
-    pr = run_bg(cmd)
-    pr.wait()
+    """SparkOS profiles are local; cloud sync is disabled."""
+    return None
 
 
 def recreate_char(block=True):

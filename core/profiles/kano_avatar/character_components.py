@@ -329,7 +329,7 @@ class AvatarCharacter(AvatarBaseAccessory):
                     "Resize value negative: {}, won't continue".format(resize)
                 )
                 return False
-            img_out.thumbnail((resize, resize), Image.ANTIALIAS)
+            img_out.thumbnail((resize, resize), Image.Resampling.LANCZOS)
 
         img_out.save(file_name)
         logger.debug("created {}".format(file_name))
@@ -459,7 +459,7 @@ class AvatarEnvironment(AvatarBaseAccessory):
             c_y = coeff * self.get_img().size[1] / char_szy
             c = min(c_x, c_y)
             new_size = (int(c * char_szx), int(c * char_szy))
-            resized_char = char_img.resize(new_size, Image.ANTIALIAS)
+            resized_char = char_img.resize(new_size, Image.Resampling.LANCZOS)
         else:
             resized_char = char_img
 
@@ -588,7 +588,7 @@ class AvatarCategory(AvatarBase):
 
     def items(self):
         # Sort by increasing order of display_order & decreasing order of date
-        return sorted(self._items.itervalues(),
+        return sorted(self._items.values(),
                       key=lambda k: (-1 * k.get_disp_order(), k.get_date()),
                       reverse=True)
 
@@ -620,7 +620,7 @@ class AvatarCharacterSet(object):
 
     def get_categories(self):
         # Sort by increasing order of display_order & decreasing order of date
-        return sorted(self._categories.itervalues(),
+        return sorted(self._categories.values(),
                       key=lambda k: (-1 * k.get_disp_order(), k.get_date()),
                       reverse=True)
 

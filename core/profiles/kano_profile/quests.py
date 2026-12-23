@@ -6,7 +6,25 @@
 
 import os
 import json
-import imp
+import importlib.util
+
+
+def _load_source(name, filename):
+    """Load a local Python quest module using Python 3."""
+    spec = importlib.util.spec_from_file_location(
+        name, filename
+    )
+
+    if spec is None or spec.loader is None:
+        raise ImportError(
+            f"Cannot load quest module: {filename}"
+        )
+
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    return module
+
 
 from kano.logging import logger
 from kano.utils import ensure_dir, run_cmd
@@ -120,7 +138,7 @@ class Quests(object):
                     full_path = os.path.join(load_path, f, 'quest.py')
                     modname = os.path.basename(os.path.dirname(f))
                     if os.path.isfile(full_path):
-                        qmod = imp.load_source(modname, full_path)
+                        qmod = _load_source(modname, full_path)
                         q_class = qmod.init()
                         q = q_class(self)
                         if not self._quest_exists(q):

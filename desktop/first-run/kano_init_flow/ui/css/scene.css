@@ -1,4 +1,4 @@
-GtkButton {
+button {
   outline-width: 0;
   background-color: transparent;
   background: transparent;
@@ -6,11 +6,7 @@ GtkButton {
   box-shadow: inset 0 0, 0 0;
 }
 
-* {
-    -gtk-image-effect: none;
-}
-
-GtkWindow {
+window {
     background: #000;/*#6baadd;*/
 }
 
@@ -29,10 +25,10 @@ GtkWindow {
 }
 
 .click_label {
-    font: Bariol bold 25px;
+    font: bold 25px Bariol;
     color: #ffffff;
 }
 
-GtkLabel:insensitive {
+label:disabled {
     background: transparent;
 }

@@ -1,12 +1,12 @@
-GtkWindow {
+window {
     background: #ffffff;
 }
 
 .title {
-    font: Bariol bold 22px;
+    font: bold 22px Bariol;
 }
 
 .description {
-    font: Bariol bold 16px;
+    font: bold 16px Bariol;
     color: #555555;
 }

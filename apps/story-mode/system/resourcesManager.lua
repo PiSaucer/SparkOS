@@ -117,6 +117,9 @@ function ResourcesManager:loadFont(name, fontFile, size)
 end
 
 function ResourcesManager.loadImage(imageFile)
+    if imageFile == "avatar.png" and g_resMngr.spriteReady == false then
+        return nil
+    end
     local path = PATH_IMAGES..imageFile
     if love.filesystem.getInfo(path) then
         local img = g.newImage(path)

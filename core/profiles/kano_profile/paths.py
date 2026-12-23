@@ -12,7 +12,7 @@ from kano.logging import logger
 from kano.utils import get_user_unsudoed, get_home_by_username
 
 linux_user = get_user_unsudoed()
-home_directory = get_home_by_username(linux_user)
+home_directory = os.path.expanduser('~')
 
 # setting up directories
 dir_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

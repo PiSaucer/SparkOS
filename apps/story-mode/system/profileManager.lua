@@ -62,6 +62,9 @@ end
 function Profile:load()
  --     print("LOADING Profile Manager")  -- DEBUG_TAG
     local homedir = os.getenv("HOME")
+    if SparkProfile then
+        self.progressText, g_resMngr.spriteReady = SparkProfile.game()
+    end
     -- Load username
     self.username, self.loggedIn = loadUsername(homedir)
     -- Values stored in the Löve file ---
@@ -165,7 +168,10 @@ function Profile:getMomaValue(x)
     return self.momaValues[tostring(x)]
 end
 
-function Profile:save()
+function Profile:save(discovered)
+    if SparkProfile and discovered then
+        SparkProfile.saveStoryProgress(discovered)
+    end
     -- Levels
     if self:hasProgressed(self.MINECRAFT_ORIGIN) then
         g_resMngr:getSaveData().appLevels.minecraft = self.profileLevels[self.MINECRAFT_ORIGIN]

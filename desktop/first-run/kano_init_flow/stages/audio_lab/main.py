@@ -4,18 +4,51 @@
 # License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
 #
 
+import os
+import shutil
+import subprocess
+
 from gi.repository import Gtk, Gdk
 
 from kano.gtk3.buttons import KanoButton
 from kano.utils import play_sound, run_cmd
-from kano_profile.tracker import track_action
 
 from kano_init_flow.stage import Stage
 from kano_init_flow.ui.scene import Scene, Placement, ActiveImage
 from kano_init_flow.ui.speech_bubble import SpeechBubble
 from kano_init_flow.ui.utils import add_class, cb_wrapper, scale_image
 from kano_init_flow.ui.css import apply_styling_to_screen
-from kano_settings.system.audio import hdmi_supported
+
+try:
+    from kano_settings.system.audio import hdmi_supported
+except Exception:
+    hdmi_supported = False
+
+
+def _play_stage_sound(stage, filename):
+    """Play a local welcome sound using PipeWire/ALSA without blocking the UI."""
+    candidates = [
+        os.path.join('/usr/share/kano-media/sounds', filename),
+    ]
+    try:
+        candidates.insert(0, stage.media_path(filename))
+    except OSError:
+        pass
+
+    sound_path = next((p for p in candidates if os.path.isfile(p)), None)
+    if not sound_path:
+        return False
+
+    player = shutil.which('pw-play') or shutil.which('aplay')
+    if player:
+        args = [player, '-q', sound_path] if os.path.basename(player) == 'aplay' else [player, sound_path]
+        try:
+            subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return True
+        except OSError:
+            return False
+
+    return play_sound(sound_path, True)
 
 
 class AudioLab(Stage):
@@ -38,7 +71,6 @@ class AudioLab(Stage):
         self._ctl.main_window.push(s)
 
     def help_leds(self):
-        track_action('init-flow-audio-help-triggered')
         self.remove_overlays()
         self._setup_help_leds(self._scene)
 
@@ -134,16 +166,15 @@ class AudioLab(Stage):
         self._console_on = False
 
     def _a_clicked(self, scene):
-        play_sound('/usr/share/kano-media/sounds/kano_error.wav', True)
+        _play_stage_sound(self, 'kano_error.wav')
         self._show_console(scene)
 
     def _tab_clicked(self, scene):
-        play_sound('/usr/share/kano-media/sounds/kano_boot_up.wav',
-                   True)
+        _play_stage_sound(self, 'kano_boot_up.wav')
         self._show_console(scene)
 
     def _d_clicked(self, scene):
-        play_sound('/usr/share/kano-media/sounds/kano_boot_up.wav', True)
+        _play_stage_sound(self, 'kano_boot_up.wav')
         self._show_console(scene)
 
     def _setup_help_jack(self, scene):

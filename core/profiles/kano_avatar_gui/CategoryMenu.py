@@ -187,7 +187,7 @@ class CategoryMenu(SelectMenu):
         If identifier is None, will remove all styling
         '''
 
-        for name, img_dict in self._items.iteritems():
+        for name, img_dict in self._items.items():
             if 'button' in img_dict:
                 button = img_dict['button']
                 self._remove_selected_css(button)

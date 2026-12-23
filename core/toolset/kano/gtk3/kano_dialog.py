@@ -183,7 +183,7 @@ class KanoDialog():
     def __convert_dict_to_list(self):
         button_list = []
 
-        for button_name, button_arguments in self.button_info.iteritems():
+        for button_name, button_arguments in self.button_info.items():
             button_arguments['label'] = button_name
             button_list.append(button_arguments)
 
@@ -194,7 +194,7 @@ class KanoDialog():
         kano_button_box = Gtk.Box()
 
         for button in self.button_info:
-            for argument, value in button_defaults.iteritems():
+            for argument, value in button_defaults.items():
 
                 # Use default info if not provided
                 if argument not in button:
@@ -237,11 +237,11 @@ class KanoDialog():
             if self.has_entry:
                 # We have to click an OK button to get entry value
                 # May want to change this logic later to be more flexible
-                if unicode(button.get_label().decode('utf8')) == _("OK"):
+                if button.get_label() == _("OK"):
                     self.returnvalue = self.widget.get_text()
             elif self.has_list:
                 # get selected radio button only if press the OK button
-                if unicode(button.get_label().decode('utf8')) == _("OK"):
+                if button.get_label() == _("OK"):
                     self.returnvalue = radio_returnvalue
             # TODO: change the structure so we emit different signals depending on the button clicked
             self.dialog.response(Gtk.ResponseType.OK)
@@ -314,7 +314,7 @@ def parse_items(args):
             button_values = split[1].split(',')
             button_name = button_values[0]
             buttons[button_name] = button_options
-            for name, default in button_defaults.iteritems():
+            for name, default in button_defaults.items():
                 for value in button_values:
                     if name in value:
                         pair = value.split(':')
