@@ -15,7 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURED = ROOT / 'desktop/dashboard/port/captured'
 RUNTIME = ROOT / '.local/dashboard-runtime'
-DEFAULT = Path.home() / 'Projects/kano-recovery'
+DEFAULT = ROOT / '.local' / 'dashboard-import'
 REQUIRED = ('kano-dashboard', 'kano-qt-sdk', 'kano-app-launcher', 'kano-widgets', 'kano-app-catalog')
 ASSETS = ('share', 'licenses', 'fonts', 'icons', 'assets', 'media')
 TEXT = {'.qml', '.js', '.json', '.app', '.conf', '.ini', '.css', '.html', '.xml'}

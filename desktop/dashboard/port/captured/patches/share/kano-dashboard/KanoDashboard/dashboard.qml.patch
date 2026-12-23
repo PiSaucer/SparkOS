@@ -13,21 +13,21 @@
          SoundEffect {
              id: launch_sound
 -            source: "/usr/share/kano-dashboard/sounds/kano_open_app.wav"
-+            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/kano_open_app.wav"
++            source: "../sounds/kano_open_app.wav"
              volume: kano_audio.volume
          }
  
          SoundEffect {
              id: hover_sound
 -            source: "/usr/share/kano-dashboard/sounds/move-cursor.wav"
-+            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/move-cursor.wav"
++            source: "../sounds/move-cursor.wav"
              volume: kano_audio.volume
          }
  
          SoundEffect {
              id: click_sound
 -            source: "/usr/share/kano-dashboard/sounds/click.wav"
-+            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/click.wav"
++            source: "../sounds/click.wav"
              volume: kano_audio.volume
          }
  

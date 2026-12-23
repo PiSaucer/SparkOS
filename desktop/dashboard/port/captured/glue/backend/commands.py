@@ -34,7 +34,7 @@ NATIVE_APPS = {
     "files": ["pcmanfm", "thunar"],
     "terminal": ["lxterminal", "xfce4-terminal", "xterm"],
     "chromium": ["chromium", "chromium-browser", "firefox"],
-    "settings": ["lxappearance"],
+    "settings": ["rpcc", "rc_gui", "lxappearance"],
     "wifi": ["nm-connection-editor"],
     "calculator": ["galculator", "gnome-calculator", "xcalc"],
     "epdfview": ["evince", "atril", "qpdfview"],
@@ -56,7 +56,6 @@ WEB_APPS = {
     "gmail": "https://mail.google.com/",
     "google-drive": "https://drive.google.com/",
     "google-maps": "https://maps.google.com/",
-    "whatsapp": "https://web.whatsapp.com/",
     "wikipedia": "https://www.wikipedia.org/",
     "codecademy": "https://www.codecademy.com/",
 }

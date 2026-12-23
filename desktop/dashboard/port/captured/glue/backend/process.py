@@ -117,7 +117,7 @@ class Process(QObject):
             from PyQt5.QtCore import QCoreApplication
 
             print(
-                "[Process] Returning to Classic Mode",
+                "[Process] Returning to Desktop Mode",
                 flush=True,
             )
 

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def find_static_dir():
     candidates = [
         ROOT / ".local" / "make-art-runtime" / "www",
-        ROOT.parent / "kano-recovery" / "rootfs" / "usr" / "share" / "kano-draw",
+        ROOT / "apps" / "make-art" / "www",
         Path("/usr/share/kano-draw"),
     ]
     for path in candidates:

@@ -92,14 +92,14 @@
       "baseline": "usr/share/kano-dashboard/KanoDashboard/dashboard.qml",
       "patch": "patches/share/kano-dashboard/KanoDashboard/dashboard.qml.patch",
       "original_sha256": "f286a85e5a08fd44087812bd06c633426c01ee571d6adda686099703261468fb",
-      "ported_sha256": "3b47610c1a3b71b032c5ca1767ae7cb8bad481e80bd0bfb9459c83a5824d7f6a"
+      "ported_sha256": "a31491f00501d32a0172128d107afb7364f7e63d3924691c41e97ea5f2683f58"
     },
     {
       "path": "share/kano-dashboard/KanoDashboard/wallpaper.qml",
       "baseline": "usr/share/kano-dashboard/KanoDashboard/wallpaper.qml",
       "patch": "patches/share/kano-dashboard/KanoDashboard/wallpaper.qml.patch",
       "original_sha256": "44ad3ac9e06e9cac08692410535af2b66e7e2d0f84f6f55001fa04d38139b84a",
-      "ported_sha256": "64f2255ee231186a0a75a762389e2bc3798283687d0584546a4a8bc79f32ed1a"
+      "ported_sha256": "ab8b24ac20a84beb883520db67fefd08205859309be7a42b3ca38980490012ef"
     },
     {
       "path": "share/kano-dashboard/KanoDashboard/Views/Home/content.qml",

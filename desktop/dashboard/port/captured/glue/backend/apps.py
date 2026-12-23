@@ -50,12 +50,14 @@ def find_icon(name):
     return ""
 
 
-# Temporarily hidden until hardware support is restored.
-# Original application definitions and assets are retained.
+# Temporarily hidden until hardware support is restored or discontinued
+# upstream services are replaced. Original application definitions are retained.
 TEMPORARILY_DISABLED_APPS = {
     "pixel-kit",
     "motion-kit",
     "feedback",
+    "whatsapp",
+    "kano-world",
 }
 
 

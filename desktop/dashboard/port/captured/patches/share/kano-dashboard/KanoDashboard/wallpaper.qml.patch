@@ -5,7 +5,7 @@
      readonly property url system_wallpaper_path:
          Qt.platform.os == 'linux' ?
 -            '/usr/share/kano-desktop/wallpapers/' :
-+            '/home/asaucer/Projects/kano-recovery/rootfs/usr/share/kano-desktop/wallpapers/' :
++            '../../../../../desktop/shell/wallpapers/' :
              // Try location of likely kano-desktop repo checkout
              '../../../../../kano-desktop/wallpapers/'
  

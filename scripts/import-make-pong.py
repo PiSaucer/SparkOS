@@ -226,7 +226,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     imp = sub.add_parser("capture", help="Copy the existing port and record its source changes")
-    default = Path.home() / "Projects/kano-recovery"
+    default = ROOT / ".local" / "make-pong-import"
     imp.add_argument("--source", type=Path, default=default / "make-pong-port")
     imp.add_argument("--rootfs", type=Path, default=default / "rootfs")
     sub.add_parser("run", help="Run the captured port from inside SunQuestOS")
