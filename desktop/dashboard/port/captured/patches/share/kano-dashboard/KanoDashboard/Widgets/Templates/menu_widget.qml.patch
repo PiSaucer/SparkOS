@@ -1,0 +1,45 @@
+--- a/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml
++++ b/share/kano-dashboard/KanoDashboard/Widgets/Templates/menu_widget.qml
+@@ -45,23 +45,23 @@
+     }
+ 
+     function register() {
+-        function connect() {
+-            var scope = app_state.global_scope,
+-                items = [],
+-                i;
++        function attach_menu() {
++            var scope = app_state.global_scope;
+ 
+-            for (i = 0; i < scope.menus.length; i++) {
+-                items.push(scope.menus[i]);
++            if (!scope) {
++                return;
+             }
+ 
+-            items.push(menu);
+-            scope.menus = items;
++            menu.parent = scope;
++            menu.z = 100;
++
++            console.log("[SparkOS] Popup menu registered");
+         }
+ 
+         if (app_state.global_scope) {
+-            connect();
++            attach_menu();
+         } else {
+-            app_state.global_scope_changed.connect(connect);
++            app_state.global_scope_changed.connect(attach_menu);
+         }
+     }
+ 
+@@ -109,6 +109,8 @@
+     state: 'hidden'
+ 
+     function open() {
++        position_menu();
++        console.log("[SparkOS] Opening popup menu");
+         menu.state = 'shown';
+     }
+ 

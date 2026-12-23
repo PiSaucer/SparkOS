@@ -1,0 +1,10 @@
+--- a/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml
++++ b/share/kano-dashboard/KanoDashboard/Widgets/PowerMenu/power_button.qml
+@@ -30,6 +30,7 @@
+     }
+ 
+     onClicked: {
++        console.log("[SparkOS] Power button clicked");
+         app_state.play_click_sound();
+         menu.toggle_state();
+     }

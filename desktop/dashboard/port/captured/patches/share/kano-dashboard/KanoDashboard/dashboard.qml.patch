@@ -1,0 +1,70 @@
+--- a/share/kano-dashboard/KanoDashboard/dashboard.qml
++++ b/share/kano-dashboard/KanoDashboard/dashboard.qml
+@@ -19,7 +19,6 @@
+ import KanoDashboard.Widgets.Onboarding 1.0 as Onboarding
+ import KanoDashboard.Widgets.Templates 1.0 as Templates
+ import KanoDashboard.Widgets.Notifications 1.0 as Notifications
+-import KanoDashboard.Popups.SpeakerWarning 1.0 as SpeakerWarning
+ 
+ ApplicationWindow {
+     id: main_window
+@@ -160,19 +159,19 @@
+ 
+         SoundEffect {
+             id: launch_sound
+-            source: "/usr/share/kano-dashboard/sounds/kano_open_app.wav"
++            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/kano_open_app.wav"
+             volume: kano_audio.volume
+         }
+ 
+         SoundEffect {
+             id: hover_sound
+-            source: "/usr/share/kano-dashboard/sounds/move-cursor.wav"
++            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/move-cursor.wav"
+             volume: kano_audio.volume
+         }
+ 
+         SoundEffect {
+             id: click_sound
+-            source: "/usr/share/kano-dashboard/sounds/click.wav"
++            source: "/home/asaucer/Projects/kano-recovery/dashboard-port/share/kano-dashboard/sounds/click.wav"
+             volume: kano_audio.volume
+         }
+ 
+@@ -283,36 +282,7 @@
+             anchors.fill: parent
+         }
+ 
+-        /**
+-        * CKC v1.0 Speaker Warning
+-        *
+-        * Warning about the speaker on the CKC v1.0 and how to receive a free
+-        * upgrade.
+-        *
+-        * TODO: This can be removed as soon as we are confident that all
+-        *       affected customers have redeemed this offer
+-        */
+-
+-        Component {
+-            id: speaker_warning
+-            SpeakerWarning.SpeakerWarning {
+-                onClaim: {
+-                    app_state.dismiss_speaker_warning();
+-                    open_view_proc.run(
+-                        'chromium-browser --app=http://kano.me/speaker --start-maximized'
+-                    )
+-                }
+-                onDismiss: app_state.dismiss_speaker_warning();
+-            }
+-        }
+ 
+-        Loader {
+-            id: loader_speaker_warning_widget
+-            anchors.fill: parent
+-            sourceComponent: app_state.show_speaker_warning ?
+-                speaker_warning : null
+-            z: 7
+-        }
+ 
+     }
+ }
