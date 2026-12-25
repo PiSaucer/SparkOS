@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable component inventory for SunQuestOS (Roadmap M0.4).",
+  "components": [
+    {
+      "path": "apps/credits",
+      "file_count": 33,
+      "role": "educational-app",
+      "origin": "upstream-kano",
+      "license_status": "gpl-2-plus-check-notices",
+      "owner": "apps",
+      "runtime_status": "working-python3",
+      "test_coverage": "manual-terminal-verified"
+    },
+    {
+      "path": "apps/flappy-judoka",
+      "file_count": 47,
+      "role": "game",
+      "origin": "upstream-kano",
+      "license_status": "see-app-license",
+      "owner": "games",
+      "runtime_status": "love11-integrated",
+      "test_coverage": "tests/test_game_profile.py"
+    },
+    {
+      "path": "apps/make-art",
+      "file_count": 1822,
+      "role": "educational-app",
+      "origin": "upstream-kano-draw",
+      "license_status": "gpl-2-plus",
+      "owner": "apps",
+      "runtime_status": "static-loopback-only",
+      "test_coverage": "json-quarantined-f11"
+    },
+    {
+      "path": "apps/make-pong",
+      "file_count": 68,
+      "role": "educational-app",
+      "origin": "upstream-kano-plus-qt6-port",
+      "license_status": "gpl-2-plus",
+      "owner": "apps",
+      "runtime_status": "qt6-port-local-runtime",
+      "test_coverage": "tests/test_make_pong_import.py"
+    },
+    {
+      "path": "apps/make-snake",
+      "file_count": 52,
+      "role": "educational-app",
+      "origin": "upstream-make-snake",
+      "license_status": "gpl-2-plus",
+      "owner": "apps",
+      "runtime_status": "python3-launcher",
+      "test_coverage": "manual-pending-m4"
+    },
+    {
+      "path": "apps/pong",
+      "file_count": 28,
+      "role": "game",
+      "origin": "upstream-kano",
+      "license_status": "gpl-2-plus-check-notices",
+      "owner": "games",
+      "runtime_status": "love11-integrated",
+      "test_coverage": "tests/test_game_profile.py"
+    },
+    {
+      "path": "apps/story-mode",
+      "file_count": 280,
+      "role": "game",
+      "origin": "upstream-kano-overworld",
+      "license_status": "see-app-license",
+      "owner": "games",
+      "runtime_status": "love11-supervisor-partial",
+      "test_coverage": "tests/test_game_profile.py"
+    },
+    {
+      "path": "apps/terminal-quest",
+      "file_count": 603,
+      "role": "educational-app",
+      "origin": "upstream-linux-tutorial-fork",
+      "license_status": "gpl-2-plus-plus-bundled-nano",
+      "owner": "apps",
+      "runtime_status": "python3-gtk-vte",
+      "test_coverage": "tests/test_terminal_quest_profile.py"
+    },
+    {
+      "path": "bin",
+      "file_count": 13,
+      "role": "student-cli-wrappers",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "sh-n-syntax-check"
+    },
+    {
+      "path": "compatibility/bin",
+      "file_count": 2,
+      "role": "compatibility-cli",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "tests/test_game_profile.py"
+    },
+    {
+      "path": "compatibility/learner",
+      "file_count": 6,
+      "role": "compatibility-shim",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "tests/test_learner_i18n.py,tests/test_learner_content.py"
+    },
+    {
+      "path": "compatibility/lua",
+      "file_count": 1,
+      "role": "compatibility-shim",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "tests/test_game_profile.py"
+    },
+    {
+      "path": "compatibility/patches",
+      "file_count": 2,
+      "role": "compatibility-patch",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "manual"
+    },
+    {
+      "path": "core/profiles",
+      "file_count": 1114,
+      "role": "core-profile-and-avatar",
+      "origin": "upstream-kano-profile",
+      "license_status": "gpl-2-plus-assets-all-rights-reserved",
+      "owner": "learner",
+      "runtime_status": "active-gtk3-partial-legacy-quarantined",
+      "test_coverage": "tests/test_learner_profile.py,tests/test_learner_avatar.py,tests/test_profile_quests_projects.py,tests/test_learner_file_locking.py"
+    },
+    {
+      "path": "core/settings",
+      "file_count": 295,
+      "role": "legacy-settings",
+      "origin": "upstream-kano-settings",
+      "license_status": "gpl-2-plus",
+      "owner": "desktop",
+      "runtime_status": "legacy-reference-rpcc-active",
+      "test_coverage": "quarantined-m0.5"
+    },
+    {
+      "path": "core/toolset",
+      "file_count": 229,
+      "role": "legacy-toolset",
+      "origin": "upstream-kano-toolset",
+      "license_status": "gpl-2-plus-plus-mit-parson",
+      "owner": "core",
+      "runtime_status": "partial-active-audit-in-m1",
+      "test_coverage": "scripts/check-learner-imports.py"
+    },
+    {
+      "path": "core/updater",
+      "file_count": 263,
+      "role": "legacy-updater",
+      "origin": "upstream-kano-updater",
+      "license_status": "gpl-2-plus",
+      "owner": "platform",
+      "runtime_status": "disabled-quarantined",
+      "test_coverage": "quarantined-m0.5"
+    },
+    {
+      "path": "desktop/dashboard",
+      "file_count": 668,
+      "role": "desktop-shell",
+      "origin": "upstream-kano-dashboard-plus-pyqt5-port",
+      "license_status": "gpl-2-plus-49-png-all-rights-reserved",
+      "owner": "desktop",
+      "runtime_status": "active-standalone-pyqt5",
+      "test_coverage": "tests/test_dashboard_import.py"
+    },
+    {
+      "path": "desktop/first-run",
+      "file_count": 304,
+      "role": "onboarding",
+      "origin": "upstream-kano-init-flow",
+      "license_status": "all-rights-reserved-review-required",
+      "owner": "desktop",
+      "runtime_status": "active-gtk3",
+      "test_coverage": "tests/test_welcome_flow.py"
+    },
+    {
+      "path": "desktop/manager",
+      "file_count": 62,
+      "role": "legacy-desktop-manager",
+      "origin": "upstream-kdesk",
+      "license_status": "gpl-2-plus",
+      "owner": "desktop",
+      "runtime_status": "legacy-x11-reference",
+      "test_coverage": "quarantined-m0.5"
+    },
+    {
+      "path": "desktop/shell",
+      "file_count": 909,
+      "role": "legacy-lxde-shell",
+      "origin": "upstream-kano-desktop",
+      "license_status": "gpl-2-plus-icons-wallpapers-all-rights-reserved",
+      "owner": "desktop",
+      "runtime_status": "legacy-reference",
+      "test_coverage": "quarantined-m0.5"
+    },
+    {
+      "path": "docs",
+      "file_count": 7,
+      "role": "documentation",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "docs",
+      "runtime_status": "active",
+      "test_coverage": "ci-json-and-diff-check"
+    },
+    {
+      "path": "image",
+      "file_count": 2,
+      "role": "os-image-manifest",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "platform",
+      "runtime_status": "packages-manifest-only",
+      "test_coverage": "scripts/doctor.py"
+    },
+    {
+      "path": "modules",
+      "file_count": 6,
+      "role": "module-placeholders",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "platform",
+      "runtime_status": "placeholder-m6",
+      "test_coverage": "none"
+    },
+    {
+      "path": "packaging/debian",
+      "file_count": 1,
+      "role": "debian-packaging",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "platform",
+      "runtime_status": "placeholder-m6",
+      "test_coverage": "none"
+    },
+    {
+      "path": "packaging/legacy",
+      "file_count": 10,
+      "role": "legacy-packaging-reference",
+      "origin": "upstream-kano-os",
+      "license_status": "gpl-2-plus",
+      "owner": "platform",
+      "runtime_status": "reference-only",
+      "test_coverage": "none"
+    },
+    {
+      "path": "scripts",
+      "file_count": 14,
+      "role": "launchers-and-tooling",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "scripts/check-ci.py"
+    },
+    {
+      "path": "src",
+      "file_count": 6,
+      "role": "shared-core-library",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "tests/test_shared_profiles.py"
+    },
+    {
+      "path": "tests",
+      "file_count": 13,
+      "role": "automated-tests",
+      "origin": "sunquestos",
+      "license_status": "gpl-2-only",
+      "owner": "core",
+      "runtime_status": "active",
+      "test_coverage": "self"
+    }
+  ]
+}

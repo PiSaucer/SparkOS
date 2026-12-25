@@ -11,6 +11,36 @@ This guide covers setting up the environment, preparing local runtimes, launchin
 
 When installing dependencies, prefer Debian / Raspberry Pi OS packages or per-app virtual environments. Avoid `sudo pip` and do not disable Debian's externally managed Python protections globally.
 
+## Reproducible Bootstrap
+
+On Raspberry Pi OS (Debian 13 Trixie, ARM64), install the system dependencies listed in [image/packages.txt](../image/packages.txt):
+
+```bash
+grep -v '^[[:space:]]*#' image/packages.txt | grep -v '^[[:space:]]*$' | xargs sudo apt install -y
+```
+
+Verify the environment with the read-only preflight script:
+
+```bash
+python3 scripts/doctor.py
+```
+
+### System Python vs. Virtual Environment Policy
+
+SunQuestOS relies on native Debian/system Python bindings that are compiled against OS libraries:
+
+- `gi` (PyGObject, GTK 3.0, Vte 2.91)
+- `dbus` (`python3-dbus`)
+- `PyQt5` (`python3-pyqt5`, Qt Quick, Qt Multimedia)
+- `PyQt6` (`python3-pyqt6`, Qt WebEngine, Qt WebChannel, Qt Multimedia)
+- `PIL` (`python3-pil`)
+- `pygame` (`python3-pygame`)
+
+**Policy:**
+- Run root tests, the Dashboard, Profile/Character Creator, Welcome flow, Make Pong, and Story Mode with **system `/usr/bin/python3`** so `dbus`, `gi`, and Qt bindings match the installed OS libraries.
+- If you create a virtual environment for isolated Python tooling or an individual app, create it with `--system-site-packages` (e.g. `python3 -m venv --system-site-packages .venv`) rather than attempting to compile PyGObject, `dbus-python`, or PyQt via `pip`.
+- Do not install packages with `sudo pip`.
+
 ## Wayland Environment (SSH or Headless Shells)
 
 Graphical applications launched over SSH need access to the active Wayland session:
@@ -24,6 +54,14 @@ export SDL_VIDEODRIVER=wayland
 ```
 
 Adjust `WAYLAND_DISPLAY` if your session uses a different socket.
+
+For automated headless/CI tests without a live compositor:
+
+```bash
+export QT_QPA_PLATFORM=offscreen
+```
+
+`scripts/check-ci.py` runs all non-interactive checks without requiring a display server.
 
 ## Starting the Dashboard
 

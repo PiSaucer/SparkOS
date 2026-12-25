@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "description": "Explicit quarantine of legacy Python 2 scripts that fail Python 3 AST parsing (Roadmap finding F10 / M0.5). CI enforces zero new AST failures outside this list and reports any entry that begins passing so it can be removed.",
+  "count": 56,
+  "entries": [
+    {
+      "path": "core/profiles/bin/kano-character-cli",
+      "line": 69,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/bin/kano-login",
+      "line": 170,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/bin/kano-profile-cli",
+      "line": 31,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/bin/kano-share",
+      "line": 147,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/bin/kano-tracker-ctl",
+      "line": 240,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/bin/kano-world-cli",
+      "line": 31,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/kano_registration_gui/RegistrationScreen.py",
+      "line": 51,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/kano_registration_gui/ValidationEntry.py",
+      "line": 17,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/media/images/generate-locked-versions.py",
+      "line": 46,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/tests/fake_blocks.py",
+      "line": 53,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/profiles/tools/activate_account.py",
+      "line": 37,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-cloud-or-tracker",
+      "disposition": "quarantine-retire"
+    },
+    {
+      "path": "core/profiles/tools/check_badge_names.py",
+      "line": 28,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/tools/check_images.py",
+      "line": 45,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/tools/check_online_variables.py",
+      "line": 30,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/profiles/tools/print_max_levels.py",
+      "line": 34,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-profile-tool",
+      "disposition": "quarantine-port-if-needed"
+    },
+    {
+      "path": "core/settings/bin/check-enable-ssh",
+      "line": 29,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/bin/kano-connect",
+      "line": 87,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/bin/kano-settings-cli",
+      "line": 88,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/bin/kano-settings-onboot",
+      "line": 349,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/bin/kano-wifi",
+      "line": 179,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/bin/system-integrity",
+      "line": 373,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/about.py",
+      "line": 16,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/advanced.py",
+      "line": 94,
+      "error": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/bt/device.py",
+      "line": 47,
+      "error": "invalid syntax",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/bt/interface.py",
+      "line": 43,
+      "error": "invalid syntax",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/locale.py",
+      "line": 98,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/kano_settings/system/wallpaper.py",
+      "line": 117,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/settings/tests/conftest.py",
+      "line": 86,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/settings/tests/kano_settings_pkg/system/boot_config/disabled_test_config.py",
+      "line": 25,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/settings/tests/kano_settings_pkg/system/boot_config/try_lock.py",
+      "line": 17,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/settings/tests/kano_settings_pkg/test_locale.py",
+      "line": 22,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/settings/tools/edid/generate-rpi-edid-dumps",
+      "line": 289,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-settings",
+      "disposition": "quarantine-replace-with-rpcc-or-native"
+    },
+    {
+      "path": "core/toolset/bin/colours-cli",
+      "line": 80,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/json-get",
+      "line": 45,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/kano-dialog",
+      "line": 43,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/kano-logs",
+      "line": 140,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/kano-signal",
+      "line": 58,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/kano-test-dhcp",
+      "line": 58,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/bin/kano-tzupdate",
+      "line": 133,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/internal/iospeed",
+      "line": 14,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/toolset/tests/fixtures/users.py",
+      "line": 122,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/toolset/tests/test_logging.py",
+      "line": 114,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/toolset/tests/test_lua.py",
+      "line": 139,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "core/toolset/uinput/pyinputevent.py",
+      "line": 124,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-toolset",
+      "disposition": "quarantine-audit-in-m1"
+    },
+    {
+      "path": "core/updater/bin/kano-empty-trash",
+      "line": 72,
+      "error": "multiple exception types must be parenthesized",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/bin/kano-updater-internal",
+      "line": 287,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/bin/kano-updater-recovery",
+      "line": 369,
+      "error": "multiple exception types must be parenthesized",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/kano_updater/apt_progress_wrapper.py",
+      "line": 117,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/kano_updater/progress.py",
+      "line": 325,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/kano_updater/retry.py",
+      "line": 52,
+      "error": "multiple exception types must be parenthesized",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/kano_updater/ui/media/flappy-judoka/src/utils.py",
+      "line": 25,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/kano_updater/utils.py",
+      "line": 470,
+      "error": "leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers",
+      "category": "legacy-updater",
+      "disposition": "quarantine-disabled"
+    },
+    {
+      "path": "core/updater/tests/fixtures/debian.py",
+      "line": 37,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "desktop/manager/src/libkdesk-hourglass/testlib.py",
+      "line": 20,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "desktop/manager/src/libkdesk-hourglass/testmodule.py",
+      "line": 36,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-test",
+      "disposition": "port-or-retire-with-module"
+    },
+    {
+      "path": "desktop/shell/bin/kano-boot-splash-cli",
+      "line": 61,
+      "error": "Missing parentheses in call to 'print'. Did you mean print(...)?",
+      "category": "legacy-lxde-shell",
+      "disposition": "quarantine-evaluate-in-m5"
+    }
+  ]
+}
