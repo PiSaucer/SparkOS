@@ -40,6 +40,7 @@ ALIASES: dict[str, str] = {
     "kano-updater": "updater",
     "kano-login": "kano-profile",
     "make-light": "powerup",
+    "make-apps": "kano-code",
     "scratch2": "scratch",
     "lxterminal": "terminal",
     "numptyphysics": "numpty-physics",
@@ -79,7 +80,6 @@ WEB_APPS: dict[str, str] = {
 }
 
 PENDING: dict[str, str] = {
-    "make-apps": "Kano Code (cloud-hosted in OG Kano OS; offline port pending)",
     "make-minecraft": "Hack Minecraft (requires ARM64 replacement for 32-bit minecraft-pi)",
     "pixel-kit": "Pixel Kit",
     "motion-kit": "Motion Kit",
@@ -170,6 +170,12 @@ def resolve(program: object, args: object = (), root: Path | None = None):
         return [
             "/usr/bin/python3",
             str(base / "scripts/run-make-art.py"),
+        ], base
+
+    if name == "kano-code":
+        return [
+            "/usr/bin/python3",
+            str(base / "scripts/run-kano-code.py"),
         ], base
 
     if name == "make-snake":

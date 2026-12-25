@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kano Code — SunQuestOS Offline</title>
+  <style>
+    :root {
+      --orange: #ff6900;
+      --bg: #1f2329;
+      --panel: #2b313a;
+      --border: #3d4654;
+      --text: #f3f5f7;
+      --muted: #a6b0bf;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --danger: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #171a1f;
+      border-bottom: 2px solid var(--orange);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header span.badge {
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--ok);
+      border: 1px solid rgba(63, 185, 80, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-left: 8px;
+    }
+    nav { display: flex; gap: 8px; }
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--orange); }
+    button.primary { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+    main { flex: 1; padding: 18px 20px; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .notice {
+      background: rgba(210, 153, 34, 0.12);
+      border: 1px solid rgba(210, 153, 34, 0.4);
+      color: #f2cc60;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .grid-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr 180px;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: #171a1f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.95rem;
+    }
+    textarea#code {
+      min-height: 360px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    #status { color: var(--muted); font-size: 0.88rem; margin-left: auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; min-height: 1.4em; }
+    .card small { color: var(--muted); }
+    .card .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .hidden { display: none; }
+    @media (max-width: 720px) {
+      .grid-meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Kano Code <span class="badge">100% Offline</span></h1>
+    </div>
+    <nav>
+      <button id="tabEditor" class="primary" type="button">Editor</button>
+      <button id="tabGallery" type="button">My Gallery</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="distNotice" class="notice hidden">
+      Upstream <code>@kano/code</code> source is imported in <code>apps/kano-code/</code>, and its TypeScript/Polymer bundle (<code>dist/</code>) has not been built yet (Node/yarn not installed). You can already create, save, download, manage, and email your <code>.kcode</code> projects offline below.
+    </div>
+
+    <section id="editorView">
+      <div class="grid-meta">
+        <div>
+          <label for="title">Project Name</label>
+          <input id="title" type="text" placeholder="my-first-project" maxlength="80">
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="What does your creation do?" maxlength="500">
+        </div>
+        <div>
+          <label for="language">Mode</label>
+          <select id="language">
+            <option value="javascript">JavaScript</option>
+            <option value="blocks">Blocks (JSON)</option>
+            <option value="text">Text / Notes</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="code">Code</label>
+      <textarea id="code" spellcheck="false" placeholder="// Write your offline Kano Code creation here!"></textarea>
+
+      <div class="actions">
+        <button id="btnSave" class="primary" type="button">Save to Gallery</button>
+        <button id="btnNew" type="button">New</button>
+        <button id="btnDownload" type="button">Download .kcode</button>
+        <button id="btnEmail" type="button">Share by Email</button>
+        <span id="status">Ready (offline).</span>
+      </div>
+    </section>
+
+    <section id="galleryView" class="hidden">
+      <div class="cards" id="galleryCards"></div>
+    </section>
+  </main>
+
+  <script>
+    const CSRF = "__SUNQUESTOS_CSRF_TOKEN__";
+    let currentFilename = "";
+
+    const elTitle = document.getElementById("title");
+    const elDesc = document.getElementById("description");
+    const elLang = document.getElementById("language");
+    const elCode = document.getElementById("code");
+    const elStatus = document.getElementById("status");
+    const elEditor = document.getElementById("editorView");
+    const elGallery = document.getElementById("galleryView");
+    const elTabEditor = document.getElementById("tabEditor");
+    const elTabGallery = document.getElementById("tabGallery");
+    const elCards = document.getElementById("galleryCards");
+
+    function setStatus(msg) {
+      elStatus.textContent = msg;
+    }
+
+    function safeSlug(text) {
+      return (text || "untitled")
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 70) || "untitled";
+    }
+
+    function showTab(which) {
+      const editor = which === "editor";
+      elEditor.classList.toggle("hidden", !editor);
+      elGallery.classList.toggle("hidden", editor);
+      elTabEditor.classList.toggle("primary", editor);
+      elTabGallery.classList.toggle("primary", !editor);
+      if (!editor) loadGallery();
+    }
+
+    async function saveProject() {
+      const title = elTitle.value.trim() || "untitled";
+      const filename = currentFilename || (safeSlug(title) + ".kcode");
+      const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-SunQuestOS-CSRF": CSRF,
+        },
+        body: JSON.stringify({
+          title,
+          description: elDesc.value.trim(),
+          language: elLang.value,
+          code: elCode.value,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus("Save failed: " + (data.error || resp.status));
+        return null;
+      }
+      currentFilename = data.filename;
+      setStatus("Saved locally as " + data.filename);
+      return data.filename;
+    }
+
+    async function openProject(filename) {
+      const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename));
+      if (!resp.ok) {
+        setStatus("Could not open " + filename);
+        return;
+      }
+      const data = await resp.json();
+      currentFilename = data.filename;
+      elTitle.value = data.title || "";
+      elDesc.value = data.description || "";
+      elLang.value = data.language || "javascript";
+      elCode.value = data.code || "";
+      showTab("editor");
+      setStatus("Loaded " + data.filename);
+    }
+
+    async function deleteProject(filename) {
+      if (!confirm("Delete " + filename + " from your local gallery?")) return;
+      const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename), {
+        method: "DELETE",
+        headers: { "X-SunQuestOS-CSRF": CSRF },
+      });
+      if (resp.ok) {
+        if (currentFilename === filename) currentFilename = "";
+        loadGallery();
+      }
+    }
+
+    function downloadProject(filename) {
+      window.location.href = "/api/sunquestos/projects/" + encodeURIComponent(filename) + "/download";
+    }
+
+    async function emailProject(filename) {
+      const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename) + "/email", {
+        method: "POST",
+        headers: { "X-SunQuestOS-CSRF": CSRF },
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        setStatus("Email share failed: " + (data.error || resp.status));
+        return;
+      }
+      if (data.launched) {
+        setStatus("Opened email client with " + filename + " attached.");
+      } else {
+        setStatus("No local email app found. File saved at: " + data.file);
+        window.location.href = data.mailto;
+      }
+    }
+
+    async function loadGallery() {
+      const resp = await fetch("/api/sunquestos/projects");
+      const data = await resp.json();
+      const projects = data.projects || [];
+      elCards.innerHTML = "";
+      if (!projects.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No saved Kano Code projects yet. Create one in the Editor!";
+        elCards.appendChild(empty);
+        return;
+      }
+      for (const p of projects) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const h3 = document.createElement("h3");
+        h3.textContent = p.title;
+        const desc = document.createElement("p");
+        desc.textContent = p.description || "No description";
+        const meta = document.createElement("small");
+        meta.textContent = p.filename + " • " + p.language;
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const bOpen = document.createElement("button");
+        bOpen.textContent = "Open";
+        bOpen.className = "primary";
+        bOpen.onclick = () => openProject(p.filename);
+
+        const bDl = document.createElement("button");
+        bDl.textContent = "Download";
+        bDl.onclick = () => downloadProject(p.filename);
+
+        const bMail = document.createElement("button");
+        bMail.textContent = "Email";
+        bMail.onclick = () => emailProject(p.filename);
+
+        const bDel = document.createElement("button");
+        bDel.textContent = "Delete";
+        bDel.className = "danger";
+        bDel.onclick = () => deleteProject(p.filename);
+
+        actions.append(bOpen, bDl, bMail, bDel);
+        card.append(h3, desc, meta, actions);
+        elCards.appendChild(card);
+      }
+    }
+
+    elTabEditor.onclick = () => showTab("editor");
+    elTabGallery.onclick = () => showTab("gallery");
+    document.getElementById("btnSave").onclick = saveProject;
+    document.getElementById("btnNew").onclick = () => {
+      currentFilename = "";
+      elTitle.value = "";
+      elDesc.value = "";
+      elCode.value = "";
+      setStatus("New project.");
+    };
+    document.getElementById("btnDownload").onclick = async () => {
+      const fn = currentFilename || await saveProject();
+      if (fn) downloadProject(fn);
+    };
+    document.getElementById("btnEmail").onclick = async () => {
+      const fn = currentFilename || await saveProject();
+      if (fn) emailProject(fn);
+    };
+
+    fetch("/api/sunquestos/health")
+      .then(r => r.json())
+      .then(info => {
+        if (!info.dist_built) {
+          document.getElementById("distNotice").classList.remove("hidden");
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

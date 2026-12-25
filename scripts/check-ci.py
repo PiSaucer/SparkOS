@@ -30,9 +30,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# JSONC file with comments (not strict JSON). F11 breakfast.json errors fixed in M4.1.
+# JSONC files with comments (not strict JSON). F11 breakfast.json errors fixed in M4.1.
 KNOWN_JSON_EXCEPTIONS = frozenset({
     "apps/make-art/tsconfig.json",
+    "apps/kano-code/tsconfig.json",
 })
 
 # Uses `goto continue` (valid in Lua 5.2+ / LuaJIT / LÖVE 11.x; not supported by system luac 5.1).

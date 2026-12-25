@@ -23,6 +23,16 @@
       "test_coverage": "tests/test_game_profile.py"
     },
     {
+      "path": "apps/kano-code",
+      "file_count": 200,
+      "role": "educational-app",
+      "origin": "upstream-kano-code-subtree",
+      "license_status": "gpl-2-or-later",
+      "owner": "apps",
+      "runtime_status": "offline-loopback-shell-and-gallery",
+      "test_coverage": "tests/test_kano_code.py"
+    },
+    {
       "path": "apps/make-art",
       "file_count": 1822,
       "role": "educational-app",
