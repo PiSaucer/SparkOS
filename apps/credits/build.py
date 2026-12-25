@@ -5,12 +5,23 @@
 # Licence:  http://www.gnu.org/licences/gpl-2.0.txt GNU General Public License v2
 #
 
+import os
+import tempfile
 import ascii
 import graphics
 import re
 import console
 
-TMP_FILE = '/tmp/actualText'
+
+def credits_text_path():
+    override = os.environ.get('SUNQUESTOS_CREDITS_TEXT')
+    if override:
+        return override
+    base = os.environ.get('XDG_RUNTIME_DIR') or tempfile.gettempdir()
+    return os.path.join(base, 'sunquestos-credits-{}.txt'.format(os.getuid()))
+
+
+TMP_FILE = credits_text_path()
 STAFF_NAMES = 'text/staff'
 
 

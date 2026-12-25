@@ -63,7 +63,14 @@ def init():
     # To add more text to the credits, create an object
     # from the name of the file and list it in the allText array.
 
-    staff = Text("/tmp/actualText")
+    import os
+    import tempfile
+
+    text_path = os.environ.get("SUNQUESTOS_CREDITS_TEXT")
+    if not text_path:
+        base = os.environ.get("XDG_RUNTIME_DIR") or tempfile.gettempdir()
+        text_path = os.path.join(base, "sunquestos-credits-{}.txt".format(os.getuid()))
+    staff = Text(text_path)
     currentText = [staff]
 
 
