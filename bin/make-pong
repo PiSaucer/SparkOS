@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Student CLI wrapper for Make Pong.
+set -eu
+ROOT="${SUNQUESTOS_ROOT:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
+exec /usr/bin/python3 "$ROOT/scripts/import-make-pong.py" run "$@"

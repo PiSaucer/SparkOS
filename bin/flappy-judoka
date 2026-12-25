@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Student CLI wrapper for Flappy Judoka.
+set -eu
+ROOT="${SUNQUESTOS_ROOT:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] && [ -S "$XDG_RUNTIME_DIR/wayland-0" ]; then
+    export WAYLAND_DISPLAY=wayland-0
+fi
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-wayland}"
+fi
+export SUNQUESTOS_COMPAT_ROOT="$ROOT/compatibility"
+cd "$ROOT/apps/flappy-judoka"
+exec /usr/bin/love . "$@"

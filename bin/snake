@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Student CLI wrapper for Make Snake (supports: snake, snake -e, snake -p, snake -t <theme>, ...).
+set -eu
+ROOT="${SUNQUESTOS_ROOT:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
+if [ "$#" -gt 0 ]; then
+    exec /usr/bin/python3 "$ROOT/scripts/run-make-snake.py" -- "$@"
+fi
+exec /usr/bin/python3 "$ROOT/scripts/run-make-snake.py"

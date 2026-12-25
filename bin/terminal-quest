@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Student CLI wrapper for Terminal Quest.
+set -eu
+ROOT="${SUNQUESTOS_ROOT:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] && [ -S "$XDG_RUNTIME_DIR/wayland-0" ]; then
+    export WAYLAND_DISPLAY=wayland-0
+fi
+if [ -x "$ROOT/apps/terminal-quest/.venv/bin/python" ]; then
+    exec "$ROOT/apps/terminal-quest/.venv/bin/python" "$ROOT/apps/terminal-quest/bin/linux-story-gui" "$@"
+fi
+exec /usr/bin/python3 "$ROOT/apps/terminal-quest/bin/linux-story-gui" "$@"
