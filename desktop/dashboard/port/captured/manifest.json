@@ -20,7 +20,7 @@
     },
     {
       "path": "backend/commands.py",
-      "sha256": "918b67faf63bbb4483c236f79dff2b0f1ce15c0e936c128ba66ec4890c64c477"
+      "sha256": "7641120d0499c53c3f54c562832bbd2ad9e39f3260774981431070854947e1dc"
     },
     {
       "path": "backend/context.py",
@@ -28,7 +28,7 @@
     },
     {
       "path": "backend/networking.py",
-      "sha256": "30e1854a44298c583872c095c762fb6564e1963dc842f383a5ba80f65eebca16"
+      "sha256": "3acff4ae39e3e3e521c1cb0b9fa471154ff4ca424dc63e1585c585777574c5d2"
     },
     {
       "path": "backend/notifications.py",
