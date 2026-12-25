@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "pong",
+  "name": "Pong",
+  "version": "1.0.0",
+  "category": "game",
+  "offline": true,
+  "entry_path": "apps/pong",
+  "launcher": "apps/pong",
+  "dependencies": ["love"],
+  "required_modules": [],
+  "description": "Original Kano Pong LÖVE minigame with shared avatar portrait."
+}

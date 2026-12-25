@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "story-mode",
+  "name": "Story Mode",
+  "version": "1.0.0",
+  "category": "game",
+  "offline": true,
+  "entry_path": "apps/story-mode",
+  "launcher": "scripts/run-story-mode.py",
+  "dependencies": ["love", "python3"],
+  "required_modules": ["pong", "flappy-judoka", "make-pong"],
+  "description": "Original Kano overworld adventure and quest supervisor."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "terminal-quest",
+  "name": "Terminal Quest",
+  "version": "1.0.0",
+  "category": "educational",
+  "offline": true,
+  "entry_path": "apps/terminal-quest",
+  "launcher": "apps/terminal-quest/bin/linux-story-gui",
+  "dependencies": ["python3", "python3-gi", "gir1.2-gtk-3.0", "gir1.2-vte-2.91"],
+  "required_modules": [],
+  "description": "Interactive Linux command-line learning adventure."
+}

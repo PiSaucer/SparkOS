@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "make-snake",
+  "name": "Make Snake",
+  "version": "1.0.0",
+  "category": "educational",
+  "offline": true,
+  "entry_path": "apps/make-snake",
+  "launcher": "scripts/run-make-snake.py",
+  "dependencies": ["python3"],
+  "required_modules": [],
+  "description": "Terminal Make Snake game and editor modernized for Python 3."
+}

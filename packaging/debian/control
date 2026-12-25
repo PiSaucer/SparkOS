@@ -1,0 +1,54 @@
+Source: sunquestos
+Section: education
+Priority: optional
+Maintainer: SunQuestOS Maintainers <maintainers@sunquestos.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: sunquestos
+Architecture: arm64
+Depends:
+ ${misc:Depends},
+ python3 (>= 3.11),
+ python3-gi,
+ python3-gi-cairo,
+ python3-dbus,
+ python3-pil,
+ gir1.2-gtk-3.0,
+ gir1.2-vte-2.91,
+ python3-pyqt5,
+ python3-pyqt5.qtquick,
+ python3-pyqt5.qtmultimedia,
+ qml-module-qtquick2,
+ qml-module-qtquick-controls,
+ qml-module-qtquick-layouts,
+ qml-module-qtquick-window2,
+ qml-module-qtgraphicaleffects,
+ qml-module-qtmultimedia,
+ python3-pyqt6,
+ python3-pyqt6.qtwebengine,
+ python3-pyqt6.qtwebchannel,
+ python3-pyqt6.qtmultimedia,
+ python3-pygame,
+ love,
+ zenity,
+ lxterminal,
+ polkitd,
+ network-manager,
+ patch
+Recommends:
+ bsdgames,
+ chromium,
+ pcmanfm,
+ galculator,
+ evince,
+ geany,
+ libreoffice,
+ tuxpaint,
+ tuxtype,
+ sonic-pi
+Description: Offline-first restored Kano educational experience for Raspberry Pi 5
+ SunQuestOS restores and modernizes the Kano Dashboard, Profile, Character
+ Creator, Story Mode, and educational applications on modern Raspberry Pi OS
+ (Debian 13 Trixie, ARM64, Labwc/Wayland) with zero Kano World dependency.

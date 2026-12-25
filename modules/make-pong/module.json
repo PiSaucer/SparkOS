@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "make-pong",
+  "name": "Make Pong",
+  "version": "1.0.0",
+  "category": "educational",
+  "offline": true,
+  "entry_path": "apps/make-pong",
+  "launcher": "scripts/import-make-pong.py",
+  "dependencies": ["python3", "python3-pyqt6", "python3-pygame"],
+  "required_modules": [],
+  "description": "Block-coding Make Pong lessons ported to PyQt6 WebEngine."
+}

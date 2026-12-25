@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "flappy-judoka",
+  "name": "Flappy Judoka",
+  "version": "1.0.0",
+  "category": "game",
+  "offline": true,
+  "entry_path": "apps/flappy-judoka",
+  "launcher": "apps/flappy-judoka",
+  "dependencies": ["love"],
+  "required_modules": [],
+  "description": "Original Kano Flappy Judoka LÖVE minigame with monotonic high score."
+}

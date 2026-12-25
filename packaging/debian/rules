@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Pure Python/QML/Lua assets; no compilation required here.
+
+override_dh_auto_test:
+	python3 -B -m unittest discover -s tests

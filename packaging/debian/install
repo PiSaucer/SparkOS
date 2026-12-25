@@ -1,0 +1,10 @@
+src /opt/sunquestos/
+bin /opt/sunquestos/
+scripts /opt/sunquestos/
+compatibility /opt/sunquestos/
+modules /opt/sunquestos/
+apps /opt/sunquestos/
+core /opt/sunquestos/
+desktop /opt/sunquestos/
+desktop/dashboard/sunquestos-dashboard.desktop usr/share/applications/
+desktop/first-run/xdg/sunquestos-welcome.desktop etc/xdg/autostart/
