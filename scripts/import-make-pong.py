@@ -42,6 +42,32 @@ def sha256(path):
     return h.hexdigest()
 
 
+def checked(root, value):
+    rel = Path(value)
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        raise ValueError(f"Unsafe path: {value}")
+    target = root / rel
+    if not target.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f"Path escapes tree: {value}")
+    return target
+
+
+def _atomic_write_bytes(target, data):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.is_symlink():
+        raise RuntimeError(f"Refusing to overwrite symlink: {target}")
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp-", dir=target.parent)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+        os.replace(tmp, target)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def ignore_backups(directory, names):
     return [name for name in names if
             name in {".git", "__pycache__", ".venv", "node_modules", ".kanoprofile"}
@@ -184,30 +210,66 @@ def capture(source, rootfs):
     print("Original port and ~/.kanoprofile were not modified. No files were staged or committed.")
 
 
-def run():
-    check_ignored()
-    if not RUNTIME.is_dir() or not CAPTURED.is_dir():
-        raise RuntimeError("Run the capture command first.")
-    manifest = json.loads((CAPTURED / "manifest.json").read_text(encoding="utf-8"))
+def apply_patches_and_glue(runtime, captured):
+    manifest = json.loads((captured / "manifest.json").read_text(encoding="utf-8"))
     for entry in manifest["patches"]:
         relative = entry["path"]
-        target = RUNTIME / relative
-        if not target.is_file() or target.is_symlink() or not target.resolve().is_relative_to(RUNTIME):
+        target = checked(runtime, relative)
+        if not target.is_file() or target.is_symlink():
             raise RuntimeError(f"Missing runtime file: {relative}")
         actual = sha256(target)
         if actual == entry["ported_sha256"]:
             continue
         if actual != entry["original_sha256"]:
             raise RuntimeError(f"Unexpected local modification: {relative}. Preserve it before proceeding.")
-        patch = CAPTURED / entry["patch"]
-        subprocess.run(["patch", "--batch", "--forward", str(target), str(patch)],
-                       cwd=RUNTIME, check=True)
-        if sha256(target) != entry["ported_sha256"]:
-            raise RuntimeError(f"Patch result did not match captured hash: {relative}")
+        patch = checked(captured, entry["patch"])
+        with tempfile.TemporaryDirectory(prefix="make-pong-patch-") as temp:
+            output = Path(temp) / "patched"
+            subprocess.run(
+                ["patch", "--batch", "--forward", "--output", str(output), str(target), str(patch)],
+                cwd=runtime, check=True)
+            data = output.read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry["ported_sha256"]:
+                raise RuntimeError(f"Patch result did not match captured hash: {relative}")
+            _atomic_write_bytes(target, data)
     for name in GLUE:
-        data = (CAPTURED / name).read_bytes()
+        src = checked(captured, name)
+        data = src.read_bytes()
         compile(data, name, "exec")
-        (RUNTIME / name).write_bytes(data)
+        _atomic_write_bytes(checked(runtime, name), data)
+
+
+def prepare(source):
+    """Build .local/make-pong-runtime from a clean baseline directory + tracked patches/glue."""
+    check_ignored()
+    source = source.resolve()
+    if RUNTIME.exists():
+        raise RuntimeError("Runtime already exists. Move it aside before preparing.")
+    if not (CAPTURED / "manifest.json").is_file():
+        raise RuntimeError("Captured Make Pong manifest not found.")
+    for name in REQUIRED_DIRS:
+        if not (source / name).is_dir():
+            raise RuntimeError(f"Missing {name} in baseline source: {source}")
+    ROOT.joinpath(".local").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="make-pong-prepare-", dir=ROOT / ".local") as work:
+        runtime = Path(work) / "runtime"
+        runtime.mkdir()
+        for name in RUNTIME_DIRS:
+            if name == "user-content":
+                continue
+            src = source / name
+            if src.is_dir():
+                shutil.copytree(src, runtime / name, symlinks=True, ignore=ignore_backups)
+        apply_patches_and_glue(runtime, CAPTURED)
+        runtime.rename(RUNTIME)
+    print(f"Prepared Make Pong runtime at {RUNTIME}")
+
+
+def run():
+    check_ignored()
+    if not RUNTIME.is_dir() or not CAPTURED.is_dir():
+        raise RuntimeError("Run the capture or prepare command first.")
+    apply_patches_and_glue(RUNTIME, CAPTURED)
 
     env = app_environment(ROOT)
     if not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
@@ -229,11 +291,16 @@ def main():
     default = ROOT / ".local" / "make-pong-import"
     imp.add_argument("--source", type=Path, default=default / "make-pong-port")
     imp.add_argument("--rootfs", type=Path, default=default / "rootfs")
+    prep = sub.add_parser("prepare", help="Stage runtime from baseline sources + tracked patches/glue")
+    prep.add_argument("--source", type=Path, required=True)
     sub.add_parser("run", help="Run the captured port from inside SunQuestOS")
     args = parser.parse_args()
     try:
         if args.command == "capture":
             capture(args.source, args.rootfs)
+            return 0
+        if args.command == "prepare":
+            prepare(args.source)
             return 0
         return run()
     except (OSError, RuntimeError, subprocess.CalledProcessError, ValueError) as error:

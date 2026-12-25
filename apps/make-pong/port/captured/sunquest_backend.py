@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 
 import json
+import os
 import re
+import shutil
 import traceback
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -10,16 +12,23 @@ from PyQt6.QtCore import QObject, QUrl, QTimer
 from sunquestos_core.profiles import ProfileStore
 
 
+def default_make_pong_save_dir() -> Path:
+    data_home = os.environ.get("XDG_DATA_HOME")
+    base = Path(data_home) if data_home else Path.home() / ".local" / "share"
+    return base / "sunquestos" / "make-pong" / "Pong-content"
+
+
 class SunQuestBackend(QObject):
 
-    def __init__(self, view, root):
+    def __init__(self, view, root, save_dir=None):
         super().__init__(view)
 
         self.view = view
         self.root = Path(root).resolve()
 
-        self.save_dir = self.root / "user-content" / "Pong-content"
+        self.save_dir = Path(save_dir).resolve() if save_dir else default_make_pong_save_dir().resolve()
         self.save_dir.mkdir(parents=True, exist_ok=True)
+        self._migrate_legacy_saves()
         self.game_script = self.save_dir / "pong.py"
 
         self.game_process = None
@@ -46,6 +55,17 @@ class SunQuestBackend(QObject):
         }
 
         self.view.urlChanged.connect(self.handle_url)
+
+    def _migrate_legacy_saves(self):
+        """Non-destructively copy legacy runtime saves into durable user storage."""
+        legacy = self.root / "user-content" / "Pong-content"
+        if not legacy.is_dir() or legacy.resolve() == self.save_dir:
+            return
+        if any(self.save_dir.iterdir()):
+            return
+        for item in sorted(legacy.iterdir()):
+            if item.is_file() and not item.is_symlink() and item.suffix in {".py", ".xml", ".json"}:
+                shutil.copy2(item, self.save_dir / item.name)
 
     def handle_url(self, url):
         fragment = url.fragment(

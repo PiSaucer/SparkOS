@@ -3,23 +3,41 @@
 local Profile = {}
 
 local function quote(value)
-    return "'" .. tostring(value):gsub("'", "'\\''") .. "'"
+    local text = tostring(value)
+    if text:find("%z") then
+        return nil
+    end
+    return "'" .. text:gsub("'", "'\\''") .. "'"
 end
 
 local function command(...)
-    local root = assert(os.getenv("SUNQUESTOS_COMPAT_ROOT"))
-    local arguments = {"'/usr/bin/python3'", quote(root .. "/bin/kano-profile-cli")}
+    local root = os.getenv("SUNQUESTOS_COMPAT_ROOT")
+    if not root or root == "" then
+        print("[SunQuestOS] SUNQUESTOS_COMPAT_ROOT is not set")
+        return nil
+    end
+    local cli = quote(root .. "/bin/kano-profile-cli")
+    if not cli then return nil end
+    local arguments = {"'/usr/bin/python3'", cli}
     for _, value in ipairs({...}) do
-        table.insert(arguments, quote(value))
+        local quoted = quote(value)
+        if not quoted then
+            print("[SunQuestOS] Refusing argument with NUL byte")
+            return nil
+        end
+        table.insert(arguments, quoted)
     end
     return table.concat(arguments, " ")
 end
 
 local function read(...)
-    local stream = io.popen(command(...), "r")
+    local cmd = command(...)
+    if not cmd then return nil end
+    local stream = io.popen(cmd, "r")
     if not stream then return nil end
     local value = stream:read("*a")
-    stream:close()
+    local ok = stream:close()
+    if ok == false then return nil end
     value = value:gsub("[\r\n]+$", "")
     if value == "" or value == "VARIABLE_NOT_FOUND" then return nil end
     return value
@@ -50,14 +68,20 @@ function Profile.get(app, key)
 end
 
 function Profile.saveStoryProgress(percentage)
-    local result = os.execute(command("save_story_progress", percentage))
+    local cmd = command("save_story_progress", percentage)
+    if not cmd then return false end
+    local result = os.execute(cmd)
     if result ~= 0 and result ~= true then
         print("[SunQuestOS] Could not update Story Mode discovery")
+        return false
     end
+    return true
 end
 
 function Profile.saveMinigame(key, value)
-    local result = os.execute(command("save_app_state_variable", "love-minigames", key, value))
+    local cmd = command("save_app_state_variable", "love-minigames", key, value)
+    if not cmd then return false end
+    local result = os.execute(cmd)
     if result ~= 0 and result ~= true then
         print("[SunQuestOS] Failed to save minigame profile: " .. tostring(key))
         return false

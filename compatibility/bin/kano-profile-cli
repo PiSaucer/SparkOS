@@ -10,6 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from sunquestos_core.profiles import ProfileStore
 
 
+def _validate_identifier(value, label):
+    if not isinstance(value, str) or not value or "\x00" in value:
+        raise ValueError(f"Invalid {label}: {value!r}")
+    if "/" in value or "\\" in value or value in {".", ".."} or ".." in Path(value).parts:
+        raise ValueError(f"Unsafe {label}: {value!r}")
+    return value
+
+
 def main(args):
     store = ProfileStore()
     try:
@@ -19,6 +27,7 @@ def main(args):
             case ["save_story_progress", percentage]:
                 store.save_story_progress(percentage)
             case ["game_profile", game]:
+                _validate_identifier(game, "game")
                 root = Path(__file__).resolve().parents[2]
                 sys.path[:0] = [str(root / name) for name in (
                     "compatibility/learner", "core/profiles", "core/toolset"
@@ -40,9 +49,12 @@ def main(args):
             case ["is_registered"]:
                 print(0)
             case ["levels", app]:
+                _validate_identifier(app, "app")
                 level, shared = store.levels(app)
                 print(f"{level},{shared}")
             case ["load_app_state_variable", app, key]:
+                _validate_identifier(app, "app")
+                _validate_identifier(key, "key")
                 value = store.get(app, key)
                 if value is None:
                     print("VARIABLE_NOT_FOUND")
@@ -51,8 +63,12 @@ def main(args):
                 else:
                     print(json.dumps(value, ensure_ascii=False))
             case ["save_app_state_variable", "love-minigames", key, value]:
+                _validate_identifier(key, "key")
+                if "\x00" in value:
+                    raise ValueError("Invalid value: contains NUL byte")
                 store.save_minigame(key, value)
             case ["show", app]:
+                _validate_identifier(app, "app")
                 print(json.dumps(store.read_app(app), indent=4, ensure_ascii=False))
             case _:
                 raise ValueError("Unsupported command; use init, game_profile, local_username, "

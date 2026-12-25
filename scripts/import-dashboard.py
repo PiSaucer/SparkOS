@@ -14,7 +14,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURED = ROOT / 'desktop/dashboard/port/captured'
-RUNTIME = ROOT / '.local/dashboard-runtime'
+RUNTIME = Path(os.environ['SUNQUESTOS_RUNTIME_DIR']).resolve() if os.environ.get('SUNQUESTOS_RUNTIME_DIR') else ROOT / '.local/dashboard-runtime'
 DEFAULT = ROOT / '.local' / 'dashboard-import'
 REQUIRED = ('kano-dashboard', 'kano-qt-sdk', 'kano-app-launcher', 'kano-widgets', 'kano-app-catalog')
 ASSETS = ('share', 'licenses', 'fonts', 'icons', 'assets', 'media')
@@ -59,6 +59,8 @@ def checked(root, value):
 
 
 def git_ignored():
+    if not RUNTIME.is_relative_to(ROOT):
+        return
     if subprocess.run(['git', 'check-ignore', '-q', str(RUNTIME.relative_to(ROOT)) + '/'], cwd=ROOT).returncode:
         raise RuntimeError('The local dashboard runtime must be ignored by Git.')
 
@@ -78,16 +80,25 @@ def copy_resources(source, runtime):
         path = source / name
         if path.is_dir():
             shutil.copytree(path, runtime / name, symlinks=True, ignore=ignore)
-    # Runtime remains private. Preserve links to existing local resources; rebase
-    # absolute links within the source tree so they work in the copied tree.
+    # Runtime remains private. Reject symlink escapes outside the source tree;
+    # rebase absolute internal links so they stay inside the copied runtime.
+    source_resolved = source.resolve()
+    runtime_resolved = runtime.resolve()
     for parent, dirs, names in os.walk(runtime, followlinks=False):
         for name in dirs + names:
             path = Path(parent) / name
             if path.is_symlink():
                 target = os.readlink(path)
-                if Path(target).is_absolute() and Path(target).is_relative_to(source):
+                target_path = Path(target)
+                if target_path.is_absolute():
+                    if not target_path.is_relative_to(source_resolved):
+                        raise ValueError(f'Symlink escapes source tree: {path} -> {target}')
                     path.unlink()
-                    path.symlink_to(os.path.relpath(runtime / Path(target).relative_to(source), path.parent))
+                    path.symlink_to(os.path.relpath(runtime / target_path.relative_to(source_resolved), path.parent))
+                else:
+                    resolved = (path.parent / target_path).resolve()
+                    if not resolved.is_relative_to(runtime_resolved):
+                        raise ValueError(f'Relative symlink escapes runtime tree: {path} -> {target}')
 
 
 def glue_files(source):
@@ -218,6 +229,22 @@ def capture(source, rootfs):
     print('Original port and profile unchanged; no files staged or committed.')
 
 
+def _atomic_write_bytes(target, data):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.is_symlink():
+        raise RuntimeError(f'Refusing to overwrite symlink: {target}')
+    fd, tmp_name = tempfile.mkstemp(prefix='.tmp-', dir=target.parent)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(data)
+            stream.flush()
+        os.replace(tmp, target)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def sync(runtime, captured):
     manifest = json.loads((captured / 'manifest.json').read_text(encoding='utf-8'))
     for entry in manifest['patches']:
@@ -233,9 +260,10 @@ def sync(runtime, captured):
         with tempfile.TemporaryDirectory(prefix='dashboard-patch-') as temp:
             output = Path(temp) / 'patched'
             subprocess.run(['patch', '--batch', '--forward', '--output', str(output), str(path), str(patch)], check=True)
-            if digest(output) != entry['ported_sha256']:
+            patched_bytes = output.read_bytes()
+            if hashlib.sha256(patched_bytes).hexdigest() != entry['ported_sha256']:
                 raise RuntimeError(f'Patch hash mismatch: {entry["path"]}')
-            path.write_bytes(output.read_bytes())
+            _atomic_write_bytes(path, patched_bytes)
     for relative in manifest['removed_source_files']:
         if checked(runtime, relative).exists():
             raise RuntimeError(f'Runtime must match the tested port; unexpected legacy source: {relative}')
@@ -247,12 +275,10 @@ def sync(runtime, captured):
     for entry in manifest['glue']:
         original = checked(captured / 'glue', entry['path'])
         target = checked(runtime, entry['path'])
+        data = original.read_bytes()
         if original.suffix == '.py':
-            compile(original.read_bytes(), original.name, 'exec')
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if target.is_symlink():
-            raise RuntimeError(f'Refusing to overwrite link: {target}')
-        shutil.copyfile(original, target)
+            compile(data, original.name, 'exec')
+        _atomic_write_bytes(target, data)
 
 
 def prepare(source):
