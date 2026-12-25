@@ -1,0 +1,15 @@
+{
+    "id": "draw_sound",
+    "name": "Drawing sound",
+    "progress": {
+        "group": "data",
+        "storyNo": 3
+    },
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "draw_sound.json",
+        "show_remix_options": true
+    }]
+}

@@ -1,0 +1,279 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Let's teach your speaker a new power.<br>How about getting it to play every note it can?",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "We need a <b>new block</b> that can play sounds...<br>It's hiding with the other Speaker blocks...can you find it?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "A-ha! It's in here.<br>Can you find the one that <b>plays</b> a sound?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "part_0",
+                        "type": "speaker_play",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "part_0",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "banner": {
+                "text": "That's it!<br>Connect it to this block"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Now we need to pick a sound to play.<br>Can you find the block that has lists of all our sounds?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "part_0",
+                        "type": "speaker_sample",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "part_0",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "K+?U)o?]8Y3XbUn=)28g",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "K+?U)o?]8Y3XbUn=)28g"
+                    }
+                },
+                "target": "SAMPLE"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "K+?U)o?]8Y3XbUn=)28g"
+                    }
+                }
+            },
+            "banner": {
+                "text": "You found it!<br>Connect it to this block"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_1"
+                        },
+                        "value": "Sounds"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Dive into these drop downs! They hold giant lists of sounds!<br>Change <kano-value-preview><span>drum machine</span></kano-value-preview> to <kano-value-preview><span>sounds</span></kano-value-preview>"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_1"
+                        },
+                        "value": "frequency_sweep"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change <kano-value-preview><span>Bell</span></kano-value-preview> to <kano-value-preview><span>Frequency Sweep</span></kano-value-preview>"
+            }
+        },
+        {
+            "banner": {
+                "text": "Wow! Those are all the notes your speaker can play...<br>...from 10 hertz all the way to 20 thousand hertz!",
+                "next_button": true
+            }
+        },
+        {
+            "banner": {
+                "text": "You now have the power to make sounds!",
+                "next_button": true
+            }
+        }
+    ],
+    "parts": [
+        "speaker"
+    ],
+    "modules": [],
+    "variables": [],
+    "filterBlocks": {
+        "speaker": [
+            "speaker_play",
+            "speaker_sample"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"part_0\",\"name\":\"Speaker\",\"type\":\"speaker\",\"tagName\":\"kano-part-speaker\",\"userStyle\":{},\"userProperties\":{},\"position\":{\"x\":225,\"y\":1000},\"partType\":\"hardware\",\"configPanel\":\"disabled\"}], \"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"url('/assets/speaker_background.png')\"}}}"
+}

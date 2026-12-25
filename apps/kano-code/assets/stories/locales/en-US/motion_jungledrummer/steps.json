@@ -1,0 +1,4147 @@
+{
+    "steps": [
+       {
+           "banner": {
+               "text": "Please plug in a Motion sensor for this challenge"
+           },
+           "validation": {
+               "add-part": {
+                   "type": "motion-sensor",
+                   "id": "motion_0"
+               }
+           }
+       },
+        {
+            "banner": {
+                "text": "You're going to play a beat on some awesome Jungle Drums!<br>Open this tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#set_background_color"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#set_background_color",
+                        "id": "block_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, choose a background color... like <kano-value-preview><span>#663366</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "COLOR",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "COLOR",
+                            "id": "block_0"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Control tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "@K`d!Yu~CG4k]-[sgk~!"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "@K`d!Yu~CG4k]-[sgk~!"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "@K`d!Yu~CG4k]-[sgk~!"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's speed it up. Change <kano-value-preview><span>seconds</span></kano-value-preview> to <kano-value-preview><span>frames</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_1"
+                        },
+                        "value": "frames"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the warthog tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "warthog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "warthog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "warthog#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "warthog",
+                        "type": "warthog#ui_scale",
+                        "id": "block_2"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "K9~c+s=wv-+1;:H,d^{5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "K9~c+s=wv-+1;:H,d^{5",
+                            "inputName": "DO"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "K9~c+s=wv-+1;:H,d^{5"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_constrain"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_constrain",
+                        "id": "block_3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "vnj1q;d.F@yG.~OfZo2k"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_2",
+                            "rawId": "vnj1q;d.F@yG.~OfZo2k",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_3"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "vnj1q;d.F@yG.~OfZo2k"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_arithmetic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_arithmetic",
+                        "id": "block_4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "+BEwLiMRQB+!+_^@J2qK"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_3",
+                            "rawId": "+BEwLiMRQB+!+_^@J2qK",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_4"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "+BEwLiMRQB+!+_^@J2qK"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now change <kano-value-preview><span>+</span></kano-value-preview> to <kano-value-preview><span>x multiply</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_4"
+                        },
+                        "value": "MULTIPLY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open this tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "warthog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "warthog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "warthog#ui_size"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "warthog",
+                        "type": "warthog#ui_size",
+                        "id": "block_5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "kXxi{%Ab9s4U*o`u75=N"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "kXxi{%Ab9s4U*o`u75=N",
+                            "inputName": "A"
+                        },
+                        "target": "block_5"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "kXxi{%Ab9s4U*o`u75=N"
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_6"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "kXxi{%Ab9s4U*o`u75=N"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "kXxi{%Ab9s4U*o`u75=N",
+                            "inputName": "B"
+                        },
+                        "target": "block_6"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "kXxi{%Ab9s4U*o`u75=N"
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's make it shrink!<br>Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>0.9</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_6"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_6"
+                        },
+                        "value": "0.9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_7"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "+BEwLiMRQB+!+_^@J2qK"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_3",
+                            "rawId": "+BEwLiMRQB+!+_^@J2qK",
+                            "inputName": "LOW"
+                        },
+                        "target": "block_7"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "+BEwLiMRQB+!+_^@J2qK"
+                    }
+                },
+                "target": "LOW"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>100</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_7"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_7"
+                        },
+                        "value": "100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! 1 down, 3 to go... Let's see if we can get through this quickly😎.<br>Open the tiger tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "tiger"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "tiger"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "tiger#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "tiger",
+                        "type": "tiger#ui_scale",
+                        "id": "block_8"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "vnj1q;d.F@yG.~OfZo2k"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_2",
+                            "rawId": "vnj1q;d.F@yG.~OfZo2k"
+                        },
+                        "target": "block_8"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "vnj1q;d.F@yG.~OfZo2k"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_constrain"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_constrain",
+                        "id": "block_9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_8",
+                        "rawId": "o]S52X8]hh$yKcpR-Nf3"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_8",
+                            "rawId": "o]S52X8]hh$yKcpR-Nf3",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_9"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_8",
+                        "rawId": "o]S52X8]hh$yKcpR-Nf3"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_arithmetic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_arithmetic",
+                        "id": "block_10"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "D=:nC]`nlO=C+4:Ae(=-"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_9",
+                            "rawId": "D=:nC]`nlO=C+4:Ae(=-",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_10"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "D=:nC]`nlO=C+4:Ae(=-"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>+</span></kano-value-preview> to <kano-value-preview><span>x multiply</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_10"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_10"
+                        },
+                        "value": "MULTIPLY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! Open this tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "tiger"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "tiger"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "tiger#ui_size"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "tiger",
+                        "type": "tiger#ui_size",
+                        "id": "block_11"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "GAB}947ypc/h}VNFi9or"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_10",
+                            "rawId": "GAB}947ypc/h}VNFi9or",
+                            "inputName": "A"
+                        },
+                        "target": "block_11"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "GAB}947ypc/h}VNFi9or"
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_12"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "GAB}947ypc/h}VNFi9or"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_10",
+                            "rawId": "GAB}947ypc/h}VNFi9or",
+                            "inputName": "B"
+                        },
+                        "target": "block_12"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "GAB}947ypc/h}VNFi9or"
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>0.9</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_12"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_12"
+                        },
+                        "value": "0.9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_13"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "D=:nC]`nlO=C+4:Ae(=-"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_9",
+                            "rawId": "D=:nC]`nlO=C+4:Ae(=-",
+                            "inputName": "LOW"
+                        },
+                        "target": "block_13"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "D=:nC]`nlO=C+4:Ae(=-"
+                    }
+                },
+                "target": "LOW"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>100</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_13"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_13"
+                        },
+                        "value": "100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! Next, open the dog tray *woof*."
+            },
+            "beacon": {
+                "target": {
+                    "category": "dog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "dog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "dog#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "dog",
+                        "type": "dog#ui_scale",
+                        "id": "block_14"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_8",
+                        "rawId": "o]S52X8]hh$yKcpR-Nf3"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_8",
+                            "rawId": "o]S52X8]hh$yKcpR-Nf3"
+                        },
+                        "target": "block_14"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_8",
+                        "rawId": "o]S52X8]hh$yKcpR-Nf3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_constrain"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_constrain",
+                        "id": "block_15"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": "THuph]R_,u@hxL.cj2rY"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_14",
+                            "rawId": "THuph]R_,u@hxL.cj2rY",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_15"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": "THuph]R_,u@hxL.cj2rY"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_arithmetic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_arithmetic",
+                        "id": "block_16"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "E(LK.8DxIE`_QADdlDp|"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "E(LK.8DxIE`_QADdlDp|",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_16"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "E(LK.8DxIE`_QADdlDp|"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>+</span></kano-value-preview> to <kano-value-preview><span>x multiply</span></kano-value-preview> again."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_16"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_16"
+                        },
+                        "value": "MULTIPLY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open this tray..."
+            },
+            "beacon": {
+                "target": {
+                    "category": "dog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "dog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "dog#ui_size"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "dog",
+                        "type": "dog#ui_size",
+                        "id": "block_17"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_16",
+                        "rawId": "]mXl-f%olfW}.!6jaQM_"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_16",
+                            "rawId": "]mXl-f%olfW}.!6jaQM_",
+                            "inputName": "A"
+                        },
+                        "target": "block_17"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_16",
+                        "rawId": "]mXl-f%olfW}.!6jaQM_"
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_18"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_16",
+                        "rawId": "]mXl-f%olfW}.!6jaQM_"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_16",
+                            "rawId": "]mXl-f%olfW}.!6jaQM_",
+                            "inputName": "B"
+                        },
+                        "target": "block_18"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_16",
+                        "rawId": "]mXl-f%olfW}.!6jaQM_"
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "Shrink it! Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>0.9</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_18"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_18"
+                        },
+                        "value": "0.9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_19"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "E(LK.8DxIE`_QADdlDp|"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "E(LK.8DxIE`_QADdlDp|",
+                            "inputName": "LOW"
+                        },
+                        "target": "block_19"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "E(LK.8DxIE`_QADdlDp|"
+                    }
+                },
+                "target": "LOW"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>100</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_19"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_19"
+                        },
+                        "value": "100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! One more jungle drum to go!<br>Open the gorilla tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "gorilla"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "gorilla"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "gorilla#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "gorilla",
+                        "type": "gorilla#ui_scale",
+                        "id": "block_20"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": "THuph]R_,u@hxL.cj2rY"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_14",
+                            "rawId": "THuph]R_,u@hxL.cj2rY"
+                        },
+                        "target": "block_20"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": "THuph]R_,u@hxL.cj2rY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_constrain"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_constrain",
+                        "id": "block_21"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_20",
+                        "rawId": "2Upkcnv0Oq@#)fJD/)Pl"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_20",
+                            "rawId": "2Upkcnv0Oq@#)fJD/)Pl",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_21"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_20",
+                        "rawId": "2Upkcnv0Oq@#)fJD/)Pl"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_arithmetic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_arithmetic",
+                        "id": "block_22"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "}g:zEj*|R4p:{b%QDu0m"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_21",
+                            "rawId": "}g:zEj*|R4p:{b%QDu0m",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_22"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "}g:zEj*|R4p:{b%QDu0m"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>+</span></kano-value-preview> to <kano-value-preview><span>x multiply</span></kano-value-preview> one more time."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_22"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_22"
+                        },
+                        "value": "MULTIPLY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the gorilla tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "gorilla"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "gorilla"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "gorilla#ui_size"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "gorilla",
+                        "type": "gorilla#ui_size",
+                        "id": "block_23"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_22",
+                        "rawId": "?s(y,(P5[.q%oEL;J|+="
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_22",
+                            "rawId": "?s(y,(P5[.q%oEL;J|+=",
+                            "inputName": "A"
+                        },
+                        "target": "block_23"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_22",
+                        "rawId": "?s(y,(P5[.q%oEL;J|+="
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice. Now open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_24"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_22",
+                        "rawId": "?s(y,(P5[.q%oEL;J|+="
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_22",
+                            "rawId": "?s(y,(P5[.q%oEL;J|+=",
+                            "inputName": "B"
+                        },
+                        "target": "block_24"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_22",
+                        "rawId": "?s(y,(P5[.q%oEL;J|+="
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>0.9</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_24"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_24"
+                        },
+                        "value": "0.9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_25"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "}g:zEj*|R4p:{b%QDu0m"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_21",
+                            "rawId": "}g:zEj*|R4p:{b%QDu0m",
+                            "inputName": "LOW"
+                        },
+                        "target": "block_25"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "}g:zEj*|R4p:{b%QDu0m"
+                    }
+                },
+                "target": "LOW"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>100</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_25"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_25"
+                        },
+                        "value": "100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_when"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_when",
+                        "id": "block_26"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drop the block anywhere on your code space."
+            },
+            "beacon": {
+                "target": "blocks-panel",
+                "offset": 300,
+                "angle": 200
+            },
+            "validation": {
+                "blockly": {
+                    "drop": {
+                        "target": "block_26"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "To add sound to your animal drums, you'll need a speaker<br>Add a part on the right side of the screen."
+            },
+            "beacon": {
+                "target": "add-part-button"
+            },
+            "validation": {
+                "open-parts": true
+            }
+        },
+        {
+            "tooltips": [
+                {
+                    "location": "parts-panel",
+                    "position": "top",
+                    "text": "Click on <b>Speaker</b> to add it to your app"
+                }
+            ],
+            "beacon": {
+                "target": "parts-panel-speaker"
+            },
+            "validation": {
+                "add-part": {
+                    "type": "speaker",
+                    "id": "part_1"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now open the Speaker tray,"
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_play",
+                        "id": "block_27"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_26",
+                        "rawId": "+-X+PU(y80.H{_?)#ewW"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_26",
+                            "rawId": "+-X+PU(y80.H{_?)#ewW",
+                            "inputName": "DO"
+                        },
+                        "target": "block_27"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_26",
+                        "rawId": "+-X+PU(y80.H{_?)#ewW"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_sample",
+                        "id": "block_28"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_27",
+                        "rawId": "N8mlN8+:R{#Ya_NakM$^"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_27",
+                            "rawId": "N8mlN8+:R{#Ya_NakM$^",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_28"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_27",
+                        "rawId": "N8mlN8+:R{#Ya_NakM$^"
+                    }
+                },
+                "target": "SAMPLE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now let's make some noise! <br>Change <kano-value-preview><span>claves</span></kano-value-preview> to <kano-value-preview><span>bass drum</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_28"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_28"
+                        },
+                        "value": "bass_drum"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_playback_rate"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_playback_rate",
+                        "id": "block_29"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_27",
+                        "rawId": "N8mlN8+:R{#Ya_NakM$^"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_27",
+                            "rawId": "N8mlN8+:R{#Ya_NakM$^"
+                        },
+                        "target": "block_29"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_27",
+                        "rawId": "N8mlN8+:R{#Ya_NakM$^"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the warthog tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "warthog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "warthog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "warthog#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "warthog",
+                        "type": "warthog#ui_scale",
+                        "id": "block_30"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_29",
+                        "rawId": "RZaDb9dy`;R]h2IyG_q0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_29",
+                            "rawId": "RZaDb9dy`;R]h2IyG_q0"
+                        },
+                        "target": "block_30"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_29",
+                        "rawId": "RZaDb9dy`;R]h2IyG_q0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_31"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_30",
+                        "rawId": "@nvB3ISV3Hg;[31*b?Ou"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_30",
+                            "rawId": "@nvB3ISV3Hg;[31*b?Ou",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_31"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_30",
+                        "rawId": "@nvB3ISV3Hg;[31*b?Ou"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>200</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_31"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_31"
+                        },
+                        "value": "200"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Awesome! Your first jungle drum is done! Move your hand over the sensor...<br> ...and make a beat! Now, let's finish the rest.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_when"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_when",
+                        "id": "block_32"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drop the block anywhere on your code space."
+            },
+            "beacon": {
+                "target": "blocks-panel",
+                "offset": 300,
+                "angle": 200
+            },
+            "validation": {
+                "blockly": {
+                    "drop": {
+                        "target": "block_32"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>1</span></kano-value-preview> to <kano-value-preview><span>2</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_32"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_32"
+                        },
+                        "value": "2"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_play",
+                        "id": "block_33"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_32",
+                        "rawId": "(5t9.!^TX*i3GPRos={%"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_32",
+                            "rawId": "(5t9.!^TX*i3GPRos={%",
+                            "inputName": "DO"
+                        },
+                        "target": "block_33"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_32",
+                        "rawId": "(5t9.!^TX*i3GPRos={%"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_sample",
+                        "id": "block_34"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_33",
+                        "rawId": "5hJ1~@8I/f{vYBX|-[$Y"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_33",
+                            "rawId": "5hJ1~@8I/f{vYBX|-[$Y",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_34"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_33",
+                        "rawId": "5hJ1~@8I/f{vYBX|-[$Y"
+                    }
+                },
+                "target": "SAMPLE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>claves</span></kano-value-preview> to <kano-value-preview><span>bass drum</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_34"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_34"
+                        },
+                        "value": "bass_drum"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_playback_rate"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_playback_rate",
+                        "id": "block_35"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_33",
+                        "rawId": "5hJ1~@8I/f{vYBX|-[$Y"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_33",
+                            "rawId": "5hJ1~@8I/f{vYBX|-[$Y"
+                        },
+                        "target": "block_35"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_33",
+                        "rawId": "5hJ1~@8I/f{vYBX|-[$Y"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>100</span></kano-value-preview> to <kano-value-preview><span>200</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "RATE",
+                        "id": "block_35"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "RATE",
+                            "id": "block_35"
+                        },
+                        "value": "200"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the tiger tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "tiger"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "tiger"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "tiger#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "tiger",
+                        "type": "tiger#ui_scale",
+                        "id": "block_36"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_35",
+                        "rawId": "^zR[vWa(MjUdMJ~mf/,:"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_35",
+                            "rawId": "^zR[vWa(MjUdMJ~mf/,:"
+                        },
+                        "target": "block_36"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_35",
+                        "rawId": "^zR[vWa(MjUdMJ~mf/,:"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_37"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_36",
+                        "rawId": "-l?87*xD-=p@9=XY|i73"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_36",
+                            "rawId": "-l?87*xD-=p@9=XY|i73",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_37"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_36",
+                        "rawId": "-l?87*xD-=p@9=XY|i73"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>200</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_37"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_37"
+                        },
+                        "value": "200"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_when"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_when",
+                        "id": "block_38"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drop the block anywhere on your code space."
+            },
+            "beacon": {
+                "target": "blocks-panel",
+                "offset": 300,
+                "angle": 200
+            },
+            "validation": {
+                "blockly": {
+                    "drop": {
+                        "target": "block_38"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>1</span></kano-value-preview> to <kano-value-preview><span>3</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_38"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_38"
+                        },
+                        "value": "3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_play",
+                        "id": "block_39"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_38",
+                        "rawId": "*{Bu-iI=/.z2$ed/xL=w"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_38",
+                            "rawId": "*{Bu-iI=/.z2$ed/xL=w",
+                            "inputName": "DO"
+                        },
+                        "target": "block_39"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_38",
+                        "rawId": "*{Bu-iI=/.z2$ed/xL=w"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! Now, open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_sample",
+                        "id": "block_40"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_39",
+                        "rawId": "k0`7KZAu=;dYfk;jOys~"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_39",
+                            "rawId": "k0`7KZAu=;dYfk;jOys~",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_40"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_39",
+                        "rawId": "k0`7KZAu=;dYfk;jOys~"
+                    }
+                },
+                "target": "SAMPLE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>claves</span></kano-value-preview> to <kano-value-preview><span>bass drum</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_40"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_40"
+                        },
+                        "value": "bass_drum"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_playback_rate"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_playback_rate",
+                        "id": "block_41"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_39",
+                        "rawId": "k0`7KZAu=;dYfk;jOys~"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_39",
+                            "rawId": "k0`7KZAu=;dYfk;jOys~"
+                        },
+                        "target": "block_41"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_39",
+                        "rawId": "k0`7KZAu=;dYfk;jOys~"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>100</span></kano-value-preview> to <kano-value-preview><span>300</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "RATE",
+                        "id": "block_41"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "RATE",
+                            "id": "block_41"
+                        },
+                        "value": "300"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Keep it up! Open the dog tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "dog"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "dog"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "dog#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "dog",
+                        "type": "dog#ui_scale",
+                        "id": "block_42"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_41",
+                        "rawId": "J54O1[S,2*q2aGw5sslk"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_41",
+                            "rawId": "J54O1[S,2*q2aGw5sslk"
+                        },
+                        "target": "block_42"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_41",
+                        "rawId": "J54O1[S,2*q2aGw5sslk"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_43"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_42",
+                        "rawId": "6/]m,]NL^j~XAkJ{LANV"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_42",
+                            "rawId": "6/]m,]NL^j~XAkJ{LANV",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_43"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_42",
+                        "rawId": "6/]m,]NL^j~XAkJ{LANV"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>200</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_43"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_43"
+                        },
+                        "value": "200"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_when"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_when",
+                        "id": "block_44"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drop the block anywhere on your code space."
+            },
+            "beacon": {
+                "target": "blocks-panel",
+                "offset": 300,
+                "angle": 200
+            },
+            "validation": {
+                "blockly": {
+                    "drop": {
+                        "target": "block_44"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>1</span></kano-value-preview> to <kano-value-preview><span>4</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_44"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_44"
+                        },
+                        "value": "4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_play",
+                        "id": "block_45"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_44",
+                        "rawId": "U6S#t4*?~D[!GqNcBE!."
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_44",
+                            "rawId": "U6S#t4*?~D[!GqNcBE!.",
+                            "inputName": "DO"
+                        },
+                        "target": "block_45"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_44",
+                        "rawId": "U6S#t4*?~D[!GqNcBE!."
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_sample",
+                        "id": "block_46"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_45",
+                        "rawId": "1$3h[ETYD0KBa4H=bZkL"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_45",
+                            "rawId": "1$3h[ETYD0KBa4H=bZkL",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_46"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_45",
+                        "rawId": "1$3h[ETYD0KBa4H=bZkL"
+                    }
+                },
+                "target": "SAMPLE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>claves</span></kano-value-preview> to <kano-value-preview><span>bass drum</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_46"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_46"
+                        },
+                        "value": "bass_drum"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Speaker tray..."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "part_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "part_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "part_1",
+                        "type": "speaker_playback_rate"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "part_1",
+                        "type": "speaker_playback_rate",
+                        "id": "block_47"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_45",
+                        "rawId": "1$3h[ETYD0KBa4H=bZkL"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_45",
+                            "rawId": "1$3h[ETYD0KBa4H=bZkL"
+                        },
+                        "target": "block_47"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_45",
+                        "rawId": "1$3h[ETYD0KBa4H=bZkL"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>100</span></kano-value-preview> to <kano-value-preview><span>400</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "RATE",
+                        "id": "block_47"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "RATE",
+                            "id": "block_47"
+                        },
+                        "value": "400"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "For the last time, open the gorilla tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "gorilla"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "gorilla"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "gorilla#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "gorilla",
+                        "type": "gorilla#ui_scale",
+                        "id": "block_48"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_47",
+                        "rawId": "K|=C_uy~DlPRE9$ptl}J"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_47",
+                            "rawId": "K|=C_uy~DlPRE9$ptl}J"
+                        },
+                        "target": "block_48"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_47",
+                        "rawId": "K|=C_uy~DlPRE9$ptl}J"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_49"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_48",
+                        "rawId": "e+$n~qK)6Uu~,bgoR-Vb"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_48",
+                            "rawId": "e+$n~qK)6Uu~,bgoR-Vb",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_49"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_48",
+                        "rawId": "e+$n~qK)6Uu~,bgoR-Vb"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>200</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_49"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_49"
+                        },
+                        "value": "200"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Move your hand over the sensor slowly... then speed up!<br> See how the different sensor levels activate each one of the animal drums.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Next, how about changing the sounds to make new instruments",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "motion-sensor",
+        "speaker",
+        "sticker"
+    ],
+    "modules": [
+        "control",
+        "math",
+        "variables"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "normal": [
+            "set_background_color"
+        ],
+        "control": [
+            "every_x_seconds"
+        ],
+        "warthog": [
+            "ui_scale",
+            "ui_size"
+        ],
+        "math": [
+            "math_constrain",
+            "math_arithmetic"
+        ],
+        "variables": [
+            "math_number"
+        ],
+        "tiger": [
+            "ui_scale",
+            "ui_size"
+        ],
+        "dog": [
+            "ui_scale",
+            "ui_size"
+        ],
+        "gorilla": [
+            "ui_scale",
+            "ui_size"
+        ],
+        "motion": [
+            "motion_when"
+        ],
+        "speaker": [
+            "speaker_play",
+            "speaker_sample",
+            "speaker_playback_rate"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"warthog\",\"name\":\"warthog\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/masks\/mask-boar.svg\",\"undefined\":0},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":27.35483870967743,\"y\":140.8763440860215},\"partType\":\"ui\",\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"tiger\",\"name\":\"tiger\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/masks\/mask-tiger.svg\"},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":151.5913978494624,\"y\":145.00537634408602},\"partType\":\"ui\",\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"dog\",\"name\":\"dog\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/masks\/mask-dog.svg\",\"undefined\":0},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":272.7096774193548,\"y\":143.6290322580645},\"partType\":\"ui\",\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"gorilla\",\"name\":\"gorilla\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/masks\/mask-gorilla.svg\",\"undefined\":0},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":396.58064516129025,\"y\":139.5},\"partType\":\"ui\",\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true}],\"code\":{\"snapshot\":{\"javascript\":\"global.when('start', function () {\\n});\\n\",\"pseudo\":\"global.when('start', function () {\\n});\\n\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#ffffff\"}},\"mode\":\"normal\"}"
+}

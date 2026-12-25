@@ -1,0 +1,15 @@
+{
+    "id": "wandering_trails",
+    "name": "Wandering Trails",
+    "progress": {
+        "group": "art_projects",
+        "storyNo": 5
+    },
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "wandering_trails.json",
+        "show_remix_options": true
+    }]
+}

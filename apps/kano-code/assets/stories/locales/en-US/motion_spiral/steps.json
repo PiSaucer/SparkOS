@@ -1,0 +1,1459 @@
+{
+    "steps": [
+       {
+           "banner": {
+               "text": "Please plug in a Motion sensor for this challenge"
+           },
+           "validation": {
+               "add-part": {
+                   "type": "motion-sensor",
+                   "id": "motion_0"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Let's use the Motion Sensor to make painting tool, and paint with motion 🎨",
+               "next_button": true
+           },
+           "beacon": {
+               "target": "banner-button",
+               "offset": 0
+           }
+       },
+        {
+            "banner": {
+                "text": "First let's set up a loop.<br>Open the Control tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Speed it up! Change <kano-value-preview><span>seconds</span></kano-value-preview> to <kano-value-preview><span>frames</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_0"
+                        },
+                        "value": "frames"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's put the brush sticker right in the middle of the canvas.<br>Open the Paintbrush tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_set_x_y"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_set_x_y",
+                        "id": "block_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "4!Zyxld3;3mB#1}]CVsD"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "4!Zyxld3;3mB#1}]CVsD",
+                            "inputName": "DO"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "4!Zyxld3;3mB#1}]CVsD"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice, now open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_2"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "6j=z6O0@6ts~gNKCg2Ia",
+                            "inputName": "X"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                },
+                "target": "X"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>250</span></kano-value-preview>... it's the middle of the canvas, from left to right."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_2"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_2"
+                        },
+                        "value": "250"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now for the vertical position.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "6j=z6O0@6ts~gNKCg2Ia",
+                            "inputName": "Y"
+                        },
+                        "target": "block_3"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>190</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_3"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_3"
+                        },
+                        "value": "190"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now let's use code to move the brush.<br>Open the Paintbrush tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block moves a sticker forwards... drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_move_by"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_move_by",
+                        "id": "block_4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                        },
+                        "target": "block_4"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "6j=z6O0@6ts~gNKCg2Ia"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now use a lerp block to convert your Sensor value.<br>Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_lerp"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_lerp",
+                        "id": "block_5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "G0qk-_2m~-vVK]o-+OYJ"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "G0qk-_2m~-vVK]o-+OYJ",
+                            "inputName": "pixels"
+                        },
+                        "target": "block_5"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "G0qk-_2m~-vVK]o-+OYJ"
+                    }
+                },
+                "target": "pixels"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now to fetch the Sensor data.<br>Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_6"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_5",
+                        "rawId": "E@W1@GhGs(`,pEen@1^$"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_5",
+                            "rawId": "E@W1@GhGs(`,pEen@1^$",
+                            "inputName": "PERCENT"
+                        },
+                        "target": "block_6"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_5",
+                        "rawId": "E@W1@GhGs(`,pEen@1^$"
+                    }
+                },
+                "target": "PERCENT"
+            }
+        },
+        {
+            "banner": {
+                "text": "Hmmm... how about we make the movement more interesting 🤔?<br>Yes! Open the Paintbrush tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block makes a sticker rotate... drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_rotate"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_rotate",
+                        "id": "block_7"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "G0qk-_2m~-vVK]o-+OYJ"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "G0qk-_2m~-vVK]o-+OYJ"
+                        },
+                        "target": "block_7"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "G0qk-_2m~-vVK]o-+OYJ"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Motion tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_8"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_7",
+                        "rawId": "bIIPCO1%xpxAF(rla=nW"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_7",
+                            "rawId": "bIIPCO1%xpxAF(rla=nW",
+                            "inputName": "DEG"
+                        },
+                        "target": "block_8"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_7",
+                        "rawId": "bIIPCO1%xpxAF(rla=nW"
+                    }
+                },
+                "target": "DEG"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now! Put your hand over the sensor and watch the brush sticker go wild!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "You're doing an amazing job. Now, let's make it paint!<br>Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block changes the brush stroke... drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#stroke"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#stroke",
+                        "id": "block_9"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_7",
+                        "rawId": "bIIPCO1%xpxAF(rla=nW"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_7",
+                            "rawId": "bIIPCO1%xpxAF(rla=nW"
+                        },
+                        "target": "block_9"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_7",
+                        "rawId": "bIIPCO1%xpxAF(rla=nW"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice. Now open the Color tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "color"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "color"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "We'll use a color lerp block to move smoothly between two colors.<br>Drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "color_lerp"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "color_lerp",
+                        "id": "block_10"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "{{#dTVhuA%[HcNc?+nhs"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_9",
+                            "rawId": "{{#dTVhuA%[HcNc?+nhs",
+                            "inputName": "COLOR"
+                        },
+                        "target": "block_10"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "{{#dTVhuA%[HcNc?+nhs"
+                    }
+                },
+                "target": "COLOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>#000000</span></kano-value-preview> to <kano-value-preview><span>#ffff33</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "FROM",
+                        "id": "block_10"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "FROM",
+                            "id": "block_10"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>#ffffff</span></kano-value-preview> to <kano-value-preview><span>#ff0000</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TO",
+                        "id": "block_10"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TO",
+                            "id": "block_10"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! Let's use the Sensor data to blend the colors.<br>Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_11"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "-.l8IPjbsbCOt3j7y*DN"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_10",
+                            "rawId": "-.l8IPjbsbCOt3j7y*DN",
+                            "inputName": "PERCENT"
+                        },
+                        "target": "block_11"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_10",
+                        "rawId": "-.l8IPjbsbCOt3j7y*DN"
+                    }
+                },
+                "target": "PERCENT"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>1</span></kano-value-preview> to <kano-value-preview><span>3</span></kano-value-preview>... or a bigger number if you like."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "SIZE",
+                        "id": "block_9"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "SIZE",
+                            "id": "block_9"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now to actually paint with motion... open the draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block draws a line to an x/y point (position on the canvas).<br>Drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#line_to"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#line_to",
+                        "id": "block_12"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "{{#dTVhuA%[HcNc?+nhs"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_9",
+                            "rawId": "{{#dTVhuA%[HcNc?+nhs"
+                        },
+                        "target": "block_12"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_9",
+                        "rawId": "{{#dTVhuA%[HcNc?+nhs"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's use the stickers position to draw.<br>Open the Paintbrush tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_x"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_x",
+                        "id": "block_13"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_12",
+                            "rawId": "Fi72F7-jNvRKARPBxO+5",
+                            "inputName": "X"
+                        },
+                        "target": "block_13"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                },
+                "target": "X"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Paintbrush tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_y"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_y",
+                        "id": "block_14"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_12",
+                            "rawId": "Fi72F7-jNvRKARPBxO+5",
+                            "inputName": "Y"
+                        },
+                        "target": "block_14"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice... keep going! Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#move_to"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#move_to",
+                        "id": "block_15"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_12",
+                            "rawId": "Fi72F7-jNvRKARPBxO+5"
+                        },
+                        "target": "block_15"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_12",
+                        "rawId": "Fi72F7-jNvRKARPBxO+5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Paintbrush tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_x"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_x",
+                        "id": "block_16"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "y@^_v8O3czMj!%/)w):7"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "y@^_v8O3czMj!%/)w):7",
+                            "inputName": "X"
+                        },
+                        "target": "block_16"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "y@^_v8O3czMj!%/)w):7"
+                    }
+                },
+                "target": "X"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Paintbrush tray again..."
+            },
+            "beacon": {
+                "target": {
+                    "category": "paintbrush"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "paintbrush"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "paintbrush#ui_y"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "paintbrush",
+                        "type": "paintbrush#ui_y",
+                        "id": "block_17"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "y@^_v8O3czMj!%/)w):7"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "y@^_v8O3czMj!%/)w):7",
+                            "inputName": "Y"
+                        },
+                        "target": "block_17"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "y@^_v8O3czMj!%/)w):7"
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Awesome! Put your hand over the sensor and make art with Motion!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Why not try changing the color, or size, of the stroke?",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "sticker",
+        "motion-sensor"
+    ],
+    "modules": [
+        "control",
+        "variables",
+        "math",
+        "color"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "control": [
+            "every_x_seconds"
+        ],
+        "sticker": [
+            "ui_set_x_y",
+            "ui_move_by",
+            "ui_rotate",
+            "ui_x",
+            "ui_y"
+        ],
+        "variables": [
+            "math_number"
+        ],
+        "math": [
+            "math_lerp"
+        ],
+        "motion": [
+            "motion_sensor_value"
+        ],
+        "normal": [
+            "stroke",
+            "line_to",
+            "move_to"
+        ],
+        "color": [
+            "color_lerp"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"paintbrush\",\"name\":\"Paintbrush\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":38,\"src\":\"\/assets\/part\/stickers\/other\/other-paintbrush.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":237.69841269841265,\"y\":177.9365079365079},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true}],\"code\":{\"snapshot\":{\"javascript\":\"global.when('start', function () {\\n});\\n\",\"pseudo\":\"global.when('start', function () {\\n});\\n\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#ffffff\"}},\"mode\":\"normal\"}"
+}

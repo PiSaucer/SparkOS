@@ -1,0 +1,16 @@
+{
+    "id": "sports_round",
+    "name": "Sports round",
+    "progress": {
+        "group": "data",
+        "storyNo": 2
+    },
+    "next": "draw_sound",
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "sports_round_data.json",
+        "show_remix_options": true
+    }]
+}

@@ -1,0 +1,73 @@
+<html>
+    <head>
+    <title>kc-ui demo</title>
+
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <script src="@webcomponents/webcomponentsjs/webcomponents-bundle.js"></script>
+    <script type="module" src="@polymer/iron-demo-helpers/demo-snippet.js"></script>
+    <script type="module" src="@polymer/iron-demo-helpers/demo-pages-shared-styles.js"></script>
+    <script type="module" src="../kc-ui.js"></script>
+
+    <!-- FIXME(polymer-modulizer):
+        These imperative modules that innerHTML your HTML are
+        a hacky way to be sure that any mixins in included style
+        modules are ready before any elements that reference them are
+        instantiated, otherwise the CSS @apply mixin polyfill won't be
+        able to expand the underlying CSS custom properties.
+        See: https://github.com/Polymer/polymer-modulizer/issues/154
+        -->
+    <script type="module">
+const $_documentContainer = document.createElement('template');
+$_documentContainer.setAttribute('style', 'display: none;');
+
+$_documentContainer.innerHTML = `<style is="custom-style" include="demo-pages-shared-styles">
+        demo-snippet {
+            --demo-snippet-demo: {
+                padding: 0;
+            };
+        }
+    </style>`;
+
+document.head.appendChild($_documentContainer.content);
+</script>
+    </head>
+    <body unresolved>
+        <script type="module">
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<div class="vertical-section-container">
+            <h3>kc-ui iconset preview</h3>
+            <demo-snippet>
+                <template>
+                    <iron-icon icon="kc-ui:handle"></iron-icon>
+                    <iron-icon icon="kc-ui:close"></iron-icon>
+                    <iron-icon icon="kc-ui:settings"></iron-icon>
+                    <iron-icon icon="kc-ui:save"></iron-icon>
+                    <iron-icon icon="kc-ui:paint-draw"></iron-icon>
+                    <iron-icon icon="kc-ui:paint-fill"></iron-icon>
+                    <iron-icon icon="kc-ui:paint-erase"></iron-icon>
+                    <iron-icon icon="kc-ui:tick"></iron-icon>
+                    <iron-icon icon="kc-ui:restart"></iron-icon>
+                    <iron-icon icon="kc-ui:add"></iron-icon>
+                    <iron-icon icon="kc-ui:duplicate"></iron-icon>
+                    <iron-icon icon="kc-ui:reset"></iron-icon>
+                    <iron-icon icon="kc-ui:arrow"></iron-icon>
+                    <iron-icon icon="kc-ui:minimize"></iron-icon>
+                    <iron-icon icon="kc-ui:maximize"></iron-icon>
+                    <iron-icon icon="kc-ui:import"></iron-icon>
+                    <iron-icon icon="kc-ui:export"></iron-icon>
+                    <iron-icon icon="kc-ui:feedback"></iron-icon>
+                    <iron-icon icon="kc-ui:hamburger"></iron-icon>
+                    <iron-icon icon="kc-ui:undo"></iron-icon>
+                    <iron-icon icon="kc-ui:redo"></iron-icon>
+                </template>
+            </demo-snippet>
+        </div>`;
+
+document.body.appendChild($_documentContainer.content);
+</script>
+    </body>
+</html>

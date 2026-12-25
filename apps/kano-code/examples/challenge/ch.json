@@ -1,0 +1,112 @@
+{
+    "version": "1.0.0",
+    "id": "",
+    "name": "",
+    "defaultApp": "{\"source\":\"<xml xmlns=\\\"http://www.w3.org/1999/xhtml\\\"></xml>\",\"code\":\"app.onStart(function() {\\n  ctx.background = '#BF360C';\\n  ctx.color('#1A237E');\\n  time.every(1, 'seconds', function () {\\n    ctx.moveToRandom();\\n    ctx.circle(5);\\n  });\\n\\n});\\n\",\"parts\":[],\"profile\":\"default\"}",
+    "steps": [
+        {
+            "type": "create-block",
+            "category": "toolbox#app",
+            "blockType": "app_onStart",
+            "alias": "block_0",
+            "openFlyoutCopy": "Open the ${toolbox#app} tray 💥",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "positionUnder": true,
+            "dropCopy": "Drop the block anywhere in your code space"
+        },
+        {
+            "type": "create-block",
+            "category": "toolbox#draw",
+            "blockType": "draw_set_background_color",
+            "alias": "block_1",
+            "openFlyoutCopy": "Open the ${toolbox#draw} tray",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "connectTo": "alias#block_0>input#CALLBACK",
+            "connectCopy": "Connect to this block"
+        },
+        {
+            "type": "change-input",
+            "target": "alias#block_1>input#COLOR>shadow>input#COLOUR",
+            "value": "#BF360C",
+            "bannerCopy": "Change <kc-color-preview color=\"#ffffff\"></kc-color-preview> to <kc-color-preview color=\"#BF360C\"></kc-color-preview>",
+            "skipCheck": true
+        },
+        {
+            "banner": {
+                "text": "The colors now mix from yellow to pink, using lerp you can see all the colors between these two and create art like sunsets",
+                "nextChallengeButton": true
+            },
+            "tooltips": [
+                {
+                    "text": "Try changing the colors here to create cool effects",
+                    "target": "alias#block_1>input#COLOR>shadow>input#COLOUR",
+                    "position": "top"
+                }
+            ],
+            "type": "banner-step"
+        },
+        {
+            "type": "create-block",
+            "category": "toolbox#draw",
+            "blockType": "draw_color",
+            "alias": "block_2",
+            "openFlyoutCopy": "Open the ${toolbox#draw} tray",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "connectTo": "alias#block_1>next",
+            "connectCopy": "Connect to this block"
+        },
+        {
+            "type": "change-input",
+            "target": "alias#block_2>input#COLOR>shadow>input#COLOUR",
+            "value": "#1A237E",
+            "bannerCopy": "Change <kc-color-preview color=\"#000\"></kc-color-preview> to <kc-color-preview color=\"#1A237E\"></kc-color-preview>",
+            "skipCheck": true
+        },
+        {
+            "type": "create-block",
+            "category": "toolbox#control",
+            "blockType": "every_x_seconds",
+            "alias": "block_3",
+            "openFlyoutCopy": "Open the ${toolbox#control} tray",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "connectTo": "alias#block_2>next",
+            "connectCopy": "Connect to this block"
+        },
+        {
+            "type": "create-block",
+            "category": "toolbox#draw",
+            "blockType": "draw_move_to_random",
+            "alias": "block_4",
+            "openFlyoutCopy": "Open the ${toolbox#draw} tray",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "connectTo": "alias#block_3>input#DO",
+            "connectCopy": "Connect to this block"
+        },
+        {
+            "type": "create-block",
+            "category": "toolbox#draw",
+            "blockType": "draw_circle",
+            "alias": "block_5",
+            "openFlyoutCopy": "Open the ${toolbox#draw} tray",
+            "grabBlockCopy": "Drag this block with your mouse or finger into the code space",
+            "connectTo": "alias#block_4>next",
+            "connectCopy": "Connect to this block"
+        }
+    ],
+    "whitelist": {
+        "ctx": [
+            "draw_circle",
+            "draw_move_to_random",
+            "draw_color",
+            "draw_set_background_color"
+        ],
+        "control": [
+            "every_x_seconds"
+        ],
+        "app": [
+            "onStart"
+        ]
+    },
+    "partsWhitelist": {},
+    "parts": []
+}

@@ -1,0 +1,1137 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Your guitar makes noise, but has no strings!<br>Let's add some 😎.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "You'll use a loop to draw 5 strings. You'll also need a variable to make sure you can work on each individual string. Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "variables_set"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "variables_set",
+                        "id": "block_11"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "rawId": "6;jV`:K7Z6S#U+0#TO`G"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "rawId": "6;jV`:K7Z6S#U+0#TO`G"
+                        },
+                        "target": "block_11"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "rawId": "6;jV`:K7Z6S#U+0#TO`G"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>stringNumber</span></kano-value-preview>"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_11"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_11"
+                        },
+                        "value": "stringNumber"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                 "text": "Let's set your string counter to 1.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_12"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_11",
+                        "rawId": "O7e412n`3l]UjNCTwzeL"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_11",
+                            "rawId": "O7e412n`3l]UjNCTwzeL",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_12"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_11",
+                        "rawId": "O7e412n`3l]UjNCTwzeL"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>1</span></kano-value-preview> for string number 1"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_12"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_12"
+                        },
+                        "value": "1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, let's add a loop to draw the strings for us.<br>Open the Control tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block will repeat code a certain number of times.<br>Drag it onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "repeat_x_times"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "repeat_x_times",
+                        "id": "block_13"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_11",
+                        "rawId": "O7e412n`3l]UjNCTwzeL"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_11",
+                            "rawId": "O7e412n`3l]UjNCTwzeL"
+                        },
+                        "target": "block_13"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_11",
+                        "rawId": "O7e412n`3l]UjNCTwzeL"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>10</span></kano-value-preview> to <kano-value-preview><span>5</span></kano-value-preview> because we have 5 strings"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "N",
+                        "id": "block_13"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "N",
+                            "id": "block_13"
+                        },
+                        "value": "5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "So let's draw them! Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block moves the drawing pen (you won't need to hold it though!).<br>Drag it onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#move_to"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#move_to",
+                        "id": "block_14"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_13",
+                        "rawId": "c)!26sO}DG.)4`ad*L3@"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_13",
+                            "rawId": "c)!26sO}DG.)4`ad*L3@",
+                            "inputName": "DO"
+                        },
+                        "target": "block_14"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_13",
+                        "rawId": "c)!26sO}DG.)4`ad*L3@"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's draw the strings from the left to right.<br>Change <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>0</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "X",
+                        "id": "block_14"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "X",
+                            "id": "block_14"
+                        },
+                        "value": "0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now, let's use multiplication to space out the strings.<br>Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_arithmetic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_arithmetic",
+                        "id": "block_15"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": ",kZVkAC;2?b@6sXQDx|."
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_14",
+                            "rawId": ",kZVkAC;2?b@6sXQDx|.",
+                            "inputName": "Y"
+                        },
+                        "target": "block_15"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_14",
+                        "rawId": ",kZVkAC;2?b@6sXQDx|."
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>+</span></kano-value-preview> to <kano-value-preview><span>x multiply</span></kano-value-preview>"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_15"
+                        },
+                        "value": "MULTIPLY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "You'll need a number to space them out.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_16"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "O#~w%czdH?{_#r22Q_=M"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "O#~w%czdH?{_#r22Q_=M",
+                            "inputName": "A"
+                        },
+                        "target": "block_16"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "O#~w%czdH?{_#r22Q_=M"
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>65</span></kano-value-preview>, this is how far apart our strings will be"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_16"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_16"
+                        },
+                        "value": "65"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now you'll use the variable you set earlier.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "variables_get"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "variables_get",
+                        "id": "block_17"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "O#~w%czdH?{_#r22Q_=M"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_15",
+                            "rawId": "O#~w%czdH?{_#r22Q_=M",
+                            "inputName": "B"
+                        },
+                        "target": "block_17"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_15",
+                        "rawId": "O#~w%czdH?{_#r22Q_=M"
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "We only want to work with the current string we're drawing in the loop.<br>Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>stringNumber</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_17"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_17"
+                        },
+                        "value": "stringNumber"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now it's time to decide how the strings will look.<br>Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block moves from the current pen position, drag it onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#move"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#move",
+                        "id": "block_100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block so we move the pen before drawing the string"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                       "id": "block_14"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                           "id": "block_14"
+                        },
+                        "target": "block_100"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                       "id": "block_14"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>0</span></kano-value-preview>"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "X",
+                        "id": "block_100"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "X",
+                            "id": "block_100"
+                        },
+                        "value": "0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>0</span></kano-value-preview>"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "Y",
+                        "id": "block_100"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "Y",
+                            "id": "block_100"
+                        },
+                        "value": "0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's draw lines for the strings.<br>Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#stroke"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#stroke",
+                        "id": "block_18"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_100"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_100"
+                        },
+                        "target": "block_18"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_100"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change the color to <kano-value-preview><span>#ffffff</span></kano-value-preview><br>(or one you really like)"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "COLOR",
+                        "id": "block_18"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "COLOR",
+                            "id": "block_18"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>1</span></kano-value-preview> to <kano-value-preview><span>4</span></kano-value-preview> to draw thicker strings."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "SIZE",
+                        "id": "block_18"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "SIZE",
+                            "id": "block_18"
+                        },
+                        "value": "4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's draw lines for the strings.<br>Open the Draw tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "normal"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "normal"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "normal#line"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "normal#line",
+                        "id": "block_19"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_18",
+                        "rawId": "!Za=VKi1bzs6A_}Nq%fs"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_18",
+                            "rawId": "!Za=VKi1bzs6A_}Nq%fs"
+                        },
+                        "target": "block_19"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_18",
+                        "rawId": "!Za=VKi1bzs6A_}Nq%fs"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's draw the string across the entire canvas.<br>Change <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>600</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "X",
+                        "id": "block_19"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "X",
+                            "id": "block_19"
+                        },
+                        "value": "600"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>0</span></kano-value-preview> to make them straight"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "Y",
+                        "id": "block_19"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "Y",
+                            "id": "block_19"
+                        },
+                        "value": "0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Hmmm... It's only drawing one string, even though the code is repeated 5 times.<br>AH! It's because we need to change the stringNumber variable.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's increase the stringNumber variable to draw the rest of the strings.<br>Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block adds 1 to the variable every time.<br>Drag it onto the code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "unary"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "unary",
+                        "id": "block_20"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_19",
+                        "rawId": "78t/9{e|0*lgJX5?rn#f"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_19",
+                            "rawId": "78t/9{e|0*lgJX5?rn#f"
+                        },
+                        "target": "block_20"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_19",
+                        "rawId": "78t/9{e|0*lgJX5?rn#f"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's increase the stringNumber every loop.<br>Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>stringNumber</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_20"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_20"
+                        },
+                        "value": "stringNumber"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "You set up a loop to draw the strings.<br>It's starting to feel more like a guitar!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "You're making something amazing!<br>Next, use some advanced code to make the strings move and shake.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "motion-sensor",
+        "sticker",
+        "speaker"
+    ],
+    "modules": [
+        "events",
+        "control",
+        "variables",
+        "math"
+    ],
+    "variables": [
+        "stringNumber"
+    ],
+    "filterBlocks": {
+        "motion": [
+            "motion_when",
+            "motion_sensor_value"
+        ],
+        "speaker": [
+            "speaker_play",
+            "speaker_sample"
+        ],
+        "events": [
+            "part_event"
+        ],
+        "control": [
+            "every_x_seconds",
+            "repeat_x_times"
+        ],
+        "normal": [
+            "clear",
+            "set_background_color",
+            "move_to",
+            "move",
+            "stroke",
+            "line"
+        ],
+        "pick": [
+            "ui_set_x_y"
+        ],
+        "variables": [
+            "math_number",
+            "variables_set",
+            "variables_get"
+        ],
+        "math": [
+            "math_lerp",
+            "math_arithmetic",
+            "unary"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"motion\",\"name\":\"Motion\",\"type\":\"motion-sensor\",\"tagName\":\"kano-part-motion-sensor\",\"userStyle\":{},\"userProperties\":{\"mode\":\"proximity\",\"updateInterval\":100},\"nonvolatileProperties\":[],\"position\":{\"x\":208.5,\"y\":156.375},\"partType\":\"hardware\",\"supportedHardware\":[\"motion-sensor\",\"proximity-sensor\"]},{\"id\":\"pick\",\"name\":\"Pick\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/music\/music-pick.svg\",\"undefined\":0},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":299,\"y\":2},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"speaker\",\"name\":\"Speaker\",\"type\":\"speaker\",\"tagName\":\"kano-part-speaker\",\"userStyle\":{},\"userProperties\":{\"undefined\":0},\"nonvolatileProperties\":[],\"position\":{\"x\":165,\"y\":-1},\"partType\":\"hardware\",\"supportedHardware\":[]}],\"code\":{\"snapshot\":{\"javascript\":\"devices.get('motion').whenEntersZone(1, function () {\\n  parts.get('speaker').play('guitar_1st_E');\\n\\n})\\nglobal.when('start', function () {\\n  time.every(1, 'frames', function () {\\n    devices.get('normal').reset();devices.get('normal').setBackgroundColor('#ff9900');\\n    devices.get('pick').setXY(300-1,math.lerp(0, 300, devices.get('motion').getValue())-1);\\n  });\\n});\\n\\ndevices.get('motion').whenEntersZone(2, function () {\\n  parts.get('speaker').play('guitar_2nd_B');\\n\\n})\\ndevices.get('motion').whenEntersZone(3, function () {\\n  parts.get('speaker').play('guitar_3rd_G');\\n\\n})\\ndevices.get('motion').whenEntersZone(4, function () {\\n  parts.get('speaker').play('guitar_4th_D');\\n\\n})\\ndevices.get('motion').whenEntersZone(5, function () {\\n  parts.get('speaker').play('guitar_5th_A');\\n\\n})\",\"pseudo\":\"devices.get('motion').whenEntersZone(1, function () {\\n  parts.get('speaker').play('guitar_1st_E');\\n\\n})\\nglobal.when('start', function () {\\n  time.every(1, 'frames', function () {\\n    devices.get('normal').reset();devices.get('normal').setBackgroundColor('#ff9900');\\n    devices.get('pick').setXY(300-1,math.lerp(0, 300, devices.get('motion').getValue())-1);\\n  });\\n});\\n\\ndevices.get('motion').whenEntersZone(2, function () {\\n  parts.get('speaker').play('guitar_2nd_B');\\n\\n})\\ndevices.get('motion').whenEntersZone(3, function () {\\n  parts.get('speaker').play('guitar_3rd_G');\\n\\n})\\ndevices.get('motion').whenEntersZone(4, function () {\\n  parts.get('speaker').play('guitar_4th_D');\\n\\n})\\ndevices.get('motion').whenEntersZone(5, function () {\\n  parts.get('speaker').play('guitar_5th_A');\\n\\n})\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"motion#motion_when\\\" id=\\\"W0$7Ne5Y)ztc%i9L{s_}\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"ZONE\\\">1<\/field><statement name=\\\"DO\\\"><block type=\\\"speaker#speaker_play\\\" id=\\\"v;)ZgNHC`(S}*FX3{h]f\\\"><value name=\\\"SAMPLE\\\"><block type=\\\"speaker#speaker_sample\\\" id=\\\"52G(#O[cW2x%Bk;a]\/66\\\"><mutation set=\\\"acoustic guitar\\\"><\/mutation><field name=\\\"SET\\\">acoustic guitar<\/field><field name=\\\"SAMPLE\\\">guitar_1st_E<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"545\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><statement name=\\\"DO\\\"><block type=\\\"every_x_seconds\\\" id=\\\"TUx.d!luP2WO;YBCjNSL\\\"><field name=\\\"UNIT\\\">frames<\/field><value name=\\\"INTERVAL\\\"><shadow type=\\\"math_number\\\" id=\\\"L],Bq$L:E[?%ZW;A;x)B\\\"><field name=\\\"NUM\\\">1<\/field><\/shadow><\/value><statement name=\\\"DO\\\"><block type=\\\"normal#clear\\\" id=\\\"l@7_!M8A8J3xw-)FB)[4\\\"><next><block type=\\\"normal#set_background_color\\\" id=\\\"_`!SSA`5PDMF#1@!My9e\\\"><value name=\\\"COLOR\\\"><shadow type=\\\"colour_picker\\\" id=\\\"Nv]@$(T*9-yOs-RBpRJ2\\\"><field name=\\\"COLOUR\\\">#ff9900<\/field><\/shadow><\/value><next><block type=\\\"pick#ui_set_x_y\\\" id=\\\"6;jV`:K7Z6S#U+0#TO`G\\\"><value name=\\\"X\\\"><block type=\\\"math_number\\\" id=\\\"=D)f.1%NM3QaOC@`ydx~\\\"><field name=\\\"NUM\\\">300<\/field><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_lerp\\\" id=\\\"fcsBN2B+EpQCP2U6v!]W\\\"><value name=\\\"FROM\\\"><shadow type=\\\"math_number\\\" id=\\\"-7G)(_:C~j^Wv-M;E30=\\\"><field name=\\\"NUM\\\">0<\/field><\/shadow><\/value><value name=\\\"TO\\\"><shadow type=\\\"math_number\\\" id=\\\")8UZx\/B.J_apA[xq|H4s\\\"><field name=\\\"NUM\\\">300<\/field><\/shadow><\/value><value name=\\\"PERCENT\\\"><shadow type=\\\"math_number\\\" id=\\\"Fbg%M*9(Sj:JrB;P31DQ\\\"><field name=\\\"NUM\\\">50<\/field><\/shadow><block type=\\\"motion#motion_sensor_value\\\" id=\\\"3Fc=Z|hiZjK$Cf6JMtv?\\\"><\/block><\/value><\/block><\/value><\/block><\/next><\/block><\/next><\/block><\/statement><\/block><\/statement><\/block><block type=\\\"motion#motion_when\\\" id=\\\"GW3v:}sr7Oz~s|BysZ^G\\\" x=\\\"60\\\" y=\\\"270\\\"><field name=\\\"ZONE\\\">2<\/field><statement name=\\\"DO\\\"><block type=\\\"speaker#speaker_play\\\" id=\\\"AkUPl~*#B3iDB0a:s|a~\\\"><value name=\\\"SAMPLE\\\"><block type=\\\"speaker#speaker_sample\\\" id=\\\"Q2t\/!6QZv^QlJcHN2FqI\\\"><mutation set=\\\"acoustic guitar\\\"><\/mutation><field name=\\\"SET\\\">acoustic guitar<\/field><field name=\\\"SAMPLE\\\">guitar_2nd_B<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"motion#motion_when\\\" id=\\\")Sm$)EX@e-YGzwDcBZ:q\\\" x=\\\"60\\\" y=\\\"420\\\"><field name=\\\"ZONE\\\">3<\/field><statement name=\\\"DO\\\"><block type=\\\"speaker#speaker_play\\\" id=\\\"]GnIEd|C`m+K-t1uN8mn\\\"><value name=\\\"SAMPLE\\\"><block type=\\\"speaker#speaker_sample\\\" id=\\\"YUhtur2[6?B!N!Q7Fv;^\\\"><mutation set=\\\"acoustic guitar\\\"><\/mutation><field name=\\\"SET\\\">acoustic guitar<\/field><field name=\\\"SAMPLE\\\">guitar_3rd_G<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"motion#motion_when\\\" id=\\\"|ExulGi{=4{[[jg]hDUP\\\" x=\\\"60\\\" y=\\\"570\\\"><field name=\\\"ZONE\\\">4<\/field><statement name=\\\"DO\\\"><block type=\\\"speaker#speaker_play\\\" id=\\\"0?n9^mOq%1mhv=G|!e;g\\\"><value name=\\\"SAMPLE\\\"><block type=\\\"speaker#speaker_sample\\\" id=\\\"xykATxRK.ATooYW%!t5e\\\"><mutation set=\\\"acoustic guitar\\\"><\/mutation><field name=\\\"SET\\\">acoustic guitar<\/field><field name=\\\"SAMPLE\\\">guitar_4th_D<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"motion#motion_when\\\" id=\\\".8CUz?KKj$Bv;EJtXp,N\\\" x=\\\"60\\\" y=\\\"720\\\"><field name=\\\"ZONE\\\">5<\/field><statement name=\\\"DO\\\"><block type=\\\"speaker#speaker_play\\\" id=\\\"8z_`f$;Vku?6?}sIFJcu\\\"><value name=\\\"SAMPLE\\\"><block type=\\\"speaker#speaker_sample\\\" id=\\\"gtIXKO[8yp_d;0?CuTTT\\\"><mutation set=\\\"acoustic guitar\\\"><\/mutation><field name=\\\"SET\\\">acoustic guitar<\/field><field name=\\\"SAMPLE\\\">guitar_5th_A<\/field><\/block><\/value><\/block><\/statement><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#ffffff\"}},\"mode\":\"normal\"}"
+}

@@ -1,0 +1,396 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Your computer has a <b>secret</b><br>But we have ways of making it talk...",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you add a new block to make the computer say something?<br>Tip: Remember how we did it last time?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "speaker",
+                        "type": "say",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "speaker",
+                        "type": "say"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Nice!<br>Connect it to this block"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TEXT",
+                            "id": "block_0"
+                        },
+                        "value": "i"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TEXT",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change to \"<kano-value-preview><span>i</span></kano-value-preview>\""
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Can you make the computer say something else?<br>Find the block in here..."
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you find the block we need?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "speaker",
+                        "type": "say",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "speaker",
+                        "type": "say"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "ld1$mktSmS/taa-fF9yl"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "ld1$mktSmS/taa-fF9yl"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "ld1$mktSmS/taa-fF9yl"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Cool!<br>Connect it to this block"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TEXT",
+                            "id": "block_1"
+                        },
+                        "value": "cannot"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TEXT",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change to \"<kano-value-preview><span>cannot</span></kano-value-preview>\""
+            }
+        },
+        {
+            "banner": {
+                "text": "We can give the computer lots of instructions,<br> and it will do them one after another.",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "We've almost unlocked its secret...<br>Can you add a block to make it say one more thing?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "speaker"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "speaker",
+                        "type": "say",
+                        "id": "block_2"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "speaker",
+                        "type": "say"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "*UpRWFA%/O)Ao`;P%5Dq"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "*UpRWFA%/O)Ao`;P%5Dq"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "*UpRWFA%/O)Ao`;P%5Dq"
+                    }
+                }
+            },
+            "banner": {
+                "text": "You've got it!<br>Connect it to this block"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TEXT",
+                            "id": "block_2"
+                        },
+                        "value": "think"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TEXT",
+                        "id": "block_2"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change to \"<kano-value-preview><span>think</span></kano-value-preview>\""
+            }
+        },
+        {
+            "beacon": {
+                "target": "workspace-panel"
+            },
+            "banner": {
+                "text": "<img src='/assets/icons/emoji/face_with_open_mouth.png' width='20' alt='😮' /> Your computer can't think! It can only do what we tell it to do...<br>That's why we need the power of code!",
+                "next_button": true
+            }
+        },
+        {
+            "banner": {
+                "text": "Ready for the next challenge?",
+                "next_button": true
+            }
+        }
+    ],
+    "parts": [
+        "speaker"
+    ],
+    "modules": [],
+    "variables": [],
+    "filterBlocks": {
+        "speaker": [
+            "say"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"speaker\",\"name\":\"Speaker\",\"type\":\"speaker\",\"tagName\":\"kano-part-speaker\",\"userStyle\":{},\"userProperties\":{},\"position\":{\"x\":225,\"y\":1000},\"partType\":\"hardware\",\"configPanel\":\"disabled\"}], \"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"url('/assets/speaker_background.png')\"}}}"
+}

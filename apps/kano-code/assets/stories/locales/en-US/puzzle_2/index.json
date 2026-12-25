@@ -1,0 +1,24 @@
+{
+    "id": "puzzle_2",
+    "name": "Second Puzzle",
+    "description": "",
+    "progress": {
+        "group": "puzzle_projects"
+    },
+    "next":"puzzle_3",
+    "scenes": [{
+        "overlay_before": {
+            "component": "common/challenge-overlay",
+            "data": {
+                "text": "<h3 style=\"margin: 0 0 4px\">Cool Colors</h3>Now let's make our lights turn cool colors!",
+                "buttonText": "Let's Go!",
+                "background": "/assets/stories/locales/en-US/pixel_1/color-background.png",
+                "character": "/assets/stories/locales/en-US/pixel_1/color-character.png"
+            }
+        },
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "puzzle_2.json",
+        "show_remix_options": true
+    }]
+}

@@ -1,0 +1,953 @@
+{
+    "steps": [
+       {
+           "banner": {
+               "text": "You've made the ball bounce and the paddle move..<br>Now add a score and it's game on!",
+               "next_button": true
+           },
+           "beacon": {
+               "target": "banner-button",
+               "offset": 0
+           }
+       },
+       {
+           "banner": {
+               "text": "You'll need a variable to keep the score.<br>Open the Variables tray."
+           },
+           "beacon": {
+               "target": {
+                   "category": "variables"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "open-flyout": "variables"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Drag the block onto your code space..."
+           },
+           "beacon": {
+               "target": {
+                   "flyout_block": "variables_set"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "create": {
+                       "type": "variables_set",
+                       "id": "block_28"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "...and connect it to this block."
+           },
+           "beacon": {
+               "target": {
+                   "block": {
+                       "rawId": "*3TWFQ!`hg{ToZq-p!%:"
+                   }
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "connect": {
+                       "parent": {
+                           "rawId": "*3TWFQ!`hg{ToZq-p!%:"
+                       },
+                       "target": "block_28"
+                   }
+               }
+           },
+           "phantom_block": {
+               "location": {
+                   "block": {
+                       "rawId": "*3TWFQ!`hg{ToZq-p!%:"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>score</span></kano-value-preview>."
+           },
+           "beacon": {
+               "target": {
+                   "block": {
+                       "id": "block_28"
+                   }
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "value": {
+                       "target": {
+                           "id": "block_28"
+                       },
+                       "value": "score"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "No cheating! Set the score to 0 at the start of the game.<br>Open the Variables tray."
+           },
+           "beacon": {
+               "target": {
+                   "category": "variables"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "open-flyout": "variables"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Drag the block onto your code space..."
+           },
+           "beacon": {
+               "target": {
+                   "flyout_block": "math_number"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "create": {
+                       "type": "math_number",
+                       "id": "block_29"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "...and connect it to this block."
+           },
+           "beacon": {
+               "target": {
+                   "block": {
+                       "id": "block_28",
+                       "rawId": "8Jc2NyhVOyADS7F;Nnx@"
+                   }
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "connect": {
+                       "parent": {
+                           "id": "block_28",
+                           "rawId": "8Jc2NyhVOyADS7F;Nnx@",
+                           "inputName": "VALUE"
+                       },
+                       "target": "block_29"
+                   }
+               }
+           },
+           "phantom_block": {
+               "location": {
+                   "block": {
+                       "id": "block_28",
+                       "rawId": "8Jc2NyhVOyADS7F;Nnx@"
+                   }
+               },
+               "target": "VALUE"
+           }
+       },
+       {
+           "banner": {
+               "text": "Now, make sure the score goes up!<br>Open the Math tray."
+           },
+           "beacon": {
+               "target": {
+                   "category": "math"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "open-flyout": "math"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "This block adds 1 to any variable.<br>Drag it onto your code space..."
+           },
+           "beacon": {
+               "target": {
+                   "flyout_block": "unary"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "create": {
+                       "type": "unary",
+                       "id": "block_34"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "...and connect it to this block, so it activates when the ball hits the right side."
+           },
+           "beacon": {
+               "target": {
+                   "block": {
+                       "rawId": "_QWD,kH+xqdIBexwjB;M"
+                   }
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "connect": {
+                       "parent": {
+                           "rawId": "_QWD,kH+xqdIBexwjB;M"
+                       },
+                       "target": "block_34"
+                   }
+               }
+           },
+           "phantom_block": {
+               "location": {
+                   "block": {
+                       "rawId": "_QWD,kH+xqdIBexwjB;M"
+                   }
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Now, change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>score</span></kano-value-preview>."
+           },
+           "beacon": {
+               "target": {
+                   "block": {
+                       "id": "block_34"
+                   }
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "value": {
+                       "target": {
+                           "id": "block_34"
+                       },
+                       "value": "score"
+                   }
+               }
+           }
+       },
+        {
+            "banner": {
+                "text": "Nice! Let's show the player the score.<br>Open the ScoreText tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "scoretext"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "scoretext"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block changes the text inside the part.<br>Drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "scoretext#set_value"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "scoretext",
+                        "type": "scoretext#set_value",
+                        "id": "block_21"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "rawId": "wb/gelIz4`o,e6oK)D#="
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "rawId": "wb/gelIz4`o,e6oK)D#="
+                        },
+                        "target": "block_21"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "rawId": "wb/gelIz4`o,e6oK)D#="
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "You can use the score variable you set earlier.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "variables_get"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "variables_get",
+                        "id": "block_22"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "Y2v@@QC9Nab?)=`EgCe~"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_21",
+                            "rawId": "Y2v@@QC9Nab?)=`EgCe~",
+                            "inputName": "INPUT"
+                        },
+                        "target": "block_22"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "Y2v@@QC9Nab?)=`EgCe~"
+                    }
+                },
+                "target": "INPUT"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>score</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_22"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_22"
+                        },
+                        "value": "score"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Does the score goes up when the ball hits the right side?<br>Great! Now let's only show the score when it's GAME OVER.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's use an If statement to run code if the player loses. <br>Open the Logic tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "logic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "logic"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Any code inside this block will activate when the conditions are met,(in this case, when a player loses)... Drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "controls_if"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "controls_if",
+                        "id": "block_23"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "Y2v@@QC9Nab?)=`EgCe~"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_21",
+                            "rawId": "Y2v@@QC9Nab?)=`EgCe~"
+                        },
+                        "target": "block_23"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_21",
+                        "rawId": "Y2v@@QC9Nab?)=`EgCe~"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice, now let's set up the conditions.<br>Open the Logic tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "logic"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "logic"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "logic_compare"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "logic_compare",
+                        "id": "block_24"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_23",
+                        "rawId": "Gr8{2l,@GevNemCNi3{Q"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_23",
+                            "rawId": "Gr8{2l,@GevNemCNi3{Q",
+                            "inputName": "IF0"
+                        },
+                        "target": "block_24"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_23",
+                        "rawId": "Gr8{2l,@GevNemCNi3{Q"
+                    }
+                },
+                "target": "IF0"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>=</span></kano-value-preview> to <kano-value-preview><span>< less than</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_24"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_24"
+                        },
+                        "value": "LT"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's use the X position (left and right) of the ball to know if it leaves the screen. <br>Open the Ball tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "ball"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "ball"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "ball#ui_x"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "ball",
+                        "type": "ball#ui_x",
+                        "id": "block_25"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_24",
+                        "rawId": "f1C?U|5|2ew@ay2f!c6T"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_24",
+                            "rawId": "f1C?U|5|2ew@ay2f!c6T",
+                            "inputName": "A"
+                        },
+                        "target": "block_25"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_24",
+                        "rawId": "f1C?U|5|2ew@ay2f!c6T"
+                    }
+                },
+                "target": "A"
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_26"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_24",
+                        "rawId": "f1C?U|5|2ew@ay2f!c6T"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_24",
+                            "rawId": "f1C?U|5|2ew@ay2f!c6T",
+                            "inputName": "B"
+                        },
+                        "target": "block_26"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_24",
+                        "rawId": "f1C?U|5|2ew@ay2f!c6T"
+                    }
+                },
+                "target": "B"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>-80</span></kano-value-preview>.<br>(That's off the screen to the left)."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_26"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_26"
+                        },
+                        "value": "-80"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, let's make something happen when those conditions are met.<br>Open the ScoreText tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "scoretext"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "scoretext"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block will show or hide the text."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "scoretext#ui_show_hide"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "scoretext",
+                        "type": "scoretext#ui_show_hide",
+                        "id": "block_27"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block.<br>It will pop up when the player loses."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_23"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_23",
+                            "inputName": "DO0"
+                        },
+                        "target": "block_27"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_23"
+                    }
+                },
+                "target": "DO0"
+            }
+        },
+        {
+            "banner": {
+                "text": "You're almost done with the scoreboard! You just need to hide the score at the start.<br> Open the ScoreText tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "scoretext"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "scoretext"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "scoretext#ui_show_hide"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "scoretext",
+                        "type": "scoretext#ui_show_hide",
+                        "id": "block_30"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_28",
+                        "rawId": "8Jc2NyhVOyADS7F;Nnx@"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_28",
+                            "rawId": "8Jc2NyhVOyADS7F;Nnx@"
+                        },
+                        "target": "block_30"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_28",
+                        "rawId": "8Jc2NyhVOyADS7F;Nnx@"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>show</span></kano-value-preview> to <kano-value-preview><span>hide</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_30"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_30"
+                        },
+                        "value": "hide"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Try playing the game... the score will show when you lose.<br>It's OK - practice makes a master!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "For the last part of the challenge, you'll add a restart button to our game!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "sticker",
+        "box",
+        "motion-sensor",
+        "text"
+    ],
+    "modules": [
+        "variables",
+        "control",
+        "math",
+        "logic",
+        "events"
+    ],
+    "variables": [
+        "ballSpeedX",
+        "ballSpeedY",
+        "score"
+    ],
+    "filterBlocks": {
+        "variables": [
+            "variables_set",
+            "math_number",
+            "variables_get"
+        ],
+        "ball": [
+            "ui_set_x_y",
+            "ui_x",
+            "ui_y",
+            "ui_rotate"
+        ],
+        "control": [
+            "every_x_seconds"
+        ],
+        "math": [
+            "math_arithmetic",
+            "math_lerp",
+            "unary"
+        ],
+        "paddle": [
+            "ui_set_x_y"
+        ],
+        "motion": [
+            "motion_sensor_value"
+        ],
+        "scoretext": [
+            "set_value",
+            "ui_show_hide"
+        ],
+        "logic": [
+            "controls_if",
+            "logic_compare"
+        ],
+        "events": [
+            "collision_event"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"ball\",\"name\":\"Ball\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":51,\"src\":\"\/assets\/part\/stickers\/other\/other-ball.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":-1496,\"y\":39},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":-1495,\"scale\":100,\"visible\":true},{\"id\":\"paddle\",\"name\":\"Paddle\",\"type\":\"box\",\"tagName\":\"kano-ui-box\",\"userStyle\":{\"width\":\"25px\",\"height\":\"107px\",\"background-color\":\"#ffffff\"},\"userProperties\":{\"strokeSize\":2,\"strokeColor\":\"#ffffff\"},\"nonvolatileProperties\":[],\"position\":{\"x\":-1,\"y\":-1},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"strokeSize\",\"type\":\"range\",\"label\":\"Stroke Size\",\"symbol\":\"px\"},{\"key\":\"strokeColor\",\"type\":\"color\",\"label\":\"Stroke Color\"}],\"style\":[\"width\",\"height\",\"background-color\"]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"motion\",\"name\":\"Motion\",\"type\":\"motion-sensor\",\"tagName\":\"kano-part-motion-sensor\",\"userStyle\":{},\"userProperties\":{\"mode\":\"proximity\",\"updateInterval\":100},\"nonvolatileProperties\":[],\"position\":{\"x\":191,\"y\":143.25},\"partType\":\"hardware\",\"supportedHardware\":[\"motion-sensor\",\"proximity-sensor\"]},{\"id\":\"scoretext\",\"name\":\"ScoreText\",\"type\":\"text\",\"tagName\":\"kano-ui-text\",\"userStyle\":{\"color\":\"#ffffff\",\"font-size\":\"5em\",\"font-family\":\"Bariol\"},\"userProperties\":{\"text\":0},\"nonvolatileProperties\":[],\"position\":{\"x\":237.91099476439788,\"y\":113.76308900523564},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"text\",\"type\":\"text\",\"label\":\"Text\"}],\"style\":[\"color\",\"font-size\",\"font-family\"]},\"rotation\":0,\"scale\":100,\"visible\":true}],\"code\":{\"snapshot\":{\"javascript\":\"var ballSpeedY, ballSpeedX, item, score;\\n\\n\\nglobal.when('start', function () {\\n  ballSpeedX = 5;\\n  ballSpeedY = 10;\\n  devices.get('ball').setXY(150-1,150-1);\\n  time.every(1, 'frames', function () {\\n    devices.get('ball').setXY(devices.get('ball').getX()+1 + ballSpeedX-1,devices.get('ball').getY()+1 + ballSpeedY-1);\\n    devices.get('ball').absolute_rotate(devices.get('ball').getX()+1);\\n    devices.get('paddle').setXY(0-1,math.lerp(0, 280, devices.get('motion').getValue())-1);\\n  });\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@right-edge', function () {\\n  ballSpeedX = -5;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@top-edge', function () {\\n  ballSpeedY = 10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@bottom-edge', function () {\\n  ballSpeedY = -10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), parts.get('paddle'), function () {\\n  ballSpeedX = 5;\\n});\\n\",\"pseudo\":\"global.when('start', function () {\\n  ballSpeedX = 5;\\n  ballSpeedY = 10;\\n  devices.get('ball').setXY(150-1,150-1);\\n  time.every(1, 'frames', function () {\\n    devices.get('ball').setXY(devices.get('ball').getX()+1 + ballSpeedX-1,devices.get('ball').getY()+1 + ballSpeedY-1);\\n    devices.get('ball').absolute_rotate(devices.get('ball').getX()+1);\\n    devices.get('paddle').setXY(0-1,math.lerp(0, 280, devices.get('motion').getValue())-1);\\n  });\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@right-edge', function () {\\n  ballSpeedX = -5;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@top-edge', function () {\\n  ballSpeedY = 10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@bottom-edge', function () {\\n  ballSpeedY = -10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), parts.get('paddle'), function () {\\n  ballSpeedX = 5;\\n});\\n\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"\/ysGL~SRUE`gLp,+r3;J\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"P\/]g(JfLs()IINz61Lg=\\\"><field name=\\\"NUM\\\">5<\/field><\/block><\/value><next><block type=\\\"variables_set\\\" id=\\\"$;fz22),1T,q,WcPSBxH\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"uSBh_?)2er1E`@}y,~|-\\\"><field name=\\\"NUM\\\">10<\/field><\/block><\/value><next><block type=\\\"ball#ui_set_x_y\\\" id=\\\"!7_XRJ,azz!~ed-m}~4A\\\"><value name=\\\"X\\\"><block type=\\\"math_number\\\" id=\\\"h`a9H`JRWZspPlNpiBEM\\\"><field name=\\\"NUM\\\">150<\/field><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_number\\\" id=\\\"OgPnl7IHu20asq.\/t)Y0\\\"><field name=\\\"NUM\\\">150<\/field><\/block><\/value><next><block type=\\\"every_x_seconds\\\" id=\\\"*3TWFQ!`hg{ToZq-p!%:\\\"><field name=\\\"UNIT\\\">frames<\/field><value name=\\\"INTERVAL\\\"><shadow type=\\\"math_number\\\" id=\\\"u}XKFODx.e8S(#7alUET\\\"><field name=\\\"NUM\\\">1<\/field><\/shadow><\/value><statement name=\\\"DO\\\"><block type=\\\"ball#ui_set_x_y\\\" inline=\\\"false\\\" id=\\\"Zx=TwO`r1}k#^z=@9[8+\\\"><value name=\\\"X\\\"><block type=\\\"math_arithmetic\\\" id=\\\"!*)tgz;?44080pZ=uf^`\\\"><field name=\\\"OP\\\">ADD<\/field><value name=\\\"A\\\"><block type=\\\"ball#ui_x\\\" id=\\\"okG+43MSua8AAj!x~%yE\\\"><\/block><\/value><value name=\\\"B\\\"><block type=\\\"variables_get\\\" id=\\\":VE6usLrP%E8?Wso972c\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><\/block><\/value><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_arithmetic\\\" id=\\\"j|%Avu*v;@%#kMY.k8|k\\\"><field name=\\\"OP\\\">ADD<\/field><value name=\\\"A\\\"><block type=\\\"ball#ui_y\\\" id=\\\"OyyJ1-pGI3x(MN6-lH00\\\"><\/block><\/value><value name=\\\"B\\\"><block type=\\\"variables_get\\\" id=\\\"ACr=ZkNo5rb2VLsx_dvI\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><\/block><\/value><\/block><\/value><next><block type=\\\"ball#ui_rotate\\\" id=\\\"^G^eA{$G)gO!G1h)7[|W\\\"><field name=\\\"DIR\\\">absolute<\/field><value name=\\\"DEG\\\"><block type=\\\"ball#ui_x\\\" id=\\\"s(l5B^8hBd$u|VZa[Z3V\\\"><\/block><\/value><next><block type=\\\"paddle#ui_set_x_y\\\" id=\\\"wb\/gelIz4`o,e6oK)D#=\\\" ><value name=\\\"X\\\"><block type=\\\"math_number\\\" id=\\\"XD;(gV|ZU-oO]EKn%uYW\\\"><field name=\\\"NUM\\\">0<\/field><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_lerp\\\" id=\\\"@2#$t;:1Gi^E(y%+hr7$\\\"><value name=\\\"FROM\\\"><shadow type=\\\"math_number\\\" id=\\\"h\/zM?n|3(YRi*]G=C[{(\\\"><field name=\\\"NUM\\\">0<\/field><\/shadow><\/value><value name=\\\"TO\\\"><shadow type=\\\"math_number\\\" id=\\\"0N`OHYi4`=7I)li|Vif(\\\"><field name=\\\"NUM\\\">280<\/field><\/shadow><\/value><value name=\\\"PERCENT\\\"><shadow type=\\\"math_number\\\" id=\\\"rh1(rNHhyB3vKB=2p2p.\\\"><field name=\\\"NUM\\\">50<\/field><\/shadow><block type=\\\"motion#motion_sensor_value\\\" id=\\\"s6XR5J:9dO1hB9_Pc,Qv\\\"><\/block><\/value><\/block><\/value><\/block><\/next><\/block><\/next><\/block><\/statement><\/block><\/next><\/block><\/next><\/block><\/next><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"]1O!G:@l^fx{wDsx;GR@\\\" x=\\\"750\\\" y=\\\"120\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@right-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"_QWD,kH+xqdIBexwjB;M\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"3j1ngY3Ycl!X)N`K-#S(\\\"><field name=\\\"NUM\\\">-5<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"qiju33:R5Y48#s:91D~C\\\" x=\\\"750\\\" y=\\\"252\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@top-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"bty|?bLQqcQ4nQ=RhtC~\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"wLjB6*~%nj46iJ]\/YbQ1\\\"><field name=\\\"NUM\\\">10<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"Y17R9T%TLSYE^l=]H8%w\\\" x=\\\"750\\\" y=\\\"420\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@bottom-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"-LQ.yK_%dy:ZCEv9o,sc\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"?OG%\/yyF07hlas?a*OVT\\\"><field name=\\\"NUM\\\">-10<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"0,Iu@[x1IPR4z$|9ob$T\\\" x=\\\"750\\\" y=\\\"583\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">parts.get('paddle')<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"CO6[MaPWal|-nrpN0%H(\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"i#N{H2Bl8%K)%)U82cBW\\\"><field name=\\\"NUM\\\">5<\/field><\/block><\/value><\/block><\/statement><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#36ac2d\"}},\"mode\":\"normal\"}"
+}

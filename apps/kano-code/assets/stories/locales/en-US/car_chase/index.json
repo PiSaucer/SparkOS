@@ -1,0 +1,16 @@
+{
+    "id": "car_chase",
+    "name": "Car chase",
+    "next": "wandering_trails",
+    "progress": {
+        "group": "art_projects",
+        "storyNo": 4
+    },
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "car_chase.json",
+        "show_remix_options": true
+    }]
+}

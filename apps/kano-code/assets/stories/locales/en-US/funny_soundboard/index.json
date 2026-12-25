@@ -1,0 +1,16 @@
+{
+    "id": "funny_soundboard",
+    "name": "Funny Soundboard",
+    "next": "scratch_dj",
+    "progress": {
+        "group": "sound_projects",
+        "storyNo": 1
+    },
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "funny_soundboard.json",
+        "show_remix_options": true
+    }]
+}

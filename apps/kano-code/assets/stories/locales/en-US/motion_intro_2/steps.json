@@ -1,0 +1,675 @@
+{
+    "steps": [
+      {
+          "banner": {
+              "text": "Please plug in a Motion sensor for this challenge"
+          },
+          "validation": {
+              "add-part": {
+                  "type": "motion-sensor",
+                  "id": "motion_0"
+              }
+          }
+      },
+      {
+          "banner": {
+              "text": "You can use code and the Sensor value to control all sorts of things! <br>Let's use it on these stickers and see what happens.",
+              "next_button": true
+          },
+          "beacon": {
+              "target": "banner-button",
+              "offset": 0
+          }
+      },
+        {
+            "banner": {
+               "text": "First, add a loop to read the Sensor data over and over. <br> Open the Control tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            }
+        },
+        {
+            "banner": {
+               "text": "Do you remember this block? <br> It will run the code inside it every second."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+               "text": "Great! We want to check the Sensor more than every second, <br> so change <kano-value-preview><span>seconds</span></kano-value-preview> to <kano-value-preview><span>frames</span></kano-value-preview>"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_0"
+                        },
+                        "value": "frames"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's make the 🐍 sticker move using the Sensor.<br>Open the Snake tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "snake"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "snake"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This code block will move the sticker.<br> Drag it onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "snake#ui_set_x_y"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "snake",
+                        "type": "snake#ui_set_x_y",
+                        "id": "block_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "E/Y8Uu.hZDwHY;t7k#FQ"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "E/Y8Uu.hZDwHY;t7k#FQ",
+                            "inputName": "DO"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "E/Y8Uu.hZDwHY;t7k#FQ"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice! Open the Snake tray again..."
+            },
+            "beacon": {
+                "target": {
+                    "category": "snake"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "snake"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and drag this block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "snake#ui_x"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "snake",
+                        "type": "snake#ui_x",
+                        "id": "block_2"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block..."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "M?`G_YGr7hXRR+951Jw0",
+                            "inputName": "X"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                },
+                "target": "X"
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now, let's read the Sensor data as a value, just like before.<br>Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block reads the Sensor value. <br>Drag it onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "M?`G_YGr7hXRR+951Jw0",
+                            "inputName": "Y"
+                        },
+                        "target": "block_3"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Move your hand over the sensor.<br> Does the Snake move up and down with the Sensor value?",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Awesome! Now let's spin that 🐌. <br>Open the Snail tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "snail"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "snail"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block makes the sticker rotate 🌀. <br> Drag it onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "snail#ui_rotate"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "snail",
+                        "type": "snail#ui_rotate",
+                        "id": "block_4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "M?`G_YGr7hXRR+951Jw0"
+                        },
+                        "target": "block_4"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "M?`G_YGr7hXRR+951Jw0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's add your Sensor value again. <br> Open the Motion tray..."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block... just like last time."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "yu:gRNnX[THv9A@36^6y"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "yu:gRNnX[THv9A@36^6y",
+                            "inputName": "DEG"
+                        },
+                        "target": "block_5"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "yu:gRNnX[THv9A@36^6y"
+                    }
+                },
+                "target": "DEG"
+            }
+        },
+        {
+            "banner": {
+                "text": "Move your hand over the sensor.<br> Can you see the value making the Snail spin?",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Finally, let's change the size of the 🐡. <br>Open the Fish tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "fish"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "fish"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block changes the size of the sticker. <br> Can you guess where to put it?"
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "fish#ui_scale"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "fish",
+                        "type": "fish#ui_scale",
+                        "id": "block_6"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...(Connect it to this block)..."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "yu:gRNnX[THv9A@36^6y"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "yu:gRNnX[THv9A@36^6y"
+                        },
+                        "target": "block_6"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "yu:gRNnX[THv9A@36^6y"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Good job 😃. <br> Open the Motion tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_7"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_6",
+                        "rawId": "V^:Qb,yzK$|}|HLIB.Le"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_6",
+                            "rawId": "V^:Qb,yzK$|}|HLIB.Le",
+                            "inputName": "FACTOR"
+                        },
+                        "target": "block_7"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_6",
+                        "rawId": "V^:Qb,yzK$|}|HLIB.Le"
+                    }
+                },
+                "target": "FACTOR"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now, put your hand over the sensor again.<br> All three stickers react in their own way to the Sensor value!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Next let's use new code blocks called if statements, and see what we can do!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "sticker",
+        "motion-sensor"
+    ],
+    "modules": [
+        "control"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "control": [
+            "every_x_seconds"
+        ],
+        "snake": [
+            "ui_set_x_y",
+            "ui_x"
+        ],
+        "motion": [
+            "motion_sensor_value"
+        ],
+        "snail": [
+            "ui_rotate"
+        ],
+        "fish": [
+            "ui_scale"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"snake\",\"name\":\"Snake\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/animals\/animal-snake.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":41.04519774011291,\"y\":150.1059322033897},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"snail\",\"name\":\"Snail\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/animals\/animal-snail.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":208.81920903954787,\"y\":142.87429378531064},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true},{\"id\":\"fish\",\"name\":\"Fish\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":100,\"src\":\"\/assets\/part\/stickers\/animals\/animal-blowfish.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":370.80790960451964,\"y\":150.1059322033897},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":0,\"scale\":100,\"visible\":true}],\"code\":{\"snapshot\":{\"javascript\":\"global.when('start', function () {\\n});\\n\",\"pseudo\":\"global.when('start', function () {\\n});\\n\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#59b3d0\"}},\"mode\":\"normal\"}"
+}

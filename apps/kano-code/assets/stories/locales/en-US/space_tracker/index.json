@@ -1,0 +1,16 @@
+{
+    "id": "space_tracker",
+    "description": "Track the International Space Station",
+    "next": "sports_round",
+    "progress": {
+        "group": "data",
+        "storyNo": 1
+    },
+    "name": "Space Tracker",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "space_tracker_1_data.json",
+        "show_remix_options": true
+    }]
+}

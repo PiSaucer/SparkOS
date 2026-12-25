@@ -1,0 +1,630 @@
+{
+    "steps": [
+       {
+           "banner": {
+               "text": "Please plug in a Motion sensor for this challenge"
+           },
+           "validation": {
+               "add-part": {
+                   "type": "motion-sensor",
+                   "id": "motion_0"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Let's move the paddle up and down... and control it with your hand 👋!",
+               "next_button": true
+           },
+           "beacon": {
+               "target": "banner-button",
+               "offset": 0
+           }
+       },
+       {
+           "banner": {
+               "text": "First, we need to make the paddle move with the Sensor.<br>Open the Paddle tray."
+           },
+           "beacon": {
+               "target": {
+                   "category": "paddle"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "open-flyout": "paddle"
+               }
+           }
+       },
+       {
+           "banner": {
+               "text": "Drag the block onto your code space..."
+           },
+           "beacon": {
+               "target": {
+                   "flyout_block": "paddle#ui_set_x_y"
+               }
+           },
+           "validation": {
+               "blockly": {
+                   "create": {
+                       "target": "paddle",
+                       "type": "paddle#ui_set_x_y",
+                       "id": "block_17"
+                   }
+               }
+           }
+       },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "rawId": "^G^eA{$G)gO!G1h)7[|W"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "rawId": "^G^eA{$G)gO!G1h)7[|W"
+                        },
+                        "target": "block_17"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "rawId": "^G^eA{$G)gO!G1h)7[|W"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "You're on your way to making an awesome game!<br>Now open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_18"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block.<br> This will put the paddle on the left of the canvas."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_17",
+                        "rawId": "0FTW#}@f}GbAr[:e#LqY"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_17",
+                            "rawId": "0FTW#}@f}GbAr[:e#LqY",
+                            "inputName": "X"
+                        },
+                        "target": "block_18"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_17",
+                        "rawId": "0FTW#}@f}GbAr[:e#LqY"
+                    }
+                },
+                "target": "X"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now let's use a lerp block to tweak the Sensor data.<br>Open the Math tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "math"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "math"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_lerp"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_lerp",
+                        "id": "block_19"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_17",
+                        "rawId": "0FTW#}@f}GbAr[:e#LqY"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_17",
+                            "rawId": "0FTW#}@f}GbAr[:e#LqY",
+                            "inputName": "Y"
+                        },
+                        "target": "block_19"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_17",
+                        "rawId": "0FTW#}@f}GbAr[:e#LqY"
+                    }
+                },
+                "target": "Y"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now move the paddle to the bottom of the canvas.<br>Change <kano-value-preview><span>200</span></kano-value-preview> to <kano-value-preview><span>280</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TO",
+                        "id": "block_19"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TO",
+                            "id": "block_19"
+                        },
+                        "value": "280"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "OK, it's time to add your Sensor.<br>Open the Motion tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "part": "motion_0"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "part": "motion_0"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "part": "motion_0",
+                        "type": "motion_sensor_value"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "target": "motion_0",
+                        "type": "motion_sensor_value",
+                        "id": "block_20"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_19",
+                        "rawId": "5Kiy%C888Bfvs`t:f),u"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_19",
+                            "rawId": "5Kiy%C888Bfvs`t:f),u",
+                            "inputName": "PERCENT"
+                        },
+                        "target": "block_20"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_19",
+                        "rawId": "5Kiy%C888Bfvs`t:f),u"
+                    }
+                },
+                "target": "PERCENT"
+            }
+        },
+        {
+            "banner": {
+                "text": "Move your hand over the Sensor...<br>Does the Paddle move?",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Great! Now let's make it interact with the ball.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Events tray (you know what these blocks are for)."
+            },
+            "beacon": {
+                "target": {
+                    "category": "events"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "events"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "collision_event"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "collision_event",
+                        "id": "block_30"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and drop it anywhere."
+            },
+            "validation": {
+                "blockly": {
+                    "drop": {
+                        "target": "block_30"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now let's make the ball bounce back when it hits the paddle.<br>Open the Variables tray."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "variables_set"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "variables_set",
+                        "id": "block_31"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "...and connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_30",
+                        "rawId": "c7]3f9~qp8X_2BrEMgVi"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_30",
+                            "rawId": "c7]3f9~qp8X_2BrEMgVi",
+                            "inputName": "DO"
+                        },
+                        "target": "block_31"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_30",
+                        "rawId": "c7]3f9~qp8X_2BrEMgVi"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Change <kano-value-preview><span>item</span></kano-value-preview> to <kano-value-preview><span>ballSpeedX</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_31"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_31"
+                        },
+                        "value": "ballSpeedX"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Variables tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "variables"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "variables"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the block onto your code space."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "math_number"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "math_number",
+                        "id": "block_32"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it to this block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_31",
+                        "rawId": "GpV2oY:?y?#@^Pj(W!!5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_31",
+                            "rawId": "GpV2oY:?y?#@^Pj(W!!5",
+                            "inputName": "VALUE"
+                        },
+                        "target": "block_32"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_31",
+                        "rawId": "GpV2oY:?y?#@^Pj(W!!5"
+                    }
+                },
+                "target": "VALUE"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now let's send the ball back to the right.<br>Change <kano-value-preview><span>0</span></kano-value-preview> to <kano-value-preview><span>5</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_32"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_32"
+                        },
+                        "value": "5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Move your hand over the sensor and try to bounce the ball back.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Woohoo! Next, let's take it to the next level and add the score!",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [
+        "sticker",
+        "box",
+        "motion-sensor"
+    ],
+    "modules": [
+        "variables",
+        "control",
+        "math",
+        "events"
+    ],
+    "variables": [
+        "ballSpeedX",
+        "ballSpeedY"
+    ],
+    "filterBlocks": {
+        "variables": [
+            "variables_set",
+            "math_number",
+            "variables_get"
+        ],
+        "ball": [
+            "ui_set_x_y",
+            "ui_x",
+            "ui_y",
+            "ui_rotate"
+        ],
+        "control": [
+            "every_x_seconds"
+        ],
+        "math": [
+            "math_arithmetic",
+            "math_lerp"
+        ],
+        "paddle": [
+            "ui_set_x_y"
+        ],
+        "motion": [
+            "motion_sensor_value"
+        ],
+        "events": [
+            "collision_event"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"ball\",\"name\":\"Ball\",\"type\":\"sticker\",\"tagName\":\"kano-ui-sticker\",\"userStyle\":{},\"userProperties\":{\"size\":51,\"src\":\"\/assets\/part\/stickers\/other\/other-ball.svg\",\"undefined\":null},\"nonvolatileProperties\":[\"src\",\"size\"],\"position\":{\"x\":-3866,\"y\":99},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"src\",\"type\":\"image\",\"label\":\"Image\",\"options\":{\"files\":\"stickers\"}},{\"key\":\"size\",\"type\":\"range\",\"label\":\"Size\",\"symbol\":\"px\"}],\"style\":[]},\"rotation\":-3865,\"scale\":100,\"visible\":true},{\"id\":\"paddle\",\"name\":\"Paddle\",\"type\":\"box\",\"tagName\":\"kano-ui-box\",\"userStyle\":{\"width\":\"25px\",\"height\":\"107px\",\"background-color\":\"#ffffff\"},\"userProperties\":{\"strokeSize\":2,\"strokeColor\":\"#ffffff\"},\"nonvolatileProperties\":[],\"position\":{\"x\":145.33331298828125,\"y\":109},\"partType\":\"ui\",\"supportedHardware\":[],\"excludeDefaultBlocks\":false,\"showDefaultConfiguration\":true,\"customizable\":{\"properties\":[{\"key\":\"strokeSize\",\"type\":\"range\",\"label\":\"Stroke Size\",\"symbol\":\"px\"},{\"key\":\"strokeColor\",\"type\":\"color\",\"label\":\"Stroke Color\"}],\"style\":[\"width\",\"height\",\"background-color\"]},\"rotation\":0,\"scale\":100,\"visible\":true}],\"code\":{\"snapshot\":{\"javascript\":\"var ballSpeedY, ballSpeedX;\\n\\n\\nglobal.when('start', function () {\\n  ballSpeedX = 5;\\n  ballSpeedY = 10;\\n  devices.get('ball').setXY(150-1,150-1);\\n  time.every(1, 'frames', function () {\\n    devices.get('ball').setXY(devices.get('ball').getX()+1 + ballSpeedX-1,devices.get('ball').getY()+1 + ballSpeedY-1);\\n    devices.get('ball').absolute_rotate(devices.get('ball').getX()+1);\\n  });\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@right-edge', function () {\\n  ballSpeedX = -5;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@top-edge', function () {\\n  ballSpeedY = 10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@bottom-edge', function () {\\n  ballSpeedY = -10;\\n});\\n\",\"pseudo\":\"global.when('start', function () {\\n  ballSpeedX = 5;\\n  ballSpeedY = 10;\\n  devices.get('ball').setXY(150-1,150-1);\\n  time.every(1, 'frames', function () {\\n    devices.get('ball').setXY(devices.get('ball').getX()+1 + ballSpeedX-1,devices.get('ball').getY()+1 + ballSpeedY-1);\\n    devices.get('ball').absolute_rotate(devices.get('ball').getX()+1);\\n  });\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@right-edge', function () {\\n  ballSpeedX = -5;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@top-edge', function () {\\n  ballSpeedY = 10;\\n});\\n\\nparts.whenCollisionBetween(parts.get('ball'), '@bottom-edge', function () {\\n  ballSpeedY = -10;\\n});\\n\",\"blocks\":\"<xml xmlns=\\\"http:\/\/www.w3.org\/1999\/xhtml\\\"><block type=\\\"part_event\\\" id=\\\"default_part_event_id\\\" x=\\\"60\\\" y=\\\"120\\\"><field name=\\\"EVENT\\\">global.start<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"\/ysGL~SRUE`gLp,+r3;J\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"P\/]g(JfLs()IINz61Lg=\\\"><field name=\\\"NUM\\\">5<\/field><\/block><\/value><next><block type=\\\"variables_set\\\" id=\\\"$;fz22),1T,q,WcPSBxH\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"uSBh_?)2er1E`@}y,~|-\\\"><field name=\\\"NUM\\\">10<\/field><\/block><\/value><next><block type=\\\"ball#ui_set_x_y\\\" id=\\\"!7_XRJ,azz!~ed-m}~4A\\\"><value name=\\\"X\\\"><block type=\\\"math_number\\\" id=\\\"h`a9H`JRWZspPlNpiBEM\\\"><field name=\\\"NUM\\\">150<\/field><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_number\\\" id=\\\"OgPnl7IHu20asq.\/t)Y0\\\"><field name=\\\"NUM\\\">150<\/field><\/block><\/value><next><block type=\\\"every_x_seconds\\\" id=\\\"*3TWFQ!`hg{ToZq-p!%:\\\"><field name=\\\"UNIT\\\">frames<\/field><value name=\\\"INTERVAL\\\"><shadow type=\\\"math_number\\\" id=\\\"u}XKFODx.e8S(#7alUET\\\"><field name=\\\"NUM\\\">1<\/field><\/shadow><\/value><statement name=\\\"DO\\\"><block type=\\\"ball#ui_set_x_y\\\" inline=\\\"false\\\" id=\\\"Zx=TwO`r1}k#^z=@9[8+\\\"><value name=\\\"X\\\"><block type=\\\"math_arithmetic\\\" id=\\\"!*)tgz;?44080pZ=uf^`\\\"><field name=\\\"OP\\\">ADD<\/field><value name=\\\"A\\\"><block type=\\\"ball#ui_x\\\" id=\\\"okG+43MSua8AAj!x~%yE\\\"><\/block><\/value><value name=\\\"B\\\"><block type=\\\"variables_get\\\" id=\\\":VE6usLrP%E8?Wso972c\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><\/block><\/value><\/block><\/value><value name=\\\"Y\\\"><block type=\\\"math_arithmetic\\\" id=\\\"j|%Avu*v;@%#kMY.k8|k\\\"><field name=\\\"OP\\\">ADD<\/field><value name=\\\"A\\\"><block type=\\\"ball#ui_y\\\" id=\\\"OyyJ1-pGI3x(MN6-lH00\\\"><\/block><\/value><value name=\\\"B\\\"><block type=\\\"variables_get\\\" id=\\\"ACr=ZkNo5rb2VLsx_dvI\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><\/block><\/value><\/block><\/value><next><block type=\\\"ball#ui_rotate\\\" id=\\\"^G^eA{$G)gO!G1h)7[|W\\\"><field name=\\\"DIR\\\">absolute<\/field><value name=\\\"DEG\\\"><block type=\\\"ball#ui_x\\\" id=\\\"s(l5B^8hBd$u|VZa[Z3V\\\"><\/block><\/value><\/block><\/next><\/block><\/statement><\/block><\/next><\/block><\/next><\/block><\/next><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"]1O!G:@l^fx{wDsx;GR@\\\" x=\\\"750\\\" y=\\\"120\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@right-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"_QWD,kH+xqdIBexwjB;M\\\"><field name=\\\"VAR\\\">ballSpeedX<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"3j1ngY3Ycl!X)N`K-#S(\\\"><field name=\\\"NUM\\\">-5<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"qiju33:R5Y48#s:91D~C\\\" x=\\\"750\\\" y=\\\"252\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@top-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"bty|?bLQqcQ4nQ=RhtC~\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"wLjB6*~%nj46iJ]\/YbQ1\\\"><field name=\\\"NUM\\\">10<\/field><\/block><\/value><\/block><\/statement><\/block><block type=\\\"collision_event\\\" id=\\\"Y17R9T%TLSYE^l=]H8%w\\\" x=\\\"750\\\" y=\\\"420\\\"><field name=\\\"PART1\\\">parts.get('ball')<\/field><field name=\\\"PART2\\\">'@bottom-edge'<\/field><statement name=\\\"DO\\\"><block type=\\\"variables_set\\\" id=\\\"-LQ.yK_%dy:ZCEv9o,sc\\\"><field name=\\\"VAR\\\">ballSpeedY<\/field><value name=\\\"VALUE\\\"><block type=\\\"math_number\\\" id=\\\"?OG%\/yyF07hlas?a*OVT\\\"><field name=\\\"NUM\\\">-10<\/field><\/block><\/value><\/block><\/statement><\/block><\/xml>\"}},\"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"#36ac2d\"}},\"mode\":\"normal\"}"
+}

@@ -1,0 +1,144 @@
+# Legacy Challenges
+
+This directory contains all the challenges from a time this repository contained the app.kano.me website
+
+These files will progressively move to kit-app-ui as challenges are upgraded or dropped.
+
+List of working challenges:
+ - [x] autumn_leaves
+ - [ ] car_chase
+ - [ ] code_tree
+ - [ ] draw_intro
+ - [ ] draw_sound
+ - [ ] draw_swiss_cheese
+ - [ ] etch_a_sketch
+ - [x] flag_builder
+ - [ ] funny_soundboard
+ - [ ] hello_world
+ - [x] hoc_01
+ - [x] hoc_02
+ - [x] hoc_03
+ - [x] hoc_04
+ - [x] hoc_05
+ - [ ] hoc_06
+ - [x] hoc_07
+ - [ ] hot_horse_cold_cow
+ - [ ] light_rainbow
+ - [ ] motion_flower
+ - [ ] motion_gesture_1
+ - [ ] motion_gesture_2
+ - [ ] motion_gesture_3
+ - [ ] motion_guitar_1
+ - [ ] motion_guitar_2
+ - [ ] motion_guitar_3
+ - [ ] motion_guitar_4
+ - [ ] motion_highfive
+ - [ ] motion_intro_1
+ - [ ] motion_intro_2
+ - [ ] motion_intro_3
+ - [ ] motion_intro_4
+ - [ ] motion_jungledrummer
+ - [ ] motion_laughing_alien
+ - [ ] motion_lerp_1
+ - [ ] motion_lerp_2
+ - [ ] motion_lerp_3
+ - [ ] motion_map
+ - [ ] motion_mixingdesk
+ - [ ] motion_pong_1
+ - [ ] motion_pong_2
+ - [ ] motion_pong_3
+ - [ ] motion_pong_4
+ - [ ] motion_pong_5
+ - [ ] motion_push_the_button
+ - [ ] motion_skypig
+ - [ ] motion_soundstretch
+ - [ ] motion_spiral
+ - [ ] motion_sunrise
+ - [ ] motion_theremin
+ - [ ] motion_turntable
+ - [ ] motion_whats_in_the_box
+ - [ ] motion_yoyo
+ - [ ] orbit_moon
+ - [ ] parade
+ - [ ] pixels_marian_hill
+ - [ ] pixels_music
+ - [ ] pixels_random
+ - [ ] pixel_4
+ - [ ] pixel_action_painting_1
+ - [ ] pixel_action_painting_2
+ - [ ] pixel_action_painting_3
+ - [ ] pixel_action_painting_4
+ - [ ] pixel_action_painting_5
+ - [ ] pixel_aurora_borealis
+ - [ ] pixel_clap_clock
+ - [ ] pixel_colorful_points_button_masher
+ - [ ] pixel_colorful_points_if_clap
+ - [ ] pixel_critter
+ - [ ] pixel_dice
+ - [ ] pixel_dot_eater_1
+ - [ ] pixel_dot_eater_2
+ - [ ] pixel_dot_eater_3
+ - [ ] pixel_dot_eater_4
+ - [ ] pixel_dot_eater_5
+ - [ ] pixel_dot_eater_6
+ - [ ] pixel_drums
+ - [ ] pixel_fireplace
+ - [ ] pixel_heartbeat
+ - [ ] pixel_intro_1
+ - [ ] pixel_intro_2
+ - [ ] pixel_intro_3
+ - [ ] pixel_intro_4
+ - [ ] pixel_light_beats
+ - [ ] pixel_mic_1
+ - [ ] pixel_mic_2
+ - [ ] pixel_mic_3
+ - [ ] pixel_mic_4
+ - [ ] pixel_mic_5
+ - [ ] pixel_rainbow_1
+ - [ ] pixel_rainbow_2
+ - [ ] pixel_rainbow_3
+ - [ ] pixel_rainbow_4
+ - [ ] pixel_rainbow_5
+ - [ ] pixel_rainbow_6
+ - [ ] pixel_rainbow_clock
+ - [ ] pixel_scroll_name
+ - [ ] pixel_scroll_shh
+ - [ ] pixel_shhh
+ - [ ] pixel_shy_light
+ - [ ] pixel_sports
+ - [ ] pixel_talking_mouth
+ - [ ] pixel_timer
+ - [ ] pixel_wandering
+ - [ ] pixel_weather
+ - [ ] potter_feather
+ - [ ] power_up_1
+ - [ ] power_up_2
+ - [ ] puzzle_1
+ - [ ] puzzle_2
+ - [ ] puzzle_3
+ - [ ] robo_wrapper
+ - [ ] scratch_dj
+ - [ ] screen_colorful_shapes
+ - [ ] screen_draw_pixel
+ - [ ] screen_pixel_flood
+ - [ ] screen_space_scene
+ - [ ] screen_space_sticker
+ - [ ] screen_stars
+ - [ ] screen_subpixels
+ - [ ] snow_day
+ - [ ] sound_hat
+ - [ ] space_tracker
+ - [ ] speaker_button_trigger
+ - [ ] speaker_cannot_think
+ - [ ] speaker_code_me_loop
+ - [ ] speaker_drum_machine
+ - [ ] speaker_hello
+ - [ ] speaker_sound
+ - [ ] speaker_sound_loop
+ - [ ] sports_round
+ - [ ] sticker_animation
+ - [ ] sticker_randomiser / From global event system to part events
+ - [ ] talking_clock / Uses speaker for voice. Missing Voice part
+ - [ ] wandering_trails
+ - [ ] weather
+ - [ ] wind_direction

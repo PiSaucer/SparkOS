@@ -1,0 +1,33 @@
+<dom-module id="kano-scene-weather-outro">
+    <style>
+    :host {
+        display: block;
+        @apply(--layout-vertical);
+        @apply(--layout-center);
+        @apply(--layout-around-justified);
+    }
+    :host h1 {
+        display: inline-block;
+        background-color: black;
+        color: white;
+        padding: 15px;
+    }
+    </style>
+    <template>
+        <h1>Well done, you now know how to get data from the web</h1>
+    </template>
+</dom-module>
+<script type="module">
+import { Polymer } from '@polymer/polymer/lib/legacy/polymer-fn.js';
+class KanoSceneWeatherOutro {
+
+    get behaviors () {
+        return [KanoBehaviors.SceneComponentBehavior];
+    }
+
+    beforeRegister () {
+        this.is = 'kano-scene-weather-outro';
+    }
+}
+Polymer(KanoSceneWeatherOutro);
+</script>

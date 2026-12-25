@@ -1,0 +1,356 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Now let's use our code powers to make music.<br>We’re going to use loops to create a beat.",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you find the block that loops every second?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "banner": {
+                "text": "Open the Control tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "banner": {
+                "text": "<img src='/assets/icons/emoji/thumbs_up_sign.png' width='20' alt='👍' /> Connect it to this block"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you find the blocks we need to <b>play</b> a sound?<br>0 / 2 found",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "part_0",
+                        "type": "speaker_play",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "part_0",
+                        "type": "speaker_play"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you find the blocks we need to <b>play</b> a sound?<br>1 / 2 found",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": "b*NILEXD7VGe8n}X#iwh",
+                            "inputName": "DO"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "b*NILEXD7VGe8n}X#iwh"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": "b*NILEXD7VGe8n}X#iwh"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Connect it to this block"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "part_0",
+                        "type": "speaker_sample",
+                        "id": "block_2"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "part_0",
+                        "type": "speaker_sample"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "K+?U)o?]8Y3XbUn=)28g",
+                            "inputName": "SAMPLE"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "K+?U)o?]8Y3XbUn=)28g"
+                    }
+                },
+                "target": "SAMPLE"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "K+?U)o?]8Y3XbUn=)28g"
+                    }
+                }
+            },
+            "banner": {
+                "text": "<img src='/assets/icons/emoji/trophy.png' width='20' alt='🏆' /> Great memory! Connect it here"
+            }
+        },
+        {
+            "banner": {
+                "text": "Boom! Find a drum beat you like...",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Cool! But can you make it go faster?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "INTERVAL",
+                            "id": "block_0"
+                        },
+                        "value": ""
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "INTERVAL",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change to <kano-value-preview><span>0.5</span></kano-value-preview>"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Why not try other sounds?<br>Click NEXT when you're done.",
+                "next_button": true
+            }
+        },
+        {
+            "banner": {
+                "text": "Sweet beat! Ready for the next challenge?",
+                "next_button": true
+            }
+        }
+    ],
+    "parts": [
+        "speaker"
+    ],
+    "modules": [
+        "control"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "control": [
+            "every_x_seconds"
+        ],
+        "speaker": [
+            "speaker_play",
+            "speaker_sample"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"part_0\",\"name\":\"Speaker\",\"type\":\"speaker\",\"tagName\":\"kano-part-speaker\",\"userStyle\":{},\"userProperties\":{},\"position\":{\"x\":225,\"y\":1000},\"partType\":\"hardware\",\"configPanel\":\"disabled\"}], \"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"url('/assets/speaker_background.png')\"}}}"
+}

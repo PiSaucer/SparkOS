@@ -1,0 +1,261 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Ready? Ready? Ready?<br>It's time to unleash the power of loops!",
+                "next_button": true
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you find the special block<br>that helps <b>control</b> how the code runs?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "banner": {
+                "text": "Open the Control tray"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "We need a block that does things over and over and over...<b>every second</b><br>Can you find it?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_0"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": null,
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_0"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": null,
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "banner": {
+                "text": "<img src='/assets/icons/emoji/party_popper.png' width='17' alt='🎉' /><img src='/assets/icons/emoji/party_popper.png' width='17' alt='🎉' />Hooray! You found the loop!<img src='/assets/icons/emoji/party_popper.png' width='17' alt='🎉' /><img src='/assets/icons/emoji/party_popper.png' width='17' alt='🎉' />"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": false,
+                    "disabled-banner": {
+                        "text": "Can you make the computer <b>say</b> something?<br>Tip: Remember how we did it last time?",
+                        "hint_button": true
+                    }
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "open-flyout": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "category": {
+                        "rawPart": "part_0"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Open the Speaker tray"
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "rawTarget": "part_0",
+                        "type": "say",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "reward": true,
+            "beacon": {
+                "target": {
+                    "flyout_block": {
+                        "rawPart": "part_0",
+                        "type": "say"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Drag this block onto your code space"
+            }
+        },
+        {
+            "set-state": {
+                "hints": {
+                    "enabled": true
+                }
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_0",
+                            "rawId": ";U?^CvO;4YGxk)W:L_Qu",
+                            "inputName": "DO"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": ";U?^CvO;4YGxk)W:L_Qu"
+                    }
+                },
+                "target": "DO"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_0",
+                        "rawId": ";U?^CvO;4YGxk)W:L_Qu"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Super job! <br>Drop it <i>inside the loop</i>"
+            }
+        },
+        {
+            "banner": {
+                "text": "Inside the loop, the computer will do the \"say\" <br> instruction every second...over and over and over and over and over!",
+                "next_button": true
+            }
+        },
+        {
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "TEXT",
+                            "id": "block_1"
+                        },
+                        "value": "you have the power"
+                    }
+                }
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "shadow": "TEXT",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "banner": {
+                "text": "Change to \"<kano-value-preview><span>you have the power</span></kano-value-preview>\""
+            }
+        },
+        {
+            "banner": {
+                "text": "You do have the power! Loops are super useful when you don't want to write commands over and over and over and over",
+                "next_button": true
+            }
+        },
+        {
+            "banner": {
+                "text": "Try changing the accent!<br>When you're ready, click Next to play with sound effects!",
+                "next_button": true
+            }
+        }
+    ],
+    "parts": [
+        "speaker"
+    ],
+    "modules": [
+        "control"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "control": [
+            "every_x_seconds"
+        ],
+        "speaker": [
+            "say"
+        ]
+    },
+    "mode": "normal",
+    "defaultApp": "{\"parts\":[{\"id\":\"part_0\",\"name\":\"Speaker\",\"type\":\"speaker\",\"tagName\":\"kano-part-speaker\",\"userStyle\":{},\"userProperties\":{},\"position\":{\"x\":225,\"y\":1000},\"partType\":\"hardware\",\"configPanel\":\"disabled\"}], \"background\":{\"name\":\"My app\",\"userStyle\":{\"background\":\"url('/assets/speaker_background.png')\"}}}"
+}

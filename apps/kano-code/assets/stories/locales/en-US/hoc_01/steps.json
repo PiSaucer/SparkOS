@@ -1,0 +1,499 @@
+{
+    "steps": [
+        {
+            "banner": {
+                "text": "Let's get started coding with loops! In this challenge, you'll make a bubble machine to draw thousands of bubbles.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the <em>Draw</em> tray. This is where the code for shapes and colors lives."
+            },
+            "beacon": {
+                "target": {
+                    "category": "draw"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "draw"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This block sets the background color for your creation. Click and drag it ..."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "set_background_color"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "set_background_color",
+                        "id": "block_1"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "... and connect it inside this block. The code in here runs <em>When the app starts</em>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "rawId": "default_part_event_id"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "rawId": "default_part_event_id",
+                            "inputName": "DO"
+                        },
+                        "target": "block_1"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "rawId": "default_part_event_id"
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Click on the color swatch to change the color. Try picking a dark blue <kano-value-preview><span>#1A237E</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "inputName": "COLOR",
+                        "shadow": "COLOR",
+                        "id": "block_1"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "COLOR",
+                            "id": "block_1"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Now to set the color of the pen. You'll see this color when you draw a shape. Open the <em>Draw</em> tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "draw"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "draw"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Drag the <em>fill color</em> block to your code."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "color"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "color",
+                        "id": "block_2"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it beneath the background color."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "1tPAwb*{Q{Of7+Im8+JY"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_1",
+                            "rawId": "1tPAwb*{Q{Of7+Im8+JY"
+                        },
+                        "target": "block_2"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_1",
+                        "rawId": "1tPAwb*{Q{Of7+Im8+JY"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Click the color to change it. You'll use this color to draw your bubbles. (Try picking a watery blue <kano-value-preview><span>#90CAF9</span></kano-value-preview>)"
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "inputName": "COLOR",
+                        "shadow": "COLOR",
+                        "id": "block_2"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "COLOR",
+                            "id": "block_2"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Open the Control tray. The code for making loops is kept in here."
+            },
+            "beacon": {
+                "target": {
+                    "category": "control"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "control"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Grab an <em>Every 1 second</em> block."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "every_x_seconds"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "every_x_seconds",
+                        "id": "block_3"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it beneath the fill color block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "F%Md%L~*o@4(kaLF~2vb"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_2",
+                            "rawId": "F%Md%L~*o@4(kaLF~2vb"
+                        },
+                        "target": "block_3"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_2",
+                        "rawId": "F%Md%L~*o@4(kaLF~2vb"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "You've just created your first loop. Any code you connect inside the loop will run every second. Loops like this are used to make animations and games.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "Let's put some code in the loop. Open the draw tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "draw"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "draw"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Grab the <em>move to random</em> block."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "move_to_random"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "move_to_random",
+                        "id": "block_4"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it inside your loop."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "Wy[YIGS,OLQO^GmwP_1["
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_3",
+                            "rawId": "Wy[YIGS,OLQO^GmwP_1[",
+                            "inputName": "DO"
+                        },
+                        "target": "block_4"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_3",
+                        "rawId": "Wy[YIGS,OLQO^GmwP_1["
+                    }
+                },
+                "target": "DO"
+            }
+        },
+        {
+            "banner": {
+                "text": "Now to draw your circles. Open the draw tray again."
+            },
+            "beacon": {
+                "target": {
+                    "category": "draw"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "open-flyout": "draw"
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Grab the <em>circle</em> block."
+            },
+            "beacon": {
+                "target": {
+                    "flyout_block": "circle"
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "create": {
+                        "type": "circle",
+                        "id": "block_5"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Connect it beneath the 'move to' block."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "Wy}+xROzt;]M:pgZJv;x"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "connect": {
+                        "parent": {
+                            "id": "block_4",
+                            "rawId": "Wy}+xROzt;]M:pgZJv;x"
+                        },
+                        "target": "block_5"
+                    }
+                }
+            },
+            "phantom_block": {
+                "location": {
+                    "block": {
+                        "id": "block_4",
+                        "rawId": "Wy}+xROzt;]M:pgZJv;x"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "This number sets the size of the circles. Change the size from <kano-value-preview><span>5</span></kano-value-preview> to <kano-value-preview><span>20</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "inputName": "RADIUS",
+                        "shadow": "RADIUS",
+                        "id": "block_5"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "shadow": "RADIUS",
+                            "id": "block_5"
+                        },
+                        "value": "20"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Can you see the bubbles being drawn? A new bubble is being added every second. Ready to make your code loop faster?",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        },
+        {
+            "banner": {
+                "text": "'Frames' are a way to measure time in animations. There are 60 frames in every second. Click on <kano-value-preview><span>seconds</span></kano-value-preview> and change it to <kano-value-preview><span>frames</span></kano-value-preview>."
+            },
+            "beacon": {
+                "target": {
+                    "block": {
+                        "inputName": "UNIT",
+                        "id": "block_3"
+                    }
+                }
+            },
+            "validation": {
+                "blockly": {
+                    "value": {
+                        "target": {
+                            "id": "block_3"
+                        },
+                        "value": "frames"
+                    }
+                }
+            }
+        },
+        {
+            "banner": {
+                "text": "Fantastic bubbles! Great work. Here's one for you to work out by yourself: can you make all the bubbles different colors? (Hint: you'll need a <em>random color</em> block.)",
+                "next_button": true
+            }
+        },
+        {
+            "banner": {
+                "text": "Nice work. Try the next challenge to add drawing with the mouse.",
+                "next_button": true
+            },
+            "beacon": {
+                "target": "banner-button",
+                "offset": 0
+            }
+        }
+    ],
+    "parts": [],
+    "modules": [
+        "events",
+        "control",
+        "color"
+    ],
+    "variables": [],
+    "filterBlocks": {
+        "events": [
+            "part_event"
+        ],
+        "color": ["random_colour"],
+        "draw": [
+            "set_background_color",
+            "color",
+            "move_to_random",
+            "circle"
+        ],
+        "control": [
+            "every_x_seconds"
+        ]
+    },
+    "toolbox": [
+        "draw.set_background_color",
+        "draw.color"
+    ],
+    "mode": "draw"
+}

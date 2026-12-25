@@ -1,0 +1,15 @@
+{
+    "id": "talking_clock",
+    "name": "Talking Clock",
+    "progress": {
+        "group": "sound_projects",
+        "storyNo": 3
+    },
+    "description": "",
+    "scenes": [{
+        "id": "_0",
+        "component": "common/editor",
+        "data_path": "talking_clock.json",
+        "show_remix_options": true
+    }]
+}
