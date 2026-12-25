@@ -9,10 +9,6 @@
 
 import os
 
-from kano_world.share import upload_share
-from kano.network import is_internet
-from kano_world.functions import login_using_token
-from kano_profile.badges import increment_app_state_variable_with_dialog
 from kano.utils import run_cmd
 from theme import update_theme_list, DEFAULT_THEMES, app_dir
 
@@ -59,51 +55,7 @@ def check_valid_theme(theme):
 
 
 def share_theme():
-    # Check for internet
-    if not is_internet():
-        coloured_error, junk1, junk2 = run_cmd('colour_echo "{{8 x }} {{7 error: }}"')
-        print("\n    " + coloured_error.strip('\n') + _('You need internet connection'))
-        exit(2)
-    # Check for login
-    success, junk2 = login_using_token()
-    if not success:
-        coloured_error, junk1, junk2 = run_cmd('colour_echo "{{8 x }} {{7 error: }}"')
-        print("\n    " + coloured_error.strip('\n') + _('You need to login to Kano World'))
-        exit(2)
-    # Print themes
-    print_themes(False, False)
-    # Select theme dialogue
-    message = _("    1) Select a theme: ")
-    theme = input(message)
-    theme += '.xml'
-    # Check theme exists
-    check_valid_theme(theme)
-    # Select title
-    message = _("    2) Write a title: ")
-    title = input(message)
-    if title:
-        # The API limits title to 200 characters (cut it here)
-        title = title[:200]
-    else:
-        title = 'My snake'
-    # Select description
-    message = _("    3) Write a description: ")
-    description = input(message)
-    if description:
-        # The API limits description to 500 characters (cut it here)
-        description = description[:500]
-    # Create json
-    create_share_json(theme, title, description)
-    # Share
-    filepath = os.path.join(app_dir, theme)
-    success, msg = upload_share(filepath, title, 'make-snake')
-    if not success:
-        coloured_error, junk1, junk2 = run_cmd('colour_echo "{{8 x }} {{7 error: }}"')
-        print("\n    " + coloured_error.strip('\n') + _('Sharing of {} failed. {}\n') % (theme, msg))
-        exit(2)
-    message, junk1, junk2 = run_cmd('colour_echo "{{4 + }} {{3 You have shared your theme successfully }}"')
-    print("\n    " + message.strip('\n'))
-    increment_app_state_variable_with_dialog('make-snake', 'shared', 1)
+    print("\n    Sharing themes to Kano World is unavailable in offline SunQuestOS.\n")
     exit(2)
 
 

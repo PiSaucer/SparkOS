@@ -17,7 +17,8 @@ import themes
 import xml.etree.ElementTree as ET
 from kano.utils import ensure_dir
 
-CUSTOM_THEME_PATH = '/usr/share/make-snake/custom-theme.xml'
+_REPO_CUSTOM_THEME = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'custom-theme.xml')
+CUSTOM_THEME_PATH = _REPO_CUSTOM_THEME if os.path.exists(_REPO_CUSTOM_THEME) else '/usr/share/make-snake/custom-theme.xml'
 DEFAULT_THEMES = ['classic', 'minimal', 'jungle', '80s']
 
 app_dir = os.path.expanduser('~/Snake-content')
@@ -59,7 +60,7 @@ def get_colors_map():
     out = {}
 
     i = 1
-    for col in theme['colors'].iteritems():
+    for col in theme['colors'].items():
         curses.init_pair(i, col[1][0], col[1][1])
         out[col[0]] = i
         i += 1

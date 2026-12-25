@@ -13,6 +13,7 @@ kano_i18n.init.install('make-snake', LOCALE_PATH)
 import graphics
 import theme
 import gameloop
+import os
 import sys
 
 from kano.utils import is_gui
@@ -38,7 +39,7 @@ def run():
     except KeyboardInterrupt:
         exit()
 
-if not is_gui():
-    sys.exit("make-snake requires an X session")
+if not is_gui() and not os.environ.get("WAYLAND_DISPLAY") and not sys.stdout.isatty():
+    sys.exit("make-snake requires a terminal or graphical session")
 
 run()

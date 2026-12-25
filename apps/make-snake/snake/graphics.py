@@ -19,16 +19,15 @@ screen = None
 def drawTile(x, y, tile='', color=None):
     color = color or theme.get_color('default')
 
-    x = x * 2 + stage.padding[3] * 2 + stage.width / 2
-    y += stage.padding[0] + stage.height / 2
+    x = int(x * 2 + stage.padding[3] * 2 + stage.width // 2)
+    y = int(y + stage.padding[0] + stage.height // 2)
 
     try:
         screen.addstr(y, x, tile, color)
         if (len(tile) < 2):
             screen.addstr(y, x + 1, tile, color)
-    except:
-        # This is not the built-in exit, rather the one declared later on
-        exit()
+    except curses.error:
+        pass
 
 
 def drawInitGame():
@@ -77,27 +76,27 @@ def drawGameOver():
 def drawScore():
     score_formatted = str(game.score).zfill(2)
     drawTile(
-        (stage.width / 2) - 1,
-        (-stage.height / 2) - 1,
+        (stage.width // 2) - 1,
+        (-stage.height // 2) - 1,
         score_formatted,
         theme.get_color('border')
     )
 
 
 def drawLives():
-    posx = (-stage.width / 2) + 3
-    for x in xrange(1, game.lives + 1):
+    posx = (-stage.width // 2) + 3
+    for x in range(1, game.lives + 1):
         posx += 1
         drawTile(
             posx,
-            (-stage.height / 2) - 1,
+            (-stage.height // 2) - 1,
             theme.get_tile('lives'),
             theme.get_color('lives')
         )
         posx += 1
         drawTile(
             posx,
-            (-stage.height / 2) - 1,
+            (-stage.height // 2) - 1,
             theme.get_tile('border-h'),
             theme.get_color('border')
         )
@@ -167,9 +166,9 @@ def drawBorders():
 def drawText():
     color = theme.get_color('border')
     score_text = _("score:")
-    drawTile((stage.width / 2) - (len(score_text) / 2) - 2, (-stage.height / 2) - 1, score_text, color)
-    drawTile((-stage.width / 2), (-stage.height / 2) - 1, _("lives:"), color)
-    drawTile(-5, (stage.height / 2), _(" Press Q to quit "), color)
+    drawTile((stage.width // 2) - (len(score_text) // 2) - 2, (-stage.height // 2) - 1, score_text, color)
+    drawTile((-stage.width // 2), (-stage.height // 2) - 1, _("lives:"), color)
+    drawTile(-5, (stage.height // 2), _(" Press Q to quit "), color)
 
 
 def update():
@@ -191,8 +190,12 @@ def init():
 
 
 def exit():
-    screen.clear()
-    screen.keypad(0)
-    curses.echo()
-    curses.nocbreak()
-    curses.endwin()
+    try:
+        if screen is not None:
+            screen.clear()
+            screen.keypad(0)
+        curses.echo()
+        curses.nocbreak()
+        curses.endwin()
+    except curses.error:
+        pass

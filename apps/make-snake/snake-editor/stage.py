@@ -8,25 +8,48 @@
 
 import console
 import math
-import time
 import os
-from gtk import gdk
+import time
 
-from kano.window import _get_window_by_child_pid, gdk_window_settings
+try:
+    import gi
+    gi.require_version("Gdk", "3.0")
+    from gi.repository import Gdk
+except Exception:
+    Gdk = None
+
+try:
+    from kano.window import _get_window_by_child_pid, gdk_window_settings
+except Exception:
+    _get_window_by_child_pid = None
+    gdk_window_settings = None
+
+
+def _screen_height():
+    try:
+        if Gdk is not None and Gdk.Screen.get_default() is not None:
+            return Gdk.Screen.height()
+    except Exception:
+        pass
+    return 1080
 
 
 def init():
     global size, width, height, padding, boundaries, chosen_theme, resolution
 
-    # Get containing terminal window and set it to maximised
-    pid = os.getpid()
-    win = _get_window_by_child_pid(pid)
-    gdk_window_settings(win, maximized=True)
+    # Get containing terminal window and set it to maximised (X11 optional on Wayland)
+    if _get_window_by_child_pid and gdk_window_settings:
+        try:
+            pid = os.getpid()
+            win = _get_window_by_child_pid(pid)
+            gdk_window_settings(win, maximized=True)
+        except Exception:
+            pass
     time.sleep(0.1)
     available_size = (width, height) = console.getTerminalSize()
 
-     # Check for screen resolution
-    resolution = gdk.screen_height()
+    # Check for screen resolution
+    resolution = _screen_height()
 
     # Select a set of sizes depending on the screen resolution
     if resolution > 768:
@@ -35,8 +58,8 @@ def init():
         chosen_size = (10, 5)
 
     # Calculate width
-    if chosen_size[0] > available_size[0] / 2:
-        width = available_size[0] / 2
+    if chosen_size[0] > available_size[0] // 2:
+        width = available_size[0] // 2
     else:
         width = chosen_size[0]
     # Calculate height

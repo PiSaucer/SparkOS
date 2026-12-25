@@ -184,7 +184,10 @@ def input_string(key):
             if key == keys['BACKSPACE']:
                 tile = tile[:-1]
             else:
-                tile += curses.keyname(key)
+                name = curses.keyname(key)
+                if isinstance(name, bytes):
+                    name = name.decode("utf-8", errors="replace")
+                tile += name
             redraw_board()
             graphics.drawCurrentMenu()
         key = graphics.screen.getch()
@@ -224,15 +227,26 @@ def delete_theme():
 
 
 def take_screenshot():
+    import shutil
+    import subprocess
+
     path = os.path.splitext(theme.theme_file)[0] + '.png'
-    # Remove screenshot if exists
     if os.path.exists(path):
         os.remove(path)
-    window_name = _("Make Snake")
-    # TODO: add parameter -cx,y,width,height depending on screen size
-    # For 1920x1036: -c500,50,1000,800
-    cmd = '/usr/bin/kano-screenshot -p %s -a %s &' % (path, window_name)
-    os.system(cmd)
+    grim = shutil.which('grim')
+    scrot = shutil.which('scrot')
+    if os.environ.get('WAYLAND_DISPLAY') and grim:
+        cmd = [grim, path]
+    elif scrot:
+        cmd = [scrot, path]
+    elif os.path.exists('/usr/bin/kano-screenshot'):
+        cmd = ['/usr/bin/kano-screenshot', '-p', path, '-a', _('Make Snake')]
+    else:
+        return
+    try:
+        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
 
 
 def navigate_back():

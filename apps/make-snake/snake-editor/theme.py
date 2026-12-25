@@ -48,12 +48,22 @@ theme = {
 }
 
 
+def _default_theme_src():
+    repo_src = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        'snake', CUSTOM_THEME
+    )
+    if os.path.exists(repo_src):
+        return repo_src
+    return '/usr/share/make-snake/%s' % CUSTOM_THEME
+
+
 def init():
-    # Copy custom-theme from /usr/share if necessary
+    # Copy custom-theme from the repo checkout or /usr/share if necessary
     if not os.path.exists(theme_file):
-        src_file = '/usr/share/make-snake/%s' % CUSTOM_THEME
+        src_file = _default_theme_src()
         if not os.path.exists(src_file):
-            sys.exit('Error: custom-theme.xml missing from home and /usr/share/make-snake')
+            sys.exit('Error: custom-theme.xml missing from home, repo, and /usr/share/make-snake')
         ensure_dir(THEMES_DIR)
         shutil.copyfile(src_file, theme_file)
     load_theme()
@@ -71,7 +81,10 @@ def update():
         update_name()
         # create file
         if not os.path.exists(theme_file):
-            src_file = '/usr/share/make-snake/%s' % CUSTOM_THEME
+            src_file = _default_theme_src()
+            if not os.path.exists(src_file):
+                sys.exit('Error: custom-theme.xml missing from home, repo, and /usr/share/make-snake')
+            ensure_dir(THEMES_DIR)
             shutil.copyfile(src_file, theme_file)
         load_theme()
 
@@ -99,7 +112,7 @@ def get_colors_map():
     out = {}
 
     i = 1
-    for col in theme['colors'].iteritems():
+    for col in theme['colors'].items():
         curses.init_pair(i, col[1][0], col[1][1])
         out[col[0]] = i
         i += 1

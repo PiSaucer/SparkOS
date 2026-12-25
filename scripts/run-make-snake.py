@@ -39,7 +39,10 @@ def main(argv=None):
         py_paths.append(env["PYTHONPATH"])
     env["PYTHONPATH"] = os.pathsep.join(py_paths)
 
-    snake_cmd = [sys.executable, str(SNAKE_DIR / "__main__.py"), *parsed.args]
+    extra_args = list(parsed.args)
+    if extra_args and extra_args[0] == "--":
+        extra_args = extra_args[1:]
+    snake_cmd = [sys.executable, str(SNAKE_DIR / "__main__.py"), *extra_args]
 
     if parsed.terminal:
         term = find_terminal()
@@ -47,9 +50,23 @@ def main(argv=None):
             print("No terminal emulator found.", file=sys.stderr)
             return 1
         cmd = [term]
-        if Path(term).name == "lxterminal":
-            cmd.append("--no-remote")
-        cmd.extend(["-e", *snake_cmd])
+        term_name = Path(term).name
+        if term_name == "lxterminal":
+            cmd.extend(["--no-remote", "--geometry=120x44"])
+        elif term_name == "xfce4-terminal":
+            cmd.append("--geometry=120x44")
+        elif term_name == "xterm":
+            cmd.extend(["-geometry", "120x44"])
+        cmd.extend([
+            "-e",
+            "sh",
+            "-c",
+            "dir=\"$1\"; pypath=\"$2\"; shift 2; cd \"$dir\" && PYTHONPATH=\"$pypath\" python3 __main__.py \"$@\"; code=$?; if [ $code -ne 0 ]; then printf '\\nMake Snake exited with error %s. Press Enter to close.' \"$code\"; read _; fi",
+            "sunquestos-make-snake",
+            str(SNAKE_DIR),
+            env["PYTHONPATH"],
+            *extra_args,
+        ])
         return subprocess.call(cmd, cwd=str(SNAKE_DIR), env=env)
 
     return subprocess.call(snake_cmd, cwd=str(SNAKE_DIR), env=env)

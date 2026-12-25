@@ -42,8 +42,12 @@ def run():
         parser.init()
         # Check for editor
         if (parser.args.editor):
-            os.system("/usr/share/make-snake/snake-editor/__main__.py")
-            sys.exit(0)
+            editor_path = os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                "snake-editor", "__main__.py"
+            )
+            rc = os.system(f"{sys.executable} {editor_path}")
+            sys.exit(os.waitstatus_to_exitcode(rc) if hasattr(os, "waitstatus_to_exitcode") else rc)
         graphics.init()
         theme.init()
         stage.init()
@@ -55,7 +59,7 @@ def run():
     except KeyboardInterrupt:
         exit()
 
-if not is_gui():
-    sys.exit("make-snake requires an X session")
+if not is_gui() and not os.environ.get("WAYLAND_DISPLAY") and not sys.stdout.isatty():
+    sys.exit("make-snake requires a terminal or graphical session")
 
 run()
