@@ -13,14 +13,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from sunquestos_core.accounts import validate_login
 
 LIGHTDM = Path("/etc/lightdm/lightdm.conf")
+LIGHTDM_DROPINS = Path("/etc/lightdm/lightdm.conf.d")
 GETTY = Path("/etc/systemd/system/getty@tty1.service.d/autologin.conf")
 
 
-def autologin_changes(old, new):
-    for file, prefix in (
+def _autologin_targets():
+    targets = [
         (LIGHTDM, "autologin-user="),
         (GETTY, "ExecStart=-/sbin/agetty --autologin "),
-    ):
+    ]
+    if LIGHTDM_DROPINS.is_dir():
+        for dropin in sorted(LIGHTDM_DROPINS.glob("*.conf")):
+            targets.append((dropin, "autologin-user="))
+    return targets
+
+
+def autologin_changes(old, new):
+    for file, prefix in _autologin_targets():
         if not file.exists():
             continue
         if file.is_symlink() or not file.is_file():
@@ -35,6 +44,21 @@ def autologin_changes(old, new):
             if os.path.lexists(backup):
                 raise ValueError(f"Archive the previous backup first: {backup}")
             yield ["/usr/bin/sed", "-E", "-i.sunquestos-backup", expression, str(file)]
+
+
+def rollback_plan(old, new):
+    """Return conservative reversal steps for a partial or completed rename."""
+    old_home = Path("/home") / old
+    new_home = Path("/home") / new
+    steps = [
+        ["/usr/bin/rm", "-f", "--", str(old_home)],
+        ["/usr/sbin/usermod", "-l", old, "-d", str(old_home), "-m", new],
+    ]
+    for file, _ in _autologin_targets():
+        backup = Path(str(file) + ".sunquestos-backup")
+        if file.exists() or backup.exists():
+            steps.append(["/usr/bin/mv", "-f", "--", str(backup), str(file)])
+    return steps
 
 
 def plan(old, new):
@@ -69,7 +93,13 @@ def main():
     parser.add_argument("old")
     parser.add_argument("new")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--rollback-plan", action="store_true",
+                        help="Print conservative rollback commands without making changes.")
     args = parser.parse_args()
+    if args.rollback_plan:
+        for step in rollback_plan(args.old, args.new):
+            print(step)
+        return
     if os.geteuid() == 0:
         parser.error("Run unprivileged. Only native system commands use sudo.")
     user, groups, commands = plan(args.old, args.new)

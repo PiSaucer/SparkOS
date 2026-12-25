@@ -11,6 +11,7 @@
 import os
 import shutil
 import subprocess
+from pathlib import Path
 from gi.repository import Gtk
 from kano.utils import get_home, read_json
 from kano_profile.apps import get_app_data_dir
@@ -20,6 +21,41 @@ import kano.gtk3.cursor as cursor
 from kano.gtk3.scrolled_window import ScrolledWindow
 import kano_profile_gui.components.icons as icons
 from .paths import image_dir
+
+
+def resolve_project_path(data_dir, filename):
+    """Validate and resolve a project file strictly within data_dir (no traversal/symlinks)."""
+    if not isinstance(filename, str) or not filename or '\x00' in filename:
+        raise ValueError("Invalid project filename")
+    if '/' in filename or '\\' in filename or filename in {'.', '..'}:
+        raise ValueError("Unsafe project filename")
+    base = Path(data_dir).resolve()
+    candidate = base / filename
+    if candidate.is_symlink():
+        raise ValueError("Refusing to operate on symlinked project file")
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(base) or not resolved.is_file():
+        raise FileNotFoundError(f"Project file not found: {filename}")
+    return resolved
+
+
+def export_project(data_dir, filename, destination_dir):
+    """Copy a validated project file safely into destination_dir."""
+    src = resolve_project_path(data_dir, filename)
+    dest_root = Path(destination_dir).resolve()
+    dest_root.mkdir(parents=True, exist_ok=True)
+    dest = dest_root / src.name
+    if dest.is_symlink():
+        raise ValueError("Refusing to overwrite symlink destination")
+    shutil.copy2(src, dest)
+    return dest
+
+
+def delete_project(data_dir, filename):
+    """Delete a validated regular project file strictly inside data_dir."""
+    target = resolve_project_path(data_dir, filename)
+    target.unlink()
+    return True
 
 
 def list_local_projects(home=None):

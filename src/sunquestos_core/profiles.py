@@ -15,6 +15,8 @@ MAKE_PONG_DEFAULTS = {
     "level": 0, "shared": 0, "blocks_created": 0,
     "clicked_make": 0, "lines_of_code": 0,
 }
+SCHEMA_VERSION = 2
+MAX_EVENT_QUEUE = 500
 IDENTIFIER = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}\Z")
 
 
@@ -152,6 +154,7 @@ class ProfileStore:
         return self._update(self._app_path(app), change)
 
     def set_app_state(self, app, data):
+        """Replace an app state object atomically. Prefer update_app/set_app_variable to preserve unknown fields."""
         if not isinstance(data, dict):
             raise ValueError("App state must be a JSON object")
 
@@ -263,3 +266,100 @@ class ProfileStore:
             return state[key]
 
         return self._update(self._app_path("love-minigames"), change)
+
+    def list_apps(self):
+        apps_dir = self.root / "apps"
+        if not apps_dir.is_dir():
+            return []
+        return sorted(
+            p.name for p in apps_dir.iterdir()
+            if p.is_dir() and IDENTIFIER.fullmatch(p.name) and (p / "state.json").is_file()
+        )
+
+    def export_backup(self, destination):
+        """Write a versioned, non-destructive JSON snapshot of profile and app states."""
+        dest = Path(destination)
+        profile_path = self.root / "profile" / "profile.json"
+        profile_data = self._read(profile_path)
+        apps_data = {app: self._read(self._app_path(app)) for app in self.list_apps()}
+        snapshot = {
+            "schema_version": SCHEMA_VERSION,
+            "format": "sunquestos-profile-backup",
+            "profile": profile_data,
+            "apps": apps_data,
+        }
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        self._replace(dest, snapshot)
+        return snapshot
+
+    def import_backup(self, source, overwrite=False):
+        """Validate and restore/merge a profile backup without clobbering malformed files."""
+        src = Path(source)
+        data = self._read(src)
+        if data.get("format") != "sunquestos-profile-backup":
+            raise ValueError("Unsupported backup format")
+        if data.get("schema_version") not in (1, 2, SCHEMA_VERSION):
+            raise ValueError("Unsupported backup schema_version")
+        profile_in = data.get("profile", {})
+        apps_in = data.get("apps", {})
+        if not isinstance(profile_in, dict) or not isinstance(apps_in, dict):
+            raise ValueError("Invalid backup payload")
+
+        def apply_profile(state):
+            if overwrite:
+                state.clear()
+                state.update(profile_in)
+            else:
+                for key, value in profile_in.items():
+                    state.setdefault(key, value)
+
+        self._update(self.root / "profile" / "profile.json", apply_profile)
+        for app, app_state in apps_in.items():
+            if not isinstance(app_state, dict):
+                raise ValueError(f"Invalid app state for {app}")
+            self._app_path(app)  # validate identifier
+
+            def apply_app(state, incoming=app_state):
+                if overwrite:
+                    state.clear()
+                    state.update(incoming)
+                else:
+                    for key, value in incoming.items():
+                        state.setdefault(key, value)
+
+            self._update(self._app_path(app), apply_app)
+        return True
+
+    def _events_path(self):
+        return self.root / "events" / "queue.json"
+
+    def record_achievement_event(self, event_type, app, detail=None):
+        """Append a bounded local-only achievement event (never sends over network)."""
+        from datetime import datetime, timezone
+
+        if not isinstance(event_type, str) or not IDENTIFIER.fullmatch(event_type):
+            raise ValueError("Invalid event_type")
+        if not isinstance(app, str) or not IDENTIFIER.fullmatch(app):
+            raise ValueError("Invalid app identifier")
+        entry = {
+            "event_type": event_type,
+            "app": app,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "detail": detail if isinstance(detail, (dict, str, int, float, bool, type(None))) else str(detail),
+        }
+
+        def append(state):
+            items = state.setdefault("events", [])
+            if not isinstance(items, list):
+                raise ValueError("Corrupt event queue")
+            items.append(entry)
+            if len(items) > MAX_EVENT_QUEUE:
+                del items[:-MAX_EVENT_QUEUE]
+            return entry
+
+        return self._update(self._events_path(), append)
+
+    def list_achievement_events(self):
+        data = self._read(self._events_path())
+        events = data.get("events", [])
+        return list(events) if isinstance(events, list) else []
