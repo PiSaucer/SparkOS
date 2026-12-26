@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Tests for offline Kano Code loopback server, local gallery, email sharing, and app registry."""
+"""Tests for offline Kano Code Blockly server, local gallery, and app registry."""
 
 import http.client
 import importlib.util
@@ -10,7 +10,6 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -34,7 +33,7 @@ class TestKanoCodeOfflineServer(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     mod.sanitize_filename(bad)
 
-    def test_full_gallery_download_email_and_delete_roundtrip(self):
+    def test_blockly_shell_and_gallery_roundtrip(self):
         mod = _load_kano_code()
         with tempfile.TemporaryDirectory() as tmp:
             saves = Path(tmp) / "gallery"
@@ -45,18 +44,21 @@ class TestKanoCodeOfflineServer(unittest.TestCase):
             try:
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
 
-                # Shell loads with CSRF injected
+                # Shell loads the real upstream @kano/code editor (or fallback) with NO email, warning, or offline labels
                 conn.request("GET", "/index.html")
                 html = conn.getresponse().read().decode("utf-8")
                 self.assertIn("test-csrf", html)
                 self.assertIn("My Gallery", html)
+                self.assertNotIn("Share by Email", html)
+                self.assertNotIn("Node/yarn not installed", html)
+                self.assertNotIn("Local Workspace", html)
+                self.assertTrue("importmap" in html or "when app starts" in html)
 
                 # Health check
                 conn.request("GET", "/api/sunquestos/health")
                 health = json.loads(conn.getresponse().read())
                 self.assertTrue(health["ok"])
                 self.assertTrue(health["offline"])
-                self.assertTrue(health["upstream_present"])
 
                 # Save without CSRF rejected
                 conn.request("POST", "/api/sunquestos/projects/hello.kcode", body=b'{"title":"Hello","code":"1+1"}')
@@ -74,13 +76,14 @@ class TestKanoCodeOfflineServer(unittest.TestCase):
                 self.assertEqual(conn.getresponse().status, 403)
                 conn.close()
 
-                # Save project
+                # Save project with blocks_xml
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
                 payload = json.dumps({
-                    "title": "Hello World",
-                    "description": "My first offline code",
-                    "language": "javascript",
-                    "code": "console.log('hi');",
+                    "title": "Hello Blocks",
+                    "description": "My first block project",
+                    "language": "blocks",
+                    "blocks_xml": "<xml><block type='kano_start'></block></xml>",
+                    "code": "say('Hello!');",
                 }).encode("utf-8")
                 conn.request(
                     "POST",
@@ -93,12 +96,19 @@ class TestKanoCodeOfflineServer(unittest.TestCase):
                 self.assertEqual(saved["filename"], "hello.kcode")
                 conn.close()
 
+                # Load round-trips blocks_xml
+                conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                conn.request("GET", "/api/sunquestos/projects/hello.kcode")
+                loaded = json.loads(conn.getresponse().read())
+                self.assertIn("kano_start", loaded["blocks_xml"])
+                conn.close()
+
                 # Gallery lists project
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
                 conn.request("GET", "/api/sunquestos/projects")
                 listing = json.loads(conn.getresponse().read())
                 self.assertEqual(len(listing["projects"]), 1)
-                self.assertEqual(listing["projects"][0]["title"], "Hello World")
+                self.assertEqual(listing["projects"][0]["title"], "Hello Blocks")
                 conn.close()
 
                 # Download attachment header
@@ -107,22 +117,8 @@ class TestKanoCodeOfflineServer(unittest.TestCase):
                 resp = conn.getresponse()
                 self.assertEqual(resp.status, 200)
                 self.assertIn("attachment;", resp.getheader("Content-Disposition", ""))
-                self.assertIn(b"Hello World", resp.read())
+                self.assertIn(b"Hello Blocks", resp.read())
                 conn.close()
-
-                # Email share returns mailto fallback cleanly when xdg-email is absent
-                with patch.object(mod.shutil, "which", return_value=None):
-                    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
-                    conn.request(
-                        "POST",
-                        "/api/sunquestos/projects/hello.kcode/email",
-                        headers={"Origin": f"http://127.0.0.1:{port}", "X-SunQuestOS-CSRF": token},
-                    )
-                    mail = json.loads(conn.getresponse().read())
-                    self.assertTrue(mail["ok"])
-                    self.assertFalse(mail["launched"])
-                    self.assertTrue(mail["mailto"].startswith("mailto:?subject="))
-                    conn.close()
 
                 # Delete project
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)

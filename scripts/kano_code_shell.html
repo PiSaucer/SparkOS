@@ -3,166 +3,454 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kano Code — SunQuestOS Offline</title>
+  <title>Kano Code</title>
+  <link rel="icon" type="image/x-icon" href="/vendor/kano-blocks/blockly/media/favicon.ico">
   <style>
     :root {
       --orange: #ff6900;
-      --bg: #1f2329;
-      --panel: #2b313a;
-      --border: #3d4654;
+      --header: #2c3138;
+      --toolbox: #23282e;
+      --flyout: #2a3038;
+      --workspace: #3a4149;
+      --side: #2b3138;
+      --border: #1b2025;
       --text: #f3f5f7;
-      --muted: #a6b0bf;
-      --ok: #3fb950;
-      --warn: #d29922;
+      --muted: #9aa4b2;
       --danger: #f85149;
+      --cat-app: #4fb3e8;
+      --cat-control: #1e9be0;
+      --cat-logic: #e04a3f;
+      --cat-math: #f2911b;
+      --cat-vars: #f5b800;
+      --cat-colour: #7cb342;
+      --cat-lists: #c0ca33;
+      --cat-draw: #7bc043;
+      --cat-output: #ff9800;
     }
     * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background: var(--workspace);
       color: var(--text);
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
     header {
-      background: #171a1f;
-      border-bottom: 2px solid var(--orange);
-      padding: 12px 20px;
+      height: 52px;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .nav-group { display: flex; align-items: center; gap: 6px; }
+    .meta-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 440px;
+      margin-left: 8px;
+    }
+    .meta-inputs input {
+      background: #1f242a;
+      color: var(--text);
+      border: 1px solid #3f4752;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+    #title { width: 180px; font-weight: 600; }
+    #description { flex: 1; min-width: 110px; }
+    .spacer { flex: 1; }
+    button {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { background: rgba(255,255,255,0.08); }
+    button.pill-orange { background: var(--orange); color: #fff; }
+    button.pill-orange:hover { background: #ff7f24; }
+    button.pill-outline { border-color: rgba(255,255,255,0.22); }
+    button.active-tab { background: rgba(255,255,255,0.14); color: #fff; }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+
+    main { flex: 1; display: flex; min-height: 0; }
+    #editorView { flex: 1; display: flex; min-height: 0; width: 100%; }
+
+    /* OG Kano Code Category Rail */
+    #catRail {
+      width: 132px;
+      background: var(--toolbox);
+      border-right: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      user-select: none;
+    }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d7dee8;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+    }
+    .cat-item:hover { background: rgba(255,255,255,0.06); }
+    .cat-item.active {
+      background: #303741;
+      color: #fff;
+      border-left-color: var(--orange);
+    }
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Block Palette Flyout */
+    #flyout {
+      width: 245px;
+      background: var(--flyout);
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .flyout-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .palette-block {
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.28);
+      transition: transform 0.08s ease;
+    }
+    .palette-block:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .palette-block small {
+      display: block;
+      font-weight: 500;
+      opacity: 0.85;
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+
+    /* Main Visual Workspace */
+    #workspace {
+      flex: 1;
+      background: var(--workspace);
+      padding: 22px 26px;
+      overflow: auto;
+      position: relative;
+      min-width: 280px;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-height: 24px;
+    }
+    .block-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      position: relative;
+    }
+    .block-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px 7px 12px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.28);
+      flex-wrap: wrap;
+    }
+    .block-pill.hat {
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      padding-top: 9px;
+      padding-right: 16px;
+    }
+    .block-pill input[type="text"],
+    .block-pill input[type="number"] {
+      background: rgba(255,255,255,0.92);
+      color: #1f242a;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 42px;
+      max-width: 150px;
+    }
+    .block-pill input[type="color"] {
+      width: 28px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid rgba(255,255,255,0.85);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .block-btns {
+      display: inline-flex;
+      gap: 2px;
+      margin-left: 6px;
+      opacity: 0.55;
+      transition: opacity 0.12s;
+    }
+    .block-pill:hover .block-btns { opacity: 1; }
+    .block-btns button {
+      padding: 1px 5px;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      color: #fff;
+      background: rgba(0,0,0,0.22);
+    }
+    .block-btns button:hover { background: rgba(0,0,0,0.45); }
+
+    /* C-shaped container blocks (Every / Repeat) */
+    .c-body {
+      margin-left: 18px;
+      padding: 6px 0 6px 10px;
+      border-left: 10px solid var(--cat-control);
+      min-width: 220px;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .c-footer {
+      height: 12px;
+      min-width: 150px;
+      border-bottom-left-radius: 7px;
+      border-bottom-right-radius: 7px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.28);
+    }
+    .hat-body {
+      margin-left: 0;
+      margin-top: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    /* Right Stage Panel */
+    #sidePane {
+      width: 390px;
+      background: var(--side);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px;
+      gap: 12px;
+      min-height: 0;
+    }
+    .stage-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    header span.badge {
-      background: rgba(63, 185, 80, 0.16);
-      color: var(--ok);
-      border: 1px solid rgba(63, 185, 80, 0.4);
-      padding: 3px 9px;
+    .mode-pills {
+      display: flex;
+      gap: 4px;
+      background: #20252b;
+      padding: 3px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      margin-left: 8px;
     }
-    nav { display: flex; gap: 8px; }
-    button {
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      cursor: pointer;
+    .mode-pills button {
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
-    button:hover { border-color: var(--orange); }
-    button.primary { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
-    button.danger { border-color: var(--danger); color: var(--danger); }
-    main { flex: 1; padding: 18px 20px; max-width: 1120px; width: 100%; margin: 0 auto; }
-    .notice {
-      background: rgba(210, 153, 34, 0.12);
-      border: 1px solid rgba(210, 153, 34, 0.4);
-      color: #f2cc60;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-    }
-    .grid-meta {
+    .mode-pills button.active { background: #414954; color: #fff; }
+    .stage-controls { display: flex; gap: 8px; align-items: center; }
+    .round-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
       display: grid;
-      grid-template-columns: 1fr 1fr 180px;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      background: #171a1f;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
+      place-items: center;
+      background: #414954;
+      color: #fff;
       font-size: 0.95rem;
     }
-    textarea#code {
-      min-height: 360px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      line-height: 1.45;
-      resize: vertical;
+    .round-btn.run-btn { background: var(--orange); }
+    .round-btn.run-btn:hover { background: #ff7f24; }
+    #stageWrap {
+      background: #1a1f24;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #1e2328;
+      height: 290px;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-    #status { color: var(--muted); font-size: 0.88rem; margin-left: auto; }
+    #stageCanvas { width: 100%; height: 100%; display: block; }
+    #jsPanel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    #codePreview {
+      flex: 1;
+      background: #1e2328;
+      color: #9cdcfe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      border: 1px solid #15181c;
+      padding: 12px;
+      overflow: auto;
+      white-space: pre;
+      margin: 0;
+    }
+    #consoleBox {
+      background: #1e2328;
+      border: 1px solid #15181c;
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-height: 80px;
+    }
+    #consoleBox .label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    #consoleOut {
+      flex: 1;
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #dce3ec;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    #statusBar { font-size: 0.78rem; color: var(--muted); min-height: 1.1em; }
+    #galleryView { flex: 1; padding: 20px 24px; overflow-y: auto; width: 100%; }
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
+      max-width: 1120px;
     }
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: #2b3138;
+      border: 1px solid #3f4752;
       border-radius: 10px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .card h3 { margin: 0; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; min-height: 1.4em; }
+    .card h3 { margin: 0; font-size: 1.04rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; min-height: 1.3em; }
     .card small { color: var(--muted); }
-    .card .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-    .hidden { display: none; }
-    @media (max-width: 720px) {
-      .grid-meta { grid-template-columns: 1fr; }
-    }
+    .card .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Kano Code <span class="badge">100% Offline</span></h1>
+    <div class="brand">
+      <div class="brand-icon">K</div>
+      <span>Kano Code</span>
     </div>
-    <nav>
-      <button id="tabEditor" class="primary" type="button">Editor</button>
+    <div class="nav-group">
+      <button id="tabEditor" class="active-tab" type="button">Editor</button>
       <button id="tabGallery" type="button">My Gallery</button>
-    </nav>
+    </div>
+    <div class="meta-inputs">
+      <input id="title" type="text" placeholder="Project name" maxlength="80">
+      <input id="description" type="text" placeholder="Description" maxlength="500">
+    </div>
+    <div class="spacer"></div>
+    <div class="nav-group">
+      <button id="btnNew" class="pill-outline" type="button">New</button>
+      <button id="btnDownload" class="pill-outline" type="button">Download</button>
+      <button id="btnSave" class="pill-orange" type="button">Save</button>
+    </div>
   </header>
 
   <main>
-    <div id="distNotice" class="notice hidden">
-      Upstream <code>@kano/code</code> source is imported in <code>apps/kano-code/</code>, and its TypeScript/Polymer bundle (<code>dist/</code>) has not been built yet (Node/yarn not installed). You can already create, save, download, manage, and email your <code>.kcode</code> projects offline below.
-    </div>
-
     <section id="editorView">
-      <div class="grid-meta">
-        <div>
-          <label for="title">Project Name</label>
-          <input id="title" type="text" placeholder="my-first-project" maxlength="80">
+      <nav id="catRail"></nav>
+      <div id="flyout"></div>
+      <div id="workspace"></div>
+      <aside id="sidePane">
+        <div class="stage-header">
+          <div class="mode-pills">
+            <button id="pillCanvas" class="active" type="button">Canvas</button>
+            <button id="pillJs" type="button">JavaScript</button>
+          </div>
+          <div class="stage-controls">
+            <button id="btnRun" class="round-btn run-btn" type="button" title="Run / Restart">&#8635;</button>
+            <button id="btnPause" class="round-btn" type="button" title="Pause">&#10074;&#10074;</button>
+          </div>
         </div>
-        <div>
-          <label for="description">Description</label>
-          <input id="description" type="text" placeholder="What does your creation do?" maxlength="500">
+        <div id="stageWrap">
+          <canvas id="stageCanvas" width="358" height="290"></canvas>
         </div>
-        <div>
-          <label for="language">Mode</label>
-          <select id="language">
-            <option value="javascript">JavaScript</option>
-            <option value="blocks">Blocks (JSON)</option>
-            <option value="text">Text / Notes</option>
-          </select>
+        <div id="jsPanel" class="hidden">
+          <pre id="codePreview"></pre>
         </div>
-      </div>
-
-      <label for="code">Code</label>
-      <textarea id="code" spellcheck="false" placeholder="// Write your offline Kano Code creation here!"></textarea>
-
-      <div class="actions">
-        <button id="btnSave" class="primary" type="button">Save to Gallery</button>
-        <button id="btnNew" type="button">New</button>
-        <button id="btnDownload" type="button">Download .kcode</button>
-        <button id="btnEmail" type="button">Share by Email</button>
-        <span id="status">Ready (offline).</span>
-      </div>
+        <div id="consoleBox">
+          <span class="label">Output</span>
+          <pre id="consoleOut"></pre>
+        </div>
+        <div id="statusBar"></div>
+      </aside>
     </section>
 
     <section id="galleryView" class="hidden">
@@ -173,21 +461,116 @@
   <script>
     const CSRF = "__SUNQUESTOS_CSRF_TOKEN__";
     let currentFilename = "";
+    let loopTimer = null;
+    let selectedCat = "Draw";
+    let program = [];
+
+    const CATEGORIES = [
+      { id: "App", colour: "#4fb3e8" },
+      { id: "Control", colour: "#1e9be0" },
+      { id: "Logic", colour: "#e04a3f" },
+      { id: "Math", colour: "#f2911b" },
+      { id: "Variables", colour: "#d9a400" },
+      { id: "Colour", colour: "#7cb342" },
+      { id: "Lists", colour: "#9e9d24" },
+      { id: "Draw", colour: "#7bc043" },
+      { id: "Output", colour: "#ff9800" },
+    ];
+
+    const BLOCK_DEFS = {
+      // App
+      start: { cat: "App", label: "when app starts", colour: "#4fb3e8", hat: true, container: true, fields: [] },
+      on_click: { cat: "App", label: "when canvas clicked", colour: "#4fb3e8", container: true, fields: [] },
+      on_mouse_move: { cat: "App", label: "when mouse moves", colour: "#4fb3e8", container: true, fields: [] },
+      restart_code: { cat: "App", label: "Restart code", colour: "#4fb3e8", fields: [] },
+
+      // Control
+      repeat: { cat: "Control", label: "Repeat", colour: "#1e9be0", container: true, fields: [{ key: "times", type: "number", default: 10, suffix: "times" }] },
+      every_frames: { cat: "Control", label: "Every", colour: "#1e9be0", container: true, fields: [{ key: "frames", type: "number", default: 1, suffix: "frames do" }] },
+      every_seconds: { cat: "Control", label: "Every", colour: "#1e9be0", container: true, fields: [{ key: "seconds", type: "number", default: 1, suffix: "seconds do" }] },
+      in_seconds: { cat: "Control", label: "In", colour: "#1e9be0", container: true, fields: [{ key: "seconds", type: "number", default: 1, suffix: "seconds do" }] },
+      stop_loop: { cat: "Control", label: "Stop loop", colour: "#1e9be0", fields: [] },
+
+      // Logic
+      if_equal: { cat: "Logic", label: "if", colour: "#e04a3f", container: true, fields: [{ key: "a", type: "text", default: "x" }, { key: "b", type: "text", default: "10", prefix: "=" }] },
+      if_greater: { cat: "Logic", label: "if", colour: "#e04a3f", container: true, fields: [{ key: "a", type: "text", default: "x" }, { key: "b", type: "text", default: "10", prefix: ">" }] },
+      if_less: { cat: "Logic", label: "if", colour: "#e04a3f", container: true, fields: [{ key: "a", type: "text", default: "x" }, { key: "b", type: "text", default: "10", prefix: "<" }] },
+      if_chance: { cat: "Logic", label: "if 1 in", colour: "#e04a3f", container: true, fields: [{ key: "n", type: "number", default: 2, suffix: "chance" }] },
+
+      // Math
+      set_random: { cat: "Math", label: "random", colour: "#f2911b", fields: [{ key: "name", type: "text", default: "n" }, { key: "min", type: "number", default: 1, prefix: "from" }, { key: "max", type: "number", default: 100, prefix: "to" }] },
+      math_add: { cat: "Math", label: "add", colour: "#f2911b", fields: [{ key: "amount", type: "number", default: 1 }, { key: "name", type: "text", default: "x", prefix: "to" }] },
+      math_sub: { cat: "Math", label: "subtract", colour: "#f2911b", fields: [{ key: "amount", type: "number", default: 1 }, { key: "name", type: "text", default: "x", prefix: "from" }] },
+      math_mul: { cat: "Math", label: "multiply", colour: "#f2911b", fields: [{ key: "name", type: "text", default: "x" }, { key: "amount", type: "number", default: 2, prefix: "by" }] },
+      random_circle: { cat: "Math", label: "random circle radius", colour: "#f2911b", fields: [{ key: "min", type: "number", default: 8, prefix: "from" }, { key: "max", type: "number", default: 36, prefix: "to" }] },
+      random_x_y: { cat: "Math", label: "random x,y", colour: "#f2911b", fields: [{ key: "xmin", type: "number", default: 0, prefix: "x" }, { key: "xmax", type: "number", default: 358, prefix: "-" }, { key: "ymin", type: "number", default: 0, prefix: "y" }, { key: "ymax", type: "number", default: 290, prefix: "-" }] },
+
+      // Variables
+      var_set: { cat: "Variables", label: "set", colour: "#d9a400", fields: [{ key: "name", type: "text", default: "x" }, { key: "value", type: "text", default: "0", prefix: "to" }] },
+      var_change: { cat: "Variables", label: "change", colour: "#d9a400", fields: [{ key: "name", type: "text", default: "x" }, { key: "amount", type: "number", default: 1, prefix: "by" }] },
+      var_say: { cat: "Variables", label: "print variable", colour: "#d9a400", fields: [{ key: "name", type: "text", default: "x" }] },
+
+      // Colour
+      random_colour: { cat: "Colour", label: "random fill colour", colour: "#7cb342", fields: [] },
+      random_bg: { cat: "Colour", label: "random background colour", colour: "#7cb342", fields: [] },
+      set_alpha: { cat: "Colour", label: "opacity", colour: "#7cb342", fields: [{ key: "alpha", type: "number", default: 0.8, suffix: "(0-1)" }] },
+
+      // Lists
+      list_new: { cat: "Lists", label: "create list", colour: "#9e9d24", fields: [{ key: "name", type: "text", default: "colors" }, { key: "items", type: "text", default: "red,blue,green", prefix: "=" }] },
+      list_add: { cat: "Lists", label: "add", colour: "#9e9d24", fields: [{ key: "item", type: "text", default: "yellow" }, { key: "name", type: "text", default: "colors", prefix: "to list" }] },
+      list_random_fill: { cat: "Lists", label: "fill random from list", colour: "#9e9d24", fields: [{ key: "name", type: "text", default: "colors" }] },
+      list_say: { cat: "Lists", label: "print list", colour: "#9e9d24", fields: [{ key: "name", type: "text", default: "colors" }] },
+
+      // Draw
+      background: { cat: "Draw", label: "Draw: Set background color", colour: "#7bc043", fields: [{ key: "colour", type: "color", default: "#2637a8" }] },
+      clear_canvas: { cat: "Draw", label: "Draw: clear canvas", colour: "#7bc043", fields: [] },
+      fill: { cat: "Draw", label: "Draw: fill colour", colour: "#7bc043", fields: [{ key: "colour", type: "color", default: "#128be6" }] },
+      stroke: { cat: "Draw", label: "Draw: stroke colour", colour: "#7bc043", fields: [{ key: "colour", type: "color", default: "#000000" }, { key: "width", type: "number", default: 2, prefix: "thickness" }] },
+      no_stroke: { cat: "Draw", label: "Draw: no stroke", colour: "#7bc043", fields: [] },
+      move_random: { cat: "Draw", label: "Draw: move to random point", colour: "#7bc043", fields: [] },
+      move_to: { cat: "Draw", label: "Draw: move to", colour: "#7bc043", fields: [{ key: "x", type: "number", default: 180, prefix: "x" }, { key: "y", type: "number", default: 145, prefix: "y" }] },
+      move_by: { cat: "Draw", label: "Draw: move by", colour: "#7bc043", fields: [{ key: "dx", type: "number", default: 20, prefix: "x" }, { key: "dy", type: "number", default: 0, prefix: "y" }] },
+      circle: { cat: "Draw", label: "Draw: circle radius", colour: "#7bc043", fields: [{ key: "r", type: "number", default: 20 }] },
+      ellipse: { cat: "Draw", label: "Draw: ellipse", colour: "#7bc043", fields: [{ key: "rx", type: "number", default: 30, prefix: "rx" }, { key: "ry", type: "number", default: 18, prefix: "ry" }] },
+      rect: { cat: "Draw", label: "Draw: rectangle", colour: "#7bc043", fields: [{ key: "w", type: "number", default: 80, prefix: "width" }, { key: "h", type: "number", default: 50, prefix: "height" }] },
+      line_to: { cat: "Draw", label: "Draw: line to", colour: "#7bc043", fields: [{ key: "x", type: "number", default: 260, prefix: "x" }, { key: "y", type: "number", default: 200, prefix: "y" }] },
+      triangle: { cat: "Draw", label: "Draw: triangle size", colour: "#7bc043", fields: [{ key: "size", type: "number", default: 40 }] },
+      star: { cat: "Draw", label: "Draw: star size", colour: "#7bc043", fields: [{ key: "size", type: "number", default: 32 }] },
+      draw_text: { cat: "Draw", label: "Draw: write text", colour: "#7bc043", fields: [{ key: "text", type: "text", default: "Hello!" }] },
+      font_size: { cat: "Draw", label: "Draw: font size", colour: "#7bc043", fields: [{ key: "size", type: "number", default: 20 }] },
+
+      // Output
+      say: { cat: "Output", label: "Say", colour: "#ff9800", fields: [{ key: "text", type: "text", default: "Hello from Kano Code!" }] },
+      clear_output: { cat: "Output", label: "Clear output", colour: "#ff9800", fields: [] },
+    };
+
+    function starterProgram() {
+      return [];
+    }
 
     const elTitle = document.getElementById("title");
     const elDesc = document.getElementById("description");
-    const elLang = document.getElementById("language");
-    const elCode = document.getElementById("code");
-    const elStatus = document.getElementById("status");
+    const elStatus = document.getElementById("statusBar");
+    const elCatRail = document.getElementById("catRail");
+    const elFlyout = document.getElementById("flyout");
+    const elWorkspace = document.getElementById("workspace");
+    const elCodePreview = document.getElementById("codePreview");
+    const elConsole = document.getElementById("consoleOut");
+    const elCanvas = document.getElementById("stageCanvas");
+    const ctx = elCanvas.getContext("2d");
     const elEditor = document.getElementById("editorView");
     const elGallery = document.getElementById("galleryView");
     const elTabEditor = document.getElementById("tabEditor");
     const elTabGallery = document.getElementById("tabGallery");
     const elCards = document.getElementById("galleryCards");
+    const elStageWrap = document.getElementById("stageWrap");
+    const elJsPanel = document.getElementById("jsPanel");
+    const elPillCanvas = document.getElementById("pillCanvas");
+    const elPillJs = document.getElementById("pillJs");
 
-    function setStatus(msg) {
-      elStatus.textContent = msg;
-    }
+    let activeList = null;
+
+    function setStatus(msg) { elStatus.textContent = msg; }
 
     function safeSlug(text) {
       return (text || "untitled")
@@ -197,13 +580,553 @@
         .slice(0, 70) || "untitled";
     }
 
+    function stopLoop() {
+      if (loopTimer !== null) {
+        clearInterval(loopTimer);
+        loopTimer = null;
+      }
+    }
+
+    function makeBlock(type) {
+      const def = BLOCK_DEFS[type];
+      const obj = { type };
+      for (const f of def.fields) obj[f.key] = f.default;
+      if (def.container) obj.children = [];
+      return obj;
+    }
+
+    function renderCategories() {
+      elCatRail.innerHTML = "";
+      for (const cat of CATEGORIES) {
+        const div = document.createElement("div");
+        div.className = "cat-item" + (cat.id === selectedCat ? " active" : "");
+        const dot = document.createElement("span");
+        dot.className = "cat-dot";
+        dot.style.background = cat.colour;
+        const lbl = document.createElement("span");
+        lbl.textContent = cat.id;
+        div.append(dot, lbl);
+        div.onclick = () => {
+          selectedCat = cat.id;
+          renderCategories();
+          renderFlyout();
+        };
+        elCatRail.appendChild(div);
+      }
+    }
+
+    function renderFlyout() {
+      elFlyout.innerHTML = "";
+      const head = document.createElement("div");
+      head.className = "flyout-title";
+      head.textContent = selectedCat + " blocks (click to add)";
+      elFlyout.appendChild(head);
+
+      for (const [type, def] of Object.entries(BLOCK_DEFS)) {
+        if (def.cat !== selectedCat || def.hat) continue;
+        const btn = document.createElement("div");
+        btn.className = "palette-block";
+        btn.style.background = def.colour;
+        btn.textContent = def.label;
+        const hint = document.createElement("small");
+        hint.textContent = def.container ? "+ add loop block" : "+ add to code";
+        btn.appendChild(hint);
+        btn.onclick = () => {
+          const target = activeList || program;
+          target.push(makeBlock(type));
+          renderWorkspace();
+          runCode();
+        };
+        elFlyout.appendChild(btn);
+      }
+    }
+
+    function buildBlockElement(block, list, idx) {
+      const def = BLOCK_DEFS[block.type];
+      if (!def) return document.createElement("div");
+
+      const node = document.createElement("div");
+      node.className = "block-node";
+
+      const pill = document.createElement("div");
+      pill.className = "block-pill";
+      pill.style.background = def.colour;
+
+      const label = document.createElement("span");
+      label.textContent = def.label;
+      pill.appendChild(label);
+
+      for (const f of def.fields) {
+        if (f.prefix) {
+          const pre = document.createElement("span");
+          pre.textContent = f.prefix;
+          pill.appendChild(pre);
+        }
+        const inp = document.createElement("input");
+        inp.type = f.type;
+        inp.value = block[f.key] ?? f.default;
+        inp.oninput = () => {
+          block[f.key] = f.type === "number" ? Number(inp.value) : inp.value;
+          elCodePreview.textContent = generateCode();
+        };
+        inp.onchange = () => runCode();
+        pill.appendChild(inp);
+        if (f.suffix) {
+          const suf = document.createElement("span");
+          suf.textContent = f.suffix;
+          pill.appendChild(suf);
+        }
+      }
+
+      const btns = document.createElement("span");
+      btns.className = "block-btns";
+      if (idx > 0) {
+        const up = document.createElement("button");
+        up.type = "button";
+        up.textContent = "↑";
+        up.onclick = e => {
+          e.stopPropagation();
+          [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+          renderWorkspace();
+          runCode();
+        };
+        btns.appendChild(up);
+      }
+      if (idx < list.length - 1) {
+        const dn = document.createElement("button");
+        dn.type = "button";
+        dn.textContent = "↓";
+        dn.onclick = e => {
+          e.stopPropagation();
+          [list[idx], list[idx + 1]] = [list[idx + 1], list[idx]];
+          renderWorkspace();
+          runCode();
+        };
+        btns.appendChild(dn);
+      }
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.onclick = e => {
+        e.stopPropagation();
+        list.splice(idx, 1);
+        if (activeList === block.children) activeList = program;
+        renderWorkspace();
+        runCode();
+      };
+      btns.appendChild(del);
+      pill.appendChild(btns);
+
+      node.appendChild(pill);
+
+      if (def.container) {
+        const body = document.createElement("div");
+        body.className = "c-body";
+        body.style.borderLeftColor = def.colour;
+        body.title = "Click here to add blocks inside this loop";
+        body.onclick = e => {
+          e.stopPropagation();
+          activeList = block.children;
+          setStatus("Adding new blocks inside " + def.label + "...");
+          renderWorkspace();
+        };
+        if (activeList === block.children) {
+          body.style.outline = "2px dashed rgba(255,255,255,0.45)";
+        }
+        for (let i = 0; i < (block.children || []).length; i++) {
+          body.appendChild(buildBlockElement(block.children[i], block.children, i));
+        }
+        const foot = document.createElement("div");
+        foot.className = "c-footer";
+        foot.style.background = def.colour;
+        node.append(body, foot);
+      }
+
+      return node;
+    }
+
+    function renderWorkspace() {
+      elWorkspace.innerHTML = "";
+      const hat = document.createElement("div");
+      hat.className = "block-node";
+
+      const hatPill = document.createElement("div");
+      hatPill.className = "block-pill hat";
+      hatPill.style.background = "#4fb3e8";
+      hatPill.textContent = "⚡ when app starts";
+      hatPill.onclick = () => {
+        activeList = program;
+        setStatus("Adding blocks to main stack.");
+        renderWorkspace();
+      };
+      hat.appendChild(hatPill);
+
+      const stack = document.createElement("div");
+      stack.className = "hat-body";
+      for (let i = 0; i < program.length; i++) {
+        stack.appendChild(buildBlockElement(program[i], program, i));
+      }
+      hat.appendChild(stack);
+      elWorkspace.appendChild(hat);
+
+      elCodePreview.textContent = generateCode();
+    }
+
+    function emitList(list, indent = "") {
+      let out = "";
+      for (const b of list || []) {
+        switch (b.type) {
+          case "on_click":
+            out += `${indent}onClick(() => {\n${emitList(b.children, indent + "  ")}${indent}});\n`;
+            break;
+          case "on_mouse_move":
+            out += `${indent}onMouseMove(() => {\n${emitList(b.children, indent + "  ")}${indent}});\n`;
+            break;
+          case "restart_code":
+            out += `${indent}restartCode();\n`;
+            break;
+          case "stop_loop":
+            out += `${indent}stopLoop();\n`;
+            break;
+          case "repeat": {
+            const n = Math.max(0, Math.min(300, Number(b.times) || 0));
+            out += `${indent}for (let i = 0; i < ${n}; i++) {\n${emitList(b.children, indent + "  ")}${indent}}\n`;
+            break;
+          }
+          case "every_frames": {
+            const fr = Math.max(1, Math.min(60, Number(b.frames) || 1));
+            out += `${indent}everyFrames(${fr}, () => {\n${emitList(b.children, indent + "  ")}${indent}});\n`;
+            break;
+          }
+          case "every_seconds": {
+            const sec = Math.max(0.05, Math.min(60, Number(b.seconds) || 1));
+            out += `${indent}everySeconds(${sec}, () => {\n${emitList(b.children, indent + "  ")}${indent}});\n`;
+            break;
+          }
+          case "in_seconds": {
+            const sec = Math.max(0.05, Math.min(60, Number(b.seconds) || 1));
+            out += `${indent}inSeconds(${sec}, () => {\n${emitList(b.children, indent + "  ")}${indent}});\n`;
+            break;
+          }
+          case "if_equal":
+            out += `${indent}if (readVal(${JSON.stringify(b.a ?? "")}) == readVal(${JSON.stringify(b.b ?? "")})) {\n${emitList(b.children, indent + "  ")}${indent}}\n`;
+            break;
+          case "if_greater":
+            out += `${indent}if (Number(readVal(${JSON.stringify(b.a ?? "")})) > Number(readVal(${JSON.stringify(b.b ?? "")}))) {\n${emitList(b.children, indent + "  ")}${indent}}\n`;
+            break;
+          case "if_less":
+            out += `${indent}if (Number(readVal(${JSON.stringify(b.a ?? "")})) < Number(readVal(${JSON.stringify(b.b ?? "")}))) {\n${emitList(b.children, indent + "  ")}${indent}}\n`;
+            break;
+          case "if_chance":
+            out += `${indent}if (Math.floor(Math.random() * Math.max(1, ${Number(b.n) || 1})) === 0) {\n${emitList(b.children, indent + "  ")}${indent}}\n`;
+            break;
+          case "set_random":
+            out += `${indent}setVar(${JSON.stringify(b.name || "n")}, Math.round(randomRange(${Number(b.min) || 0}, ${Number(b.max) || 100})));\n`;
+            break;
+          case "math_add":
+            out += `${indent}changeVar(${JSON.stringify(b.name || "x")}, ${Number(b.amount) || 0});\n`;
+            break;
+          case "math_sub":
+            out += `${indent}changeVar(${JSON.stringify(b.name || "x")}, ${-(Number(b.amount) || 0)});\n`;
+            break;
+          case "math_mul":
+            out += `${indent}setVar(${JSON.stringify(b.name || "x")}, Number(getVar(${JSON.stringify(b.name || "x")})) * ${Number(b.amount) || 1});\n`;
+            break;
+          case "random_x_y":
+            out += `${indent}moveTo(randomRange(${Number(b.xmin) || 0}, ${Number(b.xmax) || 358}), randomRange(${Number(b.ymin) || 0}, ${Number(b.ymax) || 290}));\n`;
+            break;
+          case "var_set":
+            out += `${indent}setVar(${JSON.stringify(b.name || "x")}, readVal(${JSON.stringify(b.value ?? "0")}));\n`;
+            break;
+          case "var_change":
+            out += `${indent}changeVar(${JSON.stringify(b.name || "x")}, ${Number(b.amount) || 0});\n`;
+            break;
+          case "var_say":
+            out += `${indent}say(getVar(${JSON.stringify(b.name || "x")}));\n`;
+            break;
+          case "random_colour":
+            out += `${indent}randomFill();\n`;
+            break;
+          case "random_bg":
+            out += `${indent}randomBg();\n`;
+            break;
+          case "set_alpha":
+            out += `${indent}setAlpha(${Number(b.alpha) ?? 1});\n`;
+            break;
+          case "list_new":
+            out += `${indent}setList(${JSON.stringify(b.name || "colors")}, ${JSON.stringify(String(b.items || "").split(",").map(s => s.trim()).filter(Boolean))});\n`;
+            break;
+          case "list_add":
+            out += `${indent}addListItem(${JSON.stringify(b.name || "colors")}, ${JSON.stringify(b.item || "")});\n`;
+            break;
+          case "list_random_fill":
+            out += `${indent}fillFromList(${JSON.stringify(b.name || "colors")});\n`;
+            break;
+          case "list_say":
+            out += `${indent}say(JSON.stringify(getList(${JSON.stringify(b.name || "colors")})));\n`;
+            break;
+          case "background":
+            out += `${indent}background(${JSON.stringify(b.colour || "#2637a8")});\n`;
+            break;
+          case "clear_canvas":
+            out += `${indent}clearCanvas();\n`;
+            break;
+          case "fill":
+            out += `${indent}fill(${JSON.stringify(b.colour || "#128be6")});\n`;
+            break;
+          case "stroke":
+            out += `${indent}stroke(${JSON.stringify(b.colour || "#000000")}, ${Number(b.width) || 0});\n`;
+            break;
+          case "no_stroke":
+            out += `${indent}noStroke();\n`;
+            break;
+          case "move_random":
+            out += `${indent}moveRandom();\n`;
+            break;
+          case "move_to":
+            out += `${indent}moveTo(${Number(b.x) || 0}, ${Number(b.y) || 0});\n`;
+            break;
+          case "move_by":
+            out += `${indent}moveBy(${Number(b.dx) || 0}, ${Number(b.dy) || 0});\n`;
+            break;
+          case "circle":
+            out += `${indent}circle(${Number(b.r) || 20});\n`;
+            break;
+          case "random_circle":
+            out += `${indent}circle(randomRange(${Number(b.min) || 8}, ${Number(b.max) || 36}));\n`;
+            break;
+          case "ellipse":
+            out += `${indent}ellipse(${Number(b.rx) || 30}, ${Number(b.ry) || 18});\n`;
+            break;
+          case "rect":
+            out += `${indent}rectangle(${Number(b.w) || 80}, ${Number(b.h) || 50});\n`;
+            break;
+          case "line_to":
+            out += `${indent}lineTo(${Number(b.x) || 0}, ${Number(b.y) || 0});\n`;
+            break;
+          case "triangle":
+            out += `${indent}triangle(${Number(b.size) || 40});\n`;
+            break;
+          case "star":
+            out += `${indent}star(${Number(b.size) || 32});\n`;
+            break;
+          case "draw_text":
+            out += `${indent}writeText(${JSON.stringify(b.text || "")});\n`;
+            break;
+          case "font_size":
+            out += `${indent}setFontSize(${Number(b.size) || 20});\n`;
+            break;
+          case "say":
+            out += `${indent}say(${JSON.stringify(b.text || "")});\n`;
+            break;
+          case "clear_output":
+            out += `${indent}clearOutput();\n`;
+            break;
+        }
+      }
+      return out;
+    }
+
+    function generateCode() {
+      return emitList(program).trim() || "// Add blocks from the left to get started";
+    }
+
+    let clickHandler = null;
+    let moveHandler = null;
+    const timeouts = [];
+
+    function clearTimers() {
+      stopLoop();
+      while (timeouts.length) clearTimeout(timeouts.pop());
+      clickHandler = null;
+      moveHandler = null;
+    }
+
+    elCanvas.addEventListener("click", e => {
+      if (!clickHandler) return;
+      const r = elCanvas.getBoundingClientRect();
+      clickHandler((e.clientX - r.left) * (elCanvas.width / r.width), (e.clientY - r.top) * (elCanvas.height / r.height));
+    });
+    elCanvas.addEventListener("mousemove", e => {
+      if (!moveHandler) return;
+      const r = elCanvas.getBoundingClientRect();
+      moveHandler((e.clientX - r.left) * (elCanvas.width / r.width), (e.clientY - r.top) * (elCanvas.height / r.height));
+    });
+
+    function runCode() {
+      clearTimers();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#1a1f24";
+      ctx.fillRect(0, 0, elCanvas.width, elCanvas.height);
+      elConsole.textContent = "";
+
+      const code = generateCode();
+      elCodePreview.textContent = code;
+
+      let px = elCanvas.width / 2;
+      let py = elCanvas.height / 2;
+      let fillCol = "#128be6";
+      let strokeCol = null;
+      let strokeW = 0;
+      let fSize = 18;
+      const vars = {};
+      const lists = {};
+
+      const setVar = (k, v) => { vars[k] = v; };
+      const getVar = k => vars[k] !== undefined ? vars[k] : 0;
+      const changeVar = (k, d) => { vars[k] = (Number(vars[k]) || 0) + (Number(d) || 0); };
+      const readVal = v => {
+        if (typeof v === "string" && Object.prototype.hasOwnProperty.call(vars, v)) return vars[v];
+        const num = Number(v);
+        return v !== "" && !Number.isNaN(num) ? num : v;
+      };
+      const setList = (k, arr) => { lists[k] = Array.isArray(arr) ? arr : []; };
+      const getList = k => lists[k] || [];
+      const addListItem = (k, item) => { if (!lists[k]) lists[k] = []; lists[k].push(item); };
+      const fillFromList = k => {
+        const arr = getList(k);
+        if (arr.length) fillCol = arr[Math.floor(Math.random() * arr.length)];
+      };
+
+      const clearCanvas = () => { ctx.fillStyle = "#1a1f24"; ctx.fillRect(0, 0, elCanvas.width, elCanvas.height); };
+      const background = c => { ctx.fillStyle = c; ctx.fillRect(0, 0, elCanvas.width, elCanvas.height); };
+      const randomBg = () => background(`hsl(${Math.floor(Math.random() * 360)}, 70%, 35%)`);
+      const fill = c => { fillCol = c; };
+      const randomFill = () => { fillCol = `hsl(${Math.floor(Math.random() * 360)}, 85%, 58%)`; };
+      const setAlpha = a => { ctx.globalAlpha = Math.max(0, Math.min(1, Number(a) || 1)); };
+      const randomRange = (a, b) => a + Math.random() * (b - a);
+      const stroke = (c, w) => { strokeCol = c; strokeW = Math.max(0, Number(w) || 0); };
+      const noStroke = () => { strokeCol = null; strokeW = 0; };
+      const moveTo = (x, y) => { px = x; py = y; };
+      const moveBy = (dx, dy) => { px += dx; py += dy; };
+      const moveRandom = () => { px = Math.random() * elCanvas.width; py = Math.random() * elCanvas.height; };
+      const paint = () => {
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        if (strokeCol && strokeW > 0) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = strokeW;
+          ctx.stroke();
+        }
+      };
+      const circle = r => { ctx.beginPath(); ctx.arc(px, py, Math.max(0, r), 0, Math.PI * 2); paint(); };
+      const ellipse = (rx, ry) => { ctx.beginPath(); ctx.ellipse(px, py, Math.max(0, rx), Math.max(0, ry), 0, 0, Math.PI * 2); paint(); };
+      const rectangle = (w, h) => {
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(px, py, w, h);
+        if (strokeCol && strokeW > 0) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = strokeW;
+          ctx.strokeRect(px, py, w, h);
+        }
+      };
+      const lineTo = (x, y) => {
+        ctx.strokeStyle = strokeCol || fillCol;
+        ctx.lineWidth = strokeW > 0 ? strokeW : 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        px = x;
+        py = y;
+      };
+      const triangle = s => {
+        ctx.beginPath();
+        ctx.moveTo(px, py - s);
+        ctx.lineTo(px + s, py + s);
+        ctx.lineTo(px - s, py + s);
+        ctx.closePath();
+        paint();
+      };
+      const star = s => {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? s : s * 0.45;
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const sx = px + Math.cos(ang) * rad;
+          const sy = py + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.closePath();
+        paint();
+      };
+      const setFontSize = s => { fSize = Math.max(6, Math.min(120, Number(s) || 18)); };
+      const writeText = t => { ctx.fillStyle = fillCol; ctx.font = `bold ${fSize}px system-ui, sans-serif`; ctx.fillText(String(t), px, py); };
+      const say = msg => { elConsole.textContent += String(msg) + "\n"; };
+      const clearOutput = () => { elConsole.textContent = ""; };
+      const everyFrames = (frames, fn) => {
+        stopLoop();
+        loopTimer = setInterval(() => {
+          try { fn(); } catch (err) { stopLoop(); say("Error: " + err.message); }
+        }, Math.max(20, frames * 70));
+      };
+      const everySeconds = (sec, fn) => {
+        stopLoop();
+        loopTimer = setInterval(() => {
+          try { fn(); } catch (err) { stopLoop(); say("Error: " + err.message); }
+        }, Math.max(50, sec * 1000));
+      };
+      const inSeconds = (sec, fn) => {
+        timeouts.push(setTimeout(() => {
+          try { fn(); } catch (err) { say("Error: " + err.message); }
+        }, Math.max(50, sec * 1000)));
+      };
+      const onClick = fn => {
+        clickHandler = (x, y) => { px = x; py = y; try { fn(); } catch (err) { say("Error: " + err.message); } };
+      };
+      const onMouseMove = fn => {
+        moveHandler = (x, y) => { px = x; py = y; try { fn(); } catch (err) { say("Error: " + err.message); } };
+      };
+      const restartCode = () => setTimeout(runCode, 0);
+
+      try {
+        const fn = new Function(
+          "setVar", "getVar", "changeVar", "readVal",
+          "setList", "getList", "addListItem", "fillFromList",
+          "clearCanvas", "background", "randomBg", "fill", "randomFill", "setAlpha",
+          "randomRange", "stroke", "noStroke", "moveTo", "moveBy", "moveRandom",
+          "circle", "ellipse", "rectangle", "lineTo", "triangle", "star",
+          "setFontSize", "writeText", "say", "clearOutput",
+          "everyFrames", "everySeconds", "inSeconds", "stopLoop",
+          "onClick", "onMouseMove", "restartCode",
+          code
+        );
+        fn(
+          setVar, getVar, changeVar, readVal,
+          setList, getList, addListItem, fillFromList,
+          clearCanvas, background, randomBg, fill, randomFill, setAlpha,
+          randomRange, stroke, noStroke, moveTo, moveBy, moveRandom,
+          circle, ellipse, rectangle, lineTo, triangle, star,
+          setFontSize, writeText, say, clearOutput,
+          everyFrames, everySeconds, inSeconds, stopLoop,
+          onClick, onMouseMove, restartCode
+        );
+        setStatus("");
+      } catch (err) {
+        say("Error: " + err.message);
+        setStatus("Error running blocks.");
+      }
+    }
+
     function showTab(which) {
       const editor = which === "editor";
       elEditor.classList.toggle("hidden", !editor);
       elGallery.classList.toggle("hidden", editor);
-      elTabEditor.classList.toggle("primary", editor);
-      elTabGallery.classList.toggle("primary", !editor);
-      if (!editor) loadGallery();
+      elTabEditor.classList.toggle("active-tab", editor);
+      elTabGallery.classList.toggle("active-tab", !editor);
+      if (!editor) {
+        stopLoop();
+        loadGallery();
+      }
+    }
+
+    function showSideMode(mode) {
+      const isCanvas = mode === "canvas";
+      elStageWrap.classList.toggle("hidden", !isCanvas);
+      elJsPanel.classList.toggle("hidden", isCanvas);
+      elPillCanvas.classList.toggle("active", isCanvas);
+      elPillJs.classList.toggle("active", !isCanvas);
+      if (!isCanvas) elCodePreview.textContent = generateCode();
     }
 
     async function saveProject() {
@@ -211,15 +1134,13 @@
       const filename = currentFilename || (safeSlug(title) + ".kcode");
       const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename), {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-SunQuestOS-CSRF": CSRF,
-        },
+        headers: { "Content-Type": "application/json", "X-SunQuestOS-CSRF": CSRF },
         body: JSON.stringify({
           title,
           description: elDesc.value.trim(),
-          language: elLang.value,
-          code: elCode.value,
+          language: "blocks",
+          blocks_xml: JSON.stringify(program),
+          code: generateCode(),
         }),
       });
       const data = await resp.json();
@@ -228,7 +1149,7 @@
         return null;
       }
       currentFilename = data.filename;
-      setStatus("Saved locally as " + data.filename);
+      setStatus("Saved " + data.filename);
       return data.filename;
     }
 
@@ -242,14 +1163,21 @@
       currentFilename = data.filename;
       elTitle.value = data.title || "";
       elDesc.value = data.description || "";
-      elLang.value = data.language || "javascript";
-      elCode.value = data.code || "";
+      try {
+        const parsed = JSON.parse(data.blocks_xml || "[]");
+        program = Array.isArray(parsed) ? parsed : starterProgram();
+      } catch {
+        program = starterProgram();
+      }
+      activeList = program;
+      renderWorkspace();
       showTab("editor");
+      runCode();
       setStatus("Loaded " + data.filename);
     }
 
     async function deleteProject(filename) {
-      if (!confirm("Delete " + filename + " from your local gallery?")) return;
+      if (!confirm("Delete " + filename + " from your gallery?")) return;
       const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename), {
         method: "DELETE",
         headers: { "X-SunQuestOS-CSRF": CSRF },
@@ -264,24 +1192,6 @@
       window.location.href = "/api/sunquestos/projects/" + encodeURIComponent(filename) + "/download";
     }
 
-    async function emailProject(filename) {
-      const resp = await fetch("/api/sunquestos/projects/" + encodeURIComponent(filename) + "/email", {
-        method: "POST",
-        headers: { "X-SunQuestOS-CSRF": CSRF },
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setStatus("Email share failed: " + (data.error || resp.status));
-        return;
-      }
-      if (data.launched) {
-        setStatus("Opened email client with " + filename + " attached.");
-      } else {
-        setStatus("No local email app found. File saved at: " + data.file);
-        window.location.href = data.mailto;
-      }
-    }
-
     async function loadGallery() {
       const resp = await fetch("/api/sunquestos/projects");
       const data = await resp.json();
@@ -289,7 +1199,7 @@
       elCards.innerHTML = "";
       if (!projects.length) {
         const empty = document.createElement("p");
-        empty.textContent = "No saved Kano Code projects yet. Create one in the Editor!";
+        empty.textContent = "No saved projects yet. Build something with blocks and click Save!";
         elCards.appendChild(empty);
         return;
       }
@@ -301,61 +1211,58 @@
         const desc = document.createElement("p");
         desc.textContent = p.description || "No description";
         const meta = document.createElement("small");
-        meta.textContent = p.filename + " • " + p.language;
+        meta.textContent = p.filename;
         const actions = document.createElement("div");
         actions.className = "card-actions";
 
         const bOpen = document.createElement("button");
         bOpen.textContent = "Open";
-        bOpen.className = "primary";
+        bOpen.className = "pill-orange";
         bOpen.onclick = () => openProject(p.filename);
 
         const bDl = document.createElement("button");
         bDl.textContent = "Download";
+        bDl.className = "pill-outline";
         bDl.onclick = () => downloadProject(p.filename);
-
-        const bMail = document.createElement("button");
-        bMail.textContent = "Email";
-        bMail.onclick = () => emailProject(p.filename);
 
         const bDel = document.createElement("button");
         bDel.textContent = "Delete";
         bDel.className = "danger";
         bDel.onclick = () => deleteProject(p.filename);
 
-        actions.append(bOpen, bDl, bMail, bDel);
+        actions.append(bOpen, bDl, bDel);
         card.append(h3, desc, meta, actions);
         elCards.appendChild(card);
       }
     }
 
-    elTabEditor.onclick = () => showTab("editor");
-    elTabGallery.onclick = () => showTab("gallery");
+    document.getElementById("btnRun").onclick = runCode;
+    document.getElementById("btnPause").onclick = clearTimers;
     document.getElementById("btnSave").onclick = saveProject;
     document.getElementById("btnNew").onclick = () => {
       currentFilename = "";
       elTitle.value = "";
       elDesc.value = "";
-      elCode.value = "";
-      setStatus("New project.");
+      program = starterProgram();
+      activeList = program;
+      renderWorkspace();
+      runCode();
     };
     document.getElementById("btnDownload").onclick = async () => {
       const fn = currentFilename || await saveProject();
       if (fn) downloadProject(fn);
     };
-    document.getElementById("btnEmail").onclick = async () => {
-      const fn = currentFilename || await saveProject();
-      if (fn) emailProject(fn);
-    };
+    elTabEditor.onclick = () => showTab("editor");
+    elTabGallery.onclick = () => showTab("gallery");
+    elPillCanvas.onclick = () => showSideMode("canvas");
+    elPillJs.onclick = () => showSideMode("js");
 
-    fetch("/api/sunquestos/health")
-      .then(r => r.json())
-      .then(info => {
-        if (!info.dist_built) {
-          document.getElementById("distNotice").classList.remove("hidden");
-        }
-      })
-      .catch(() => {});
+    program = starterProgram();
+    activeList = program;
+    renderCategories();
+    renderFlyout();
+    renderWorkspace();
+    runCode();
   </script>
 </body>
 </html>
