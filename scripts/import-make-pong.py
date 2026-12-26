@@ -13,7 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sunquestos_core.environment import app_environment
+from sunquestos_core.environment import graphical_environment
 
 CAPTURED = ROOT / "apps/make-pong/port/captured"
 RUNTIME = ROOT / ".local/make-pong-runtime"
@@ -271,14 +271,7 @@ def run():
         raise RuntimeError("Run the capture or prepare command first.")
     apply_patches_and_glue(RUNTIME, CAPTURED)
 
-    env = app_environment(ROOT)
-    if not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
-        runtime_dir = Path(env.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-        if (runtime_dir / "wayland-0").is_socket():
-            env["XDG_RUNTIME_DIR"] = str(runtime_dir)
-            env["WAYLAND_DISPLAY"] = "wayland-0"
-    if env.get("WAYLAND_DISPLAY"):
-        env.setdefault("QT_QPA_PLATFORM", "wayland")
+    env = graphical_environment(ROOT)
     return subprocess.run(
         ["/usr/bin/python3", str(RUNTIME / "preview.py")],
         cwd=RUNTIME, env=env, check=False).returncode

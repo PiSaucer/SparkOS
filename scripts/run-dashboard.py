@@ -26,23 +26,10 @@ def _sha256(path: Path) -> str:
 
 
 def _build_env() -> dict:
-    env = os.environ.copy()
     sys.path.insert(0, str(ROOT / "src"))
-    from sunquestos_core.environment import app_environment
+    from sunquestos_core.environment import graphical_environment
 
-    env = app_environment(ROOT, env)
-    env["SUNQUESTOS_ROOT"] = str(ROOT)
-    if not env.get("WAYLAND_DISPLAY") and not env.get("DISPLAY"):
-        runtime_dir = Path(env.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-        if (runtime_dir / "wayland-0").is_socket():
-            env["XDG_RUNTIME_DIR"] = str(runtime_dir)
-            env["WAYLAND_DISPLAY"] = "wayland-0"
-    if env.get("WAYLAND_DISPLAY"):
-        env.setdefault("QT_QPA_PLATFORM", "wayland")
-        env.setdefault("SDL_VIDEODRIVER", "wayland")
-    env.setdefault("SAL_USE_VCLPLUGIN", "gtk3")
-    env.setdefault("GTK_A11Y", "none")
-    return env
+    return graphical_environment(ROOT)
 
 
 def _sync_standalone_runtime(rebuild: bool = False) -> Path:

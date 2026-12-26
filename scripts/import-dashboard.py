@@ -301,20 +301,9 @@ def run():
     if not RUNTIME.is_dir() or not CAPTURED.is_dir():
         raise RuntimeError('Capture or prepare the dashboard runtime first.')
     sync(RUNTIME, CAPTURED)
-    env = os.environ.copy()
     sys.path.insert(0, str(ROOT / 'src'))
-    from sunquestos_core.environment import app_environment
-    env = app_environment(ROOT, env)
-    env['SUNQUESTOS_ROOT'] = str(ROOT)
-    if not env.get('WAYLAND_DISPLAY') and not env.get('DISPLAY'):
-        directory = Path(env.get('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'))
-        if (directory / 'wayland-0').is_socket():
-            env['XDG_RUNTIME_DIR'] = str(directory)
-            env['WAYLAND_DISPLAY'] = 'wayland-0'
-    if env.get('WAYLAND_DISPLAY'):
-        env.setdefault('QT_QPA_PLATFORM', 'wayland')
-        env.setdefault('SDL_VIDEODRIVER', 'wayland')
-    env.setdefault('SAL_USE_VCLPLUGIN', 'gtk3')
+    from sunquestos_core.environment import graphical_environment
+    env = graphical_environment(ROOT)
     return subprocess.run(['/usr/bin/python3', str(RUNTIME / 'preview.py')], cwd=RUNTIME, env=env).returncode
 
 
