@@ -73,7 +73,9 @@ class TrackingSession(object):
 
     @property
     def name(self):
-        return self._name.encode('utf-8')
+        if isinstance(self._name, bytes):
+            return self._name.decode('utf-8', errors='replace')
+        return str(self._name)
 
     @property
     def pid(self):

@@ -7,39 +7,60 @@
 # Utility functions useful for tracking
 #
 
-import os
 import fcntl
+import os
 import time
 
 
-class open_locked(file):
-    """ A version of open with an exclusive lock to be used within
-        controlled execution statements.
-    """
-    def __init__(self, *args, **kwargs):
-        super(open_locked, self).__init__(*args, **kwargs)
-        fcntl.flock(self, fcntl.LOCK_EX)
+class open_locked(object):
+    """A Python 3 compatible file wrapper acquiring an exclusive flock."""
+
+    def __init__(self, path, mode='r', *args, **kwargs):
+        if 'b' not in mode and 'encoding' not in kwargs:
+            kwargs['encoding'] = 'utf-8'
+        parent = os.path.dirname(os.path.abspath(path))
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        self._fh = open(path, mode, *args, **kwargs)
+        try:
+            fcntl.flock(self._fh.fileno(), fcntl.LOCK_EX)
+        except Exception:
+            self._fh.close()
+            raise
+
+    def __enter__(self):
+        return self._fh
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+        return False
+
+    def __iter__(self):
+        return iter(self._fh)
+
+    def __getattr__(self, name):
+        return getattr(self._fh, name)
+
+    def close(self):
+        if self._fh and not self._fh.closed:
+            try:
+                fcntl.flock(self._fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+            self._fh.close()
 
 
 def is_pid_running(pid):
-    '''
-    Sending a signal 0 to a running process will do nothing. Sending it to a
-    dead process will throw an OSError exception
-    '''
-
+    """Return True if a process with the given PID exists."""
     try:
         os.kill(pid, 0)
     except OSError:
         return False
-    else:
-        return True
+    return True
 
 
-# TODO: While it isn't at the moment, this could be useful to have
-#       in the toolset.
 def get_nearest_previous_monday():
-    """ Returns the timestamp of the nearest past Monday """
-
+    """Return the timestamp of the nearest past Monday."""
     t = time.time()
     day = 24 * 60 * 60
     week = 7 * day
@@ -52,11 +73,6 @@ def get_nearest_previous_monday():
 
 
 def get_utc_offset():
-    """ Returns the local UTC offset in seconds.
-
-        :returns: UTC offsed in secconds.
-        :rtype: int
-    """
-
+    """Return the local UTC offset in seconds."""
     is_dst = time.daylight and time.localtime().tm_isdst > 0
     return -int(time.altzone if is_dst else time.timezone)

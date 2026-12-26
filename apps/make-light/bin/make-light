@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+#
+# make-light
+#
+# Copyright (C) 2015-2016 Kano Computing Ltd.
+# License: http://www.gnu.org/licenses/gpl-2.0.txt GNU GPL v2
+#
+
+"""Make Light
+
+Usage:
+    make-light [-d | --debug] [-p | --playground-mode | <load_path>]
+
+Options:
+    -p, --playground-mode  Jump straight into Playground Mode
+    -d, --debug            Print debugging information at run time
+"""
+
+import os
+import sys
+
+from docopt import docopt
+
+import gi
+gi.require_version('Gtk', '3.0')
+from gi.repository import Gtk
+
+from kano_profile.tracker import Tracker, track_data
+from kano_profile.challenge_progress_tracker import ChallengeProgressTracker
+
+dir_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+if dir_path not in sys.path:
+    sys.path.insert(0, dir_path)
+
+from make_light.utils import running_in_desktop
+
+if running_in_desktop():
+    os.environ['DESKTOP_MODE'] = '1'
+
+from make_light.gtk3.make_light_main import MakeLightMain
+
+
+def main(*args, **kwargs):
+    Tracker()
+    ChallengeProgressTracker()
+
+    win = MakeLightMain(kwargs.get("--debug", False))
+    win.show()
+
+    file_path = kwargs.get("<load_path>", None)
+    if file_path or kwargs.get("--playground-mode", False):
+        win.show_playground(file_path=file_path)
+
+    track_data(
+        'make-light-start-mode',
+        {
+            'deb_version': '2.3.0',
+            'serialAvailable': win.serial_available,
+            'ethernetAvailable': win.ethernet_available,
+        }
+    )
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    args = docopt(__doc__)
+    main(**args)

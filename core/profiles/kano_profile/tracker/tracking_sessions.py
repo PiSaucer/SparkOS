@@ -32,6 +32,8 @@ OS_VERSION += '-' + os_variant if os_variant else ''
 
 
 def list_sessions():
+    if not os.path.isdir(tracker_dir):
+        return []
     return [  # noqa
         f for f in os.listdir(tracker_dir)  # noqa
         if os.path.isfile(os.path.join(tracker_dir, f)) and  # noqa
@@ -107,6 +109,7 @@ def session_start(name, pid=None, ignore_pause=False):
         'token-system': TOKEN
     }
 
+    os.makedirs(tracker_dir, exist_ok=True)
     path = get_session_file_path(data['name'], data['pid'])
 
     try:

@@ -1,0 +1,17 @@
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Contact: Kano developers <dev@kano.me>
+
+Files: *
+Copyright: 2015 Kano Computing Ltd.
+License: GPL-2+
+
+Files: powerup_firmware/chendy_lol/Libraries/LoLShield/* powerup_firmware/chendy_lol/LoLShield_BasicTest.pde
+Copyright: 2009-2010 Jimmie P Rodgers, Benjamin Sonntag, Alex Wanger, AurÃ©lien Couderc, Matt Mets, & maybe others
+License: GPL v2+ or LGPL v2+
+Source: http://lolshield.googlecode.com/svn/trunk/
+
+Files: fonts/*
+Copyright Thomas A. Fine
+License: "License to copy, modify, and distribute for both commercial and non-commercial 
+ use is herby granted, provided this notice is preserved."
+Source: http://hea-www.harvard.edu/~fine/Tech/atari-small.bdf

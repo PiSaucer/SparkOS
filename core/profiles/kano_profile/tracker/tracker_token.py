@@ -54,7 +54,7 @@ def generate_tracker_token():
         :rtype: str
     """
 
-    token = hashlib.md5(str(time.time())).hexdigest()
+    token = hashlib.md5(str(time.time()).encode('utf-8')).hexdigest()
 
     ensure_dir(tracker_dir)
     try:
