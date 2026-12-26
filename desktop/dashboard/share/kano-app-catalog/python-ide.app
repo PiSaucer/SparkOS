@@ -1,6 +1,6 @@
 {
-    "title": "Python 3 IDE",
-    "tagline": "Thonny Python 3 IDE",
+    "title": "Thonny",
+    "tagline": "Python 3 IDE for beginners",
     "description": "Write, run, and step through Python 3 programs with the beginner-friendly Thonny IDE.",
     "slug": "python-ide",
     "icon": "thonny",
