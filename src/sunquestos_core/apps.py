@@ -10,9 +10,9 @@ executing arbitrary shell commands from legacy metadata.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import shlex
 import shutil
-from pathlib import Path
 
 
 def sunquestos_root() -> Path:
@@ -20,6 +20,17 @@ def sunquestos_root() -> Path:
     if env_root:
         return Path(env_root).resolve()
     return Path(__file__).resolve().parents[2]
+
+
+def _which(candidate: str) -> str | None:
+    if candidate.startswith("/"):
+        return candidate if Path(candidate).is_file() else None
+    search_path = os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin")
+    parts = [p for p in search_path.split(os.pathsep) if p]
+    for extra in ("/usr/games", "/usr/local/games"):
+        if extra not in parts:
+            parts.append(extra)
+    return shutil.which(candidate, path=os.pathsep.join(parts))
 
 
 ALIASES: dict[str, str] = {
@@ -41,12 +52,19 @@ ALIASES: dict[str, str] = {
     "kano-login": "kano-profile",
     "make-light": "powerup",
     "make-apps": "kano-code",
+    "sonic-pi": "make-music",
+    "sonicpi": "make-music",
     "scratch2": "scratch",
+    "scratch3": "scratch",
     "lxterminal": "terminal",
     "numptyphysics": "numpty-physics",
     "tuxpaint": "tux-paint",
     "tuxtype": "tux-typing",
     "chromium-browser": "chromium",
+    "code": "vscode",
+    "thonny": "python-ide",
+    "python3-ide": "python-ide",
+    "idle3": "python-ide",
 }
 
 NATIVE_APPS: dict[str, list[str]] = {
@@ -60,14 +78,15 @@ NATIVE_APPS: dict[str, list[str]] = {
     "geany": ["geany"],
     "leafpad": ["leafpad", "mousepad", "gedit"],
     "libreoffice": ["libreoffice"],
-    "midori": ["midori", "chromium", "firefox"],
     "numpty-physics": ["numptyphysics"],
     "openttd": ["openttd"],
-    "painter": ["gnome-paint", "mtpaint"],
-    "scratch": ["scratch3", "scratch"],
+    "painter": ["mtpaint", "gnome-paint", "drawing", "kolourpaint", "mypaint"],
+    "scratch": ["/opt/Scratch 3/scratch-desktop", "scratch-desktop", "scratch3", "scratch"],
     "tux-paint": ["tuxpaint"],
     "tux-typing": ["tuxtype"],
     "make-music": ["sonic-pi"],
+    "vscode": ["code"],
+    "python-ide": ["thonny", "idle3", "idle"],
 }
 
 WEB_APPS: dict[str, str] = {
@@ -83,7 +102,6 @@ PENDING: dict[str, str] = {
     "make-minecraft": "Hack Minecraft (requires ARM64 replacement for 32-bit minecraft-pi)",
     "pixel-kit": "Pixel Kit",
     "motion-kit": "Motion Kit",
-    "powerup": "Make Light",
     "kano-world": "Offline community gallery",
     "updater": "SunQuestOS updater",
     "vnc": "VNC settings",
@@ -178,6 +196,12 @@ def resolve(program: object, args: object = (), root: Path | None = None):
             str(base / "scripts/run-kano-code.py"),
         ], base
 
+    if name == "powerup":
+        return [
+            "/usr/bin/python3",
+            str(base / "scripts/run-make-light.py"),
+        ], base
+
     if name == "make-snake":
         return [
             "/usr/bin/python3",
@@ -193,11 +217,11 @@ def resolve(program: object, args: object = (), root: Path | None = None):
         ], base
 
     if name == "adventure":
-        adventure_bin = shutil.which("adventure")
+        adventure_bin = _which("adventure")
         if not adventure_bin:
             return None
         for term in ("lxterminal", "xfce4-terminal", "xterm"):
-            executable = shutil.which(term)
+            executable = _which(term)
             if executable:
                 command = [executable]
                 if Path(executable).name == "lxterminal":
@@ -211,24 +235,38 @@ def resolve(program: object, args: object = (), root: Path | None = None):
 
     if name in NATIVE_APPS:
         for candidate in NATIVE_APPS[name]:
-            executable = shutil.which(candidate)
+            executable = _which(candidate)
             if executable:
+                exe_name = Path(executable).name
+                if exe_name == "sonic-pi" and (base / "scripts/run-sonic-pi.py").is_file():
+                    return [
+                        "/usr/bin/python3",
+                        str(base / "scripts/run-sonic-pi.py"),
+                    ], Path.home()
                 command = [executable]
-                if Path(executable).name == "lxterminal":
+                if exe_name == "lxterminal":
                     command.append("--no-remote")
-                if Path(executable).name in {"chromium", "chromium-browser"}:
-                    command.append("--ozone-platform=wayland")
+                elif exe_name in {"chromium", "chromium-browser"}:
+                    command.extend(["--ozone-platform=wayland", "--log-level=3"])
+                elif exe_name == "scratch-desktop":
+                    command.append("--log-level=3")
+                elif exe_name == "libreoffice":
+                    command.append("--nologo")
+                elif exe_name == "tuxpaint":
+                    command.append("--windowed")
+                elif exe_name == "tuxtype":
+                    command.append("-w")
                 return command, Path.home()
         return None
 
     if name in WEB_APPS:
         for candidate in ("chromium", "chromium-browser", "firefox"):
-            executable = shutil.which(candidate)
+            executable = _which(candidate)
             if not executable:
                 continue
             command = [executable]
             if candidate in ("chromium", "chromium-browser"):
-                command.append("--ozone-platform=wayland")
+                command.extend(["--ozone-platform=wayland", "--log-level=3"])
             command.append(WEB_APPS[name])
             return command, Path.home()
         return None

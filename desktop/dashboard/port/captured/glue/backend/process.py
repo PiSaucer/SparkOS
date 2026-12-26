@@ -21,6 +21,28 @@ from backend.commands import (
     resolve,
     unavailable_message,
 )
+from sunquestos_core.environment import graphical_environment
+
+
+def _build_qprocess_env(app_name: str = "") -> QProcessEnvironment:
+    env = QProcessEnvironment()
+    for key, value in graphical_environment(SUNQUESTOS).items():
+        env.insert(key, value)
+
+    if app_name in {"kano-profile", "powerup"} and env.value("WAYLAND_DISPLAY"):
+        env.insert("GDK_BACKEND", "wayland")
+
+    if app_name in {"pong", "flappy-judoka", "story-mode"} and env.value("WAYLAND_DISPLAY"):
+        env.insert("SDL_VIDEODRIVER", "wayland")
+    elif app_name == "tux-typing":
+        # SDL 1.2 does not support SDL_VIDEODRIVER=wayland and requires X11/XWayland.
+        env.remove("SDL_VIDEODRIVER")
+
+    if app_name in {"scratch", "vscode"}:
+        # Electron builds run via XWayland to avoid xdg_activation_v1 crashes.
+        env.remove("GDK_BACKEND")
+
+    return env
 
 
 class Process(QObject):
@@ -86,6 +108,7 @@ class Process(QObject):
         zenity = shutil.which("zenity")
 
         if zenity:
+            self._process.setProcessEnvironment(_build_qprocess_env("zenity"))
             self._process.start(
                 zenity,
                 [
@@ -139,23 +162,7 @@ class Process(QObject):
             flush=True,
         )
 
-        env = QProcessEnvironment.systemEnvironment()
-
-        env.insert(
-            "SUNQUESTOS_COMPAT_ROOT",
-            str(SUNQUESTOS / "compatibility"),
-        )
-
-        env.insert(
-            "PYTHONPATH",
-            os.pathsep.join(filter(None, [
-                str(SUNQUESTOS / "src"),
-                env.value("PYTHONPATH"),
-            ])),
-        )
-
-        if name == "kano-profile":
-            env.insert("GDK_BACKEND", "wayland")
+        env = _build_qprocess_env(name)
 
         self._process.setProcessEnvironment(env)
 

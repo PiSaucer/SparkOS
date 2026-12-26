@@ -16,7 +16,7 @@
     },
     {
       "path": "backend/apps.py",
-      "sha256": "a18d03d4776bdbc7bb4689f3ed9ce50180603866804702c5441188e94444d50a"
+      "sha256": "bada0c49a060c8d65c233636402c3efbd5e273993c4ab0a54b9f1e7b4612693e"
     },
     {
       "path": "backend/commands.py",
@@ -40,7 +40,7 @@
     },
     {
       "path": "backend/process.py",
-      "sha256": "9dde6b060406f7ca55f9fc0b66c7110c381a3ca7c0e397b59e3f177b13793309"
+      "sha256": "2bb84ea6f6d1e37e864badd6aa8c38a8d17efa6744e67ad695adde2a357a7f9c"
     },
     {
       "path": "backend/registry.py",

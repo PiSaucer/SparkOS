@@ -13,7 +13,11 @@ python3-gi
 python3-gi-cairo
 python3-pil
 python3-docopt
+fonts-roboto-unhinted
+nodejs
+npm
 gir1.2-gtk-3.0
+gir1.2-gtksource-4
 gir1.2-vte-2.91
 zenity
 lxterminal
@@ -53,7 +57,14 @@ mousepad
 libreoffice
 numptyphysics
 openttd
+openttd-opengfx
+openttd-openmsx
+openttd-opensfx
 mtpaint
 tuxpaint
 tuxtype
+pipewire-jack
 sonic-pi
+scratch3
+thonny
+code

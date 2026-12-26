@@ -35,6 +35,10 @@ def find_icon(name):
         RECOVERY / "usr/share/icons",
         RECOVERY / "usr/share/pixmaps",
         RECOVERY / "usr/share/kano-apps",
+        Path("/usr/share/icons/hicolor/128x128/apps"),
+        Path("/usr/share/icons/hicolor/256x256/apps"),
+        Path("/usr/share/icons/hicolor/scalable/apps"),
+        Path("/usr/share/pixmaps"),
     ):
         if not directory.exists():
             continue
@@ -51,13 +55,15 @@ def find_icon(name):
 
 
 # Temporarily hidden until hardware support is restored or discontinued
-# upstream services are replaced. Original application definitions are retained.
+# upstream services/browsers are replaced.
 TEMPORARILY_DISABLED_APPS = {
     "pixel-kit",
     "motion-kit",
     "feedback",
     "whatsapp",
     "kano-world",
+    "midori",
+    "powerup",
 }
 
 
@@ -113,6 +119,34 @@ class InstalledAppList(QObject):
                     f"[Apps] Failed to read {path}: {exc}",
                     flush=True,
                 )
+
+        # Ensure Kano Code is always visible on the Dashboard.
+        if not any(app.get("slug") in {"kano-code", "make-apps"} for app in entries):
+            entries.append({
+                "title": "Kano Code",
+                "slug": "kano-code",
+                "description": "Block and JavaScript coding studio",
+                "launch_command": "kano-code",
+                "original_launch_command": "kano-code",
+                "original_icon": "make-apps",
+                "icon": find_icon("make-apps") or find_icon("kano-code"),
+                "category": "code",
+                "priority": 90,
+            })
+
+        # Ensure Scratch 3 is always visible on the Dashboard.
+        if not any(app.get("slug") in {"scratch", "scratch2", "scratch3"} for app in entries):
+            entries.append({
+                "title": "Scratch 3",
+                "slug": "scratch",
+                "description": "Visual block coding with sprites and sound",
+                "launch_command": "scratch",
+                "original_launch_command": "scratch3",
+                "original_icon": "scratch",
+                "icon": find_icon("scratch") or find_icon("scratch3"),
+                "category": "code",
+                "priority": 85,
+            })
 
         entries.sort(
             key=lambda app: (
